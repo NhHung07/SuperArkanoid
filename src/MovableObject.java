@@ -1,4 +1,5 @@
 public abstract class MovableObject extends GameObject {
+<<<<<<< HEAD
     protected float dx;
     protected float dy;
     protected float speed;
@@ -53,4 +54,10 @@ public abstract class MovableObject extends GameObject {
     public void update(long deltaTime) {
         move(deltaTime);
     }
+=======
+    private float dx;
+    private float dy;
+
+    public void move() {}
+>>>>>>> main
 }

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -29,4 +30,15 @@ public abstract class GameObject {
     public void render(Graphics2D g2) {
         g2.drawImage(image, x, y, width, height, null);
     }
+=======
+public abstract class GameObject {
+    private float x;
+    private float y;
+    private int width;
+    private int height;
+
+    public void update() {}
+
+    public void render() {}
+>>>>>>> main
 }
