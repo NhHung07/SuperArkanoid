@@ -1,5 +1,4 @@
 public abstract class MovableObject extends GameObject {
-<<<<<<< HEAD
     protected float dx;
     protected float dy;
     protected float speed;
@@ -7,7 +6,7 @@ public abstract class MovableObject extends GameObject {
     protected float moveAngle; //input in degree
 
     /**
-     * nomalize angle, get angle to below 360 degrees.
+     * normalize angle, get angle to below 360 degrees.
      */
     private void moveAngleNormalization() {
         this.moveAngle %= 360;
@@ -43,8 +42,8 @@ public abstract class MovableObject extends GameObject {
         this.dx = this.dx + this.speed * (float)Math.cos(this.getMoveAngleToRadians(moveAngle));
         this.dy = this.dy + this.speed * (float)Math.sin(this.getMoveAngleToRadians(moveAngle));
 
-        this.x += this.dx;
-        this.y += this.dy;
+        this.x += (int)this.dx;
+        this.y += (int)this.dy;
     }
 
     /**
@@ -54,10 +53,4 @@ public abstract class MovableObject extends GameObject {
     public void update(long deltaTime) {
         move(deltaTime);
     }
-=======
-    private float dx;
-    private float dy;
-
-    public void move() {}
->>>>>>> main
 }
