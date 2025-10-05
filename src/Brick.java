@@ -11,8 +11,11 @@ public class Brick extends GameObject {
     private int hitPoints;
     private int type;
     
-    public int pix = 50;
-
+    public int pix = 50; /*how large a brick is, will be change if needed */
+/**
+ * create a brick, apparently it need a container to keep trace of which one to delete so i'm temporary using this
+ * the x and y is where the brick will be create, the type will be use to generate color and drop items, will be added later
+ */
     public Brick(Container parent, int x, int y) {
         this.parent = parent;
         this.brick = new JPanel();
