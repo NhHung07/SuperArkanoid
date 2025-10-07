@@ -18,7 +18,8 @@ public class GameManager {
     // --- Bắt đầu game ---
     public void startGame() {
         paddle = new Paddle(350, 550, 100, 25, 1);
-        ball = new Ball(400, 400, 20, 1);
+        ball = new Ball(400, 400, 20, 0.4f);
+        ball.setMoveAngle(-45);
         bricks = new ArrayList<>();
 //        powerUps = new ArrayList<>();
         score = 0;
