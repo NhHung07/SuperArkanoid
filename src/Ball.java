@@ -1,18 +1,14 @@
 import java.util.List;
 
 public class Ball extends MovableObject {
-    private float speed;
-    private float directionX = (float) 1.0;
-    private float directionY = (float) -1.0;
 
     public Ball(int x, int y, int size, float speed) {
-        super(x, y, size, size);
-        this.speed = speed;
+        super(x, y, size, size, speed);
     }
 
-    public void update(int screenWidth, int screenHeight, List<GameObject> obstacles) {
+    public void update(int screenWidth, int screenHeight, List<GameObject> obstacles, long deltaTime) {
         //Update Movement
-        move();
+        move(deltaTime);
 
         //Check for collisions with screen edges and correct position if necessary
         handleWallCollision(screenWidth, screenHeight);
@@ -32,17 +28,17 @@ public class Ball extends MovableObject {
     private void handleWallCollision(int screenWidth, int screenHeight) {
         // Left wall
         if (getX() <= 0) {
-            setX() = 0;
+            setX(0);
             bounceOffVerticalWall();
         }
         // Right wall
         if (getX() + getWidth() >= screenWidth) {
-            setX() = screenWidth - getWidth();
+            setX(screenWidth - getWidth());
             bounceOffVerticalWall();
         }
         // Top wall
         if (getY() <= 0) {
-            setY() = 0;
+            setY(0);
             bounceOffHorizontalWall();
         }
         // Bottom wall
@@ -73,28 +69,32 @@ public class Ball extends MovableObject {
 
         if (overlapX < overlapY) {                // Va chạm theo trục X, thao tác với overLap để tách vật khỏi vật thể
             if (dx > 0) {                 // Ball nằm phía bên phải other
-                this.setX(this.getX() + overlapX);
+                this.setX((int)(this.getX() + overlapX));
             } else {                     // Ball nằm phía bên trái
-                this.setX(this.getX() - overLapX);
+                this.setX((int)(this.getX() - overlapX));
             }
             bounceOffVerticalWall();
         } else {
             if (dy > 0) {
-                this.setY(this.getY() + overLapY);
+                this.setY((int)(this.getY() + overlapY));
             } else {
                 // Ball ở trên other -> dịch lên
-                this.setY(this.getY() - overLapY);
+                this.setY((int)(this.getY() - overlapY));
             }
             bounceOffHorizontalWall();
         }
     }
 
     public void bounceOffVerticalWall() {
-        directionX = - directionX;
+        if (getMoveAngle() > 180) {
+            setMoveAngle(540 - getMoveAngle());
+        } else {
+            setMoveAngle(180 - getMoveAngle());
+        }
     }
 
     public void bounceOffHorizontalWall() {
-        directionY = - directionY;
+        setMoveAngle(360 - getMoveAngle());
     }
 
     public boolean checkCollision(GameObject other) {
