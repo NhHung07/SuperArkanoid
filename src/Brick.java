@@ -1,48 +1,53 @@
+import java.awt.*;
 import java.util.ArrayList;
-import java.util.List;
-import java.awt.Color;
-import java.awt.Container;
-import javax.swing.JPanel;
 
 public class Brick extends GameObject {
-    private List<JPanel> bricks = new ArrayList<>();
-    private Container parent;
-    private JPanel brick;
     private int hitPoints;
     private int type;
-    
-    public int pix = 50;
+    private Color color;
 
-    public Brick(Container parent, int x, int y) {
-        this.parent = parent;
-        this.brick = new JPanel();
-        this.brick.setBackground(Color.WHITE);
-        this.brick.setBounds(x, y, pix, pix);
-        this.hitPoints = 1;
-        this.type = 1;
-        bricks.add(brick);
+    // --- Constructor ---
+    public Brick(int x, int y, int width, int height,  int hitPoints, int type, Color color) {
+        super(x, y, width, height);
+        this.hitPoints = hitPoints;
+        this.type = type;
+        this.color = color;
     }
 
+    // --- Giảm số hitPoints khi bị bóng va chạm ---
     public void takeHit() {
-        this.hitPoints--;
-        if(this.hitPoints == 0) {
-            this.isDestroyed();
+        if (hitPoints > 0) {
+            hitPoints--;
         }
-    };
-    public void isDestroyed() {
-        /*not really know how to do this one yet */
-        if (parent != null && brick != null) {
-            parent.remove(brick);
-            parent.revalidate();
-            parent.repaint();
-        }
+    }
 
-        if (bricks != null) {
-            bricks.remove(this);
-        }
+    // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
+    public boolean isDestroyed() {
+        return hitPoints <= 0;
+    }
 
-        brick = null;
-        parent = null;
-        bricks = null;
-    };
+    // --- Getter & Setter ---
+    public int getHitPoints() {
+        return hitPoints;
+    }
+
+    public void setHitPoints(int hitPoints) {
+        this.hitPoints = hitPoints;
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public void setType(int type) {
+        this.type = type;
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
 }

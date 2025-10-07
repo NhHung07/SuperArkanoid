@@ -1,91 +1,61 @@
 import java.util.List;
 
 public class Ball extends MovableObject {
-
+    // --- Constructor ---
     public Ball(int x, int y, int size, float speed) {
         super(x, y, size, size, speed);
     }
 
-    public void update(int screenWidth, int screenHeight, List<GameObject> obstacles, long deltaTime) {
-        //Update Movement
-        move(deltaTime);
 
-        //Check for collisions with screen edges and correct position if necessary
-        handleWallCollision(screenWidth, screenHeight);
-
-        if (obstacles != null) {
-            for (GameObject obj : obstacles) {
-                if (obj == this) continue;
-                if (this.checkCollision(obj)) {
-                    resolveCollision(obj);
-                }
-            }
-        }
-
-
+    public void update() {
+        move(Main.DEFAULT_FRAME_MS);
     }
 
-    private void handleWallCollision(int screenWidth, int screenHeight) {
-        // Left wall
-        if (getX() <= 0) {
-            setX(0);
-            bounceOffVerticalWall();
-        }
-        // Right wall
-        if (getX() + getWidth() >= screenWidth) {
-            setX(screenWidth - getWidth());
-            bounceOffVerticalWall();
-        }
-        // Top wall
-        if (getY() <= 0) {
-            setY(0);
-            bounceOffHorizontalWall();
-        }
-        // Bottom wall
-        if (getY() + getHeight() >= screenHeight) {
-            // Xử lý Game(Trừ mạng, reset các thứ), Ví dụ
-            onBallOutOfBound();
-        }
-    }
-
-    private void resolveCollision(GameObject other) {
-        float halfW = this.getWidth() / 2f;               // Lấy nửa ngang nửa dọc để tính tâm
+    // --- Xử lý va chạm giữa bóng và một vật thể ---
+    public void bounceOff(GameObject other) {
+        // Lấy nửa ngang nửa dọc để tính tâm
+        float halfW = this.getWidth() / 2f;
         float halfH = this.getHeight() / 2f;
         float otherHalfW = other.getWidth() / 2f;
         float otherHalfH = other.getHeight() / 2f;
 
-        float centerX = this.getX() + halfW;               // Tính tọa độ tâm
+        // Tính tọa độ tâm
+        float centerX = this.getX() + halfW;
         float centerY = this.getY() + halfH;
         float otherCenterX = other.getX() + otherHalfW;
         float otherCenterY = other.getY() + otherHalfH;
 
-        float dx = centerX - otherCenterX;                // Khoảng cách 2 tâm
+        // Khoảng cách 2 tâm
+        float dx = centerX - otherCenterX;
         float dy = centerY - otherCenterY;
 
-        float overlapX = halfW + otherHalfW - Math.abs(dx);     // Tính độ chồng lấn
+        // Tính độ chồng lấn
+        float overlapX = halfW + otherHalfW - Math.abs(dx);
         float overlapY = halfH + otherHalfH - Math.abs(dy);
 
+        // Nếu không chồng lấn => không có va chạm
         if (overlapX <= 0 || overlapY <= 0) return;
 
-        if (overlapX < overlapY) {                // Va chạm theo trục X, thao tác với overLap để tách vật khỏi vật thể
-            if (dx > 0) {                 // Ball nằm phía bên phải other
+        // Va chạm theo trục X, thao tác với overLap để tách vật khỏi vật thể
+        if (overlapX < overlapY) {
+            if (dx > 0) {   // Ball nằm phía bên phải other
                 this.setX((int)(this.getX() + overlapX));
-            } else {                     // Ball nằm phía bên trái
+            } else {    // Ball nằm phía bên trái
                 this.setX((int)(this.getX() - overlapX));
             }
-            bounceOffVerticalWall();
+            bounceX();
         } else {
-            if (dy > 0) {
+            if (dy > 0) {   // Ball ở dưới vật thể
                 this.setY((int)(this.getY() + overlapY));
-            } else {
-                // Ball ở trên other -> dịch lên
+            } else {    // Ball ở trên vật thể
                 this.setY((int)(this.getY() - overlapY));
             }
-            bounceOffHorizontalWall();
+            bounceY();
         }
     }
 
-    public void bounceOffVerticalWall() {
+    // --- Phản xạ khi chạm vào tường dọc ---
+    public void bounceX() {
         if (getMoveAngle() > 180) {
             setMoveAngle(540 - getMoveAngle());
         } else {
@@ -93,10 +63,12 @@ public class Ball extends MovableObject {
         }
     }
 
-    public void bounceOffHorizontalWall() {
+    // --- Phản xạ khi chạm vào tường ngang ---
+    public void bounceY() {
         setMoveAngle(360 - getMoveAngle());
     }
 
+    // --- Kiểm tra va chạm giữa bóng và một GameObject khác ---
     public boolean checkCollision(GameObject other) {
         return (getX() < other.getX() + other.getWidth() &&    //cạnh trái của A < cạnh phải của B
                 getX() + getWidth() > other.getX() &&          //cạnh phải của A > cạnh trái của B

@@ -1,11 +1,22 @@
 public abstract class MovableObject extends GameObject {
-  
+    // Thuộc tính vật lý
     protected float dx;
     protected float dy;
     protected float speed;
     protected float acceleration;
     protected float moveAngle; //input in degree
 
+    // --- Constructor ---
+    public MovableObject(int x, int y, int width, int height) {
+        super(x, y, width, height);
+    }
+
+    public MovableObject(int x, int y, int width, int height, float speed) {
+        super(x, y, width, height);
+        this.speed = speed;
+    }
+
+    // --- Getter & Setter ---
     public float getDx() {
         return dx;
     }
@@ -46,54 +57,43 @@ public abstract class MovableObject extends GameObject {
         this.moveAngle = moveAngle;
     }
 
-    /**
-     * normalize angle, get angle to below 360 degrees.
-     */
+    // --- Chuẩn hóa góc di chuyển về phạm vi [0, 360) ---
     private void moveAngleNormalization() {
         this.moveAngle %= 360;
+        if (moveAngle < 0) {
+            moveAngle += 360;
+        }
     }
 
-    /**
-     * get moveAngle from degree to radian.
-     * @param moveAngle in degree
-     * @return moveAngle in radian
-     */
+    // --- Chuyển góc từ độ sang radian ---
     private float getMoveAngleToRadians(float moveAngle) {
-        return moveAngle * (float)Math.PI/180.0f;
+        return moveAngle * (float) Math.PI / 180.0f;
     }
 
-    /**
-     * get moveAngle from radian to degree.
-     * @param moveAngle in radian
-     * @return moveAngle in degree
-     */
+    // --- Chuyển góc từ radian sang độ ---
     private float getMoveAngleToDegrees(float moveAngle) {
-        return moveAngle * 180.0f/(float)Math.PI;
+        return moveAngle * 180.0f / (float) Math.PI;
     }
 
-    /**
-     * move method.
-     * @param deltaTime is used to calculate velocity and distance
-     */
+    // --- Cập nhật vị trí của đối tượng dựa trên vận tốc, tốc độ và hướng ---
+    // deltaTime Khoảng thời gian giữa hai frame (ms)
     public void move(long deltaTime) {
-
+        // Cập nhật tốc độ theo gia tốc
         this.speed = this.speed + this.acceleration * deltaTime;
 
         this.moveAngleNormalization();
 
-        this.dx = this.dx + this.speed * (float)Math.cos(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
-        this.dy = this.dy + this.speed * (float)Math.sin(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
+        // Tính toán thay đổi vị trí theo hướng di chuyển
+        this.dx = this.speed * (float)Math.cos(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
+        this.dy = this.speed * (float)Math.sin(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
 
-        this.addToX((int)this.dx);
-        this.addToY((int)this.dy);
+        // Cập nhật vị trí
+        addToX((int) dx);
+        addToY((int) dy);
     }
 
-    /**
-     * update position of object.
-     * @param deltaTime idk
-     */
+    // --- Cập nhật đối tượng ---
     public void update(long deltaTime) {
         move(deltaTime);
     }
 }
-

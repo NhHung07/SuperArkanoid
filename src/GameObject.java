@@ -16,6 +16,27 @@ public abstract class GameObject {
     private String imagePath;
     private BufferedImage image;
 
+    // --- Constructor ---
+    public GameObject(int x, int y, int width, int height) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+    }
+
+    public GameObject(int x, int y, int width, int height, String imagePath) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.imagePath = imagePath;
+
+        if (imagePath != null) {
+            loadImage();
+        }
+    }
+
+    // --- Getter & Setter ---
     public int getX() {
         return x;
     }
@@ -58,11 +79,8 @@ public abstract class GameObject {
 
     public void update() {}
 
-
-    /**
-     * read image from imagePath.
-     */
-    public void getObjectImage() {
+    // --- Đọc ảnh từ đường dẫn ---
+    public void loadImage() {
         try {
             this.image = ImageIO.read(getClass().getResourceAsStream(this.imagePath));
         } catch (IOException e) {
@@ -70,13 +88,8 @@ public abstract class GameObject {
         }
     }
 
-
-    /**
-     * draw image on screen.
-     * @param g2 is draw window
-     */
-    public void render(Graphics2D g2) {
-        g2.drawImage(image, x, y, width, height, null);
+    // --- Tương lai rồi dùng ---
+    public void render(Graphics2D g2d) {
+        g2d.drawImage(image, x, y, width, height, null);
     }
 }
-

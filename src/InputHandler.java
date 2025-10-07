@@ -2,10 +2,12 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class InputHandler implements KeyListener {
+    // --- Trạng thái của các phím điều khiển ---
     private boolean leftPressed;
     private boolean rightPressed;
     private boolean spacePressed;
 
+    // --- Sử lí sự kiện nhấn phím ---
     @Override
     public void keyPressed(KeyEvent e) {
         int key = e.getKeyCode();
@@ -20,6 +22,7 @@ public class InputHandler implements KeyListener {
         }
     }
 
+    // --- Sử lí sự kiện nhả phím ---
     @Override
     public void keyReleased(KeyEvent e) {
         int key = e.getKeyCode();
@@ -37,6 +40,7 @@ public class InputHandler implements KeyListener {
     @Override
     public void keyTyped(KeyEvent e) {}
 
+    // --- Getter ---
     public boolean isLeftPressed() {
         return leftPressed;
     }
