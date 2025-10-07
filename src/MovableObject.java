@@ -1,4 +1,5 @@
 public abstract class MovableObject extends GameObject {
+  
     protected float dx;
     protected float dy;
     protected float speed;
@@ -75,6 +76,7 @@ public abstract class MovableObject extends GameObject {
      * @param deltaTime is used to calculate velocity and distance
      */
     public void move(long deltaTime) {
+
         this.speed = this.speed + this.acceleration * deltaTime;
 
         this.moveAngleNormalization();
@@ -94,3 +96,4 @@ public abstract class MovableObject extends GameObject {
         move(deltaTime);
     }
 }
+

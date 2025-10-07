@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.List;
 
 public class GameManager {
@@ -8,6 +7,7 @@ public class GameManager {
     private List<PowerUp> powerUps;
     private int score;
     private int lives;
+
     private GameState gameState;
 
     public void startGame() {

@@ -58,6 +58,7 @@ public abstract class GameObject {
 
     public void update() {}
 
+
     /**
      * read image from imagePath.
      */
@@ -69,6 +70,7 @@ public abstract class GameObject {
         }
     }
 
+
     /**
      * draw image on screen.
      * @param g2 is draw window
@@ -77,3 +79,4 @@ public abstract class GameObject {
         g2.drawImage(image, x, y, width, height, null);
     }
 }
+
