@@ -1,0 +1,95 @@
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+
+public abstract class GameObject {
+    private int x;
+    private int y;
+    private int width;
+    private int height;
+    private String imagePath;
+    private BufferedImage image;
+
+    // --- Constructor ---
+    public GameObject(int x, int y, int width, int height) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+    }
+
+    public GameObject(int x, int y, int width, int height, String imagePath) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.imagePath = imagePath;
+
+        if (imagePath != null) {
+            loadImage();
+        }
+    }
+
+    // --- Getter & Setter ---
+    public int getX() {
+        return x;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void addToX(int x) {
+        this.x += x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
+    public void addToY(int y) {
+        this.y += y;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public BufferedImage getImage() {
+        return image;
+    }
+
+    public void update() {}
+
+    // --- Đọc ảnh từ đường dẫn ---
+    public void loadImage() {
+        try {
+            this.image = ImageIO.read(getClass().getResourceAsStream(this.imagePath));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // --- Tương lai rồi dùng ---
+    public void render(Graphics2D g2d) {
+        g2d.drawImage(image, x, y, width, height, null);
+    }
+}
