@@ -16,6 +16,9 @@ public class Paddle extends MovableObject {
         setMoveAngle(180);
         setAcceleration(0);
         move(Main.DEFAULT_FRAME_MS);
+        if (getX() < 0) {
+            setX(0);
+        }
     }
 
     // --- Di chuyển Paddle sang phải ---
@@ -23,6 +26,9 @@ public class Paddle extends MovableObject {
         setMoveAngle(0);
         setAcceleration(0);
         move(Main.DEFAULT_FRAME_MS);
+        if (getX() + getWidth() > Main.screenWidth) {
+            setX(Main.screenWidth - getWidth());
+        }
     }
 
     // --- Áp dụng hiệu ứng PowerUp cho Paddle ---
