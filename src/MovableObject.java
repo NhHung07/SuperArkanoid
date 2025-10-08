@@ -79,11 +79,11 @@ public abstract class MovableObject extends GameObject {
 
         this.moveAngleNormalization();
 
-        this.dx = this.dx + this.speed * (float)Math.cos(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
-        this.dy = this.dy + this.speed * (float)Math.sin(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
+        this.dx = this.speed * (float)Math.cos(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
+        this.dy = this.speed * (float)Math.sin(this.getMoveAngleToRadians(moveAngle)) * deltaTime;
 
-        this.addToX((int)this.dx);
-        this.addToY((int)this.dy);
+        this.addToX((int) this.dx);
+        this.addToY((int) this.dy);
     }
 
     /**
