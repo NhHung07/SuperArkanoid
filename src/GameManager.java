@@ -17,8 +17,8 @@ public class GameManager {
 
     // --- Bắt đầu game ---
     public void startGame() {
-        paddle = new Paddle(350, 550, 100, 25, 1);
-        ball = new Ball(400, 400, 20, 0.4f);
+        paddle = new Paddle(350, 550, 100, 25, 0.4f);
+        ball = new Ball(400, 400, 20, 0.3f);
         ball.setMoveAngle(-45);
         bricks = new ArrayList<>();
 //        powerUps = new ArrayList<>();
@@ -63,10 +63,12 @@ public class GameManager {
             }
 
             // Cập nhật vị trí bóng
+
             ball.update();
 
             // Kiểm tra các va chạm
             checkCollisions();
+
 
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
@@ -86,7 +88,7 @@ public class GameManager {
         if (ball.getX() <= 0) {
             ball.bounceX();
         }
-        if (ball.getX() + ball.getWidth() >= Main.screenWidth) {
+        if (ball.getX() + ball.getWidth() * 1.5f >= Main.screenWidth) {
             ball.bounceX();
         }
 

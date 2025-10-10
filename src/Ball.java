@@ -39,18 +39,25 @@ public class Ball extends MovableObject {
         // Va chạm theo trục X, thao tác với overLap để tách vật khỏi vật thể
         if (overlapX < overlapY) {
             if (dx > 0) {   // Ball nằm phía bên phải other
-                this.setX((int)(this.getX() + overlapX));
+                this.setX((int) (this.getX() + overlapX));
             } else {    // Ball nằm phía bên trái
-                this.setX((int)(this.getX() - overlapX));
+                this.setX((int) (this.getX() - overlapX));
             }
             bounceX();
         } else {
-            if (dy > 0) {   // Ball ở dưới vật thể
-                this.setY((int)(this.getY() + overlapY));
-            } else {    // Ball ở trên vật thể
-                this.setY((int)(this.getY() - overlapY));
+            if (!(other instanceof Paddle)) {
+                if (dy > 0) {   // Ball ở dưới vật thể
+                    this.setY((int) (this.getY() + overlapY));
+                } else {    // Ball ở trên vật thể
+                    this.setY((int) (this.getY() - overlapY));
+                }
+                bounceY();
+            } else {
+                this.setY((int) (this.getY() - overlapY));
+                float hitPosition = (centerX - otherCenterX) / (other.getWidth() / 2f);
+                float angle = hitPosition * 75 - 90;
+                setMoveAngle(angle);
             }
-            bounceY();
         }
     }
 
