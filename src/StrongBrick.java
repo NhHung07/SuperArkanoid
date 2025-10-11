@@ -1,12 +1,11 @@
 import java.awt.*;
 
 public class StrongBrick extends Brick {
+    /**
+     * create unbreakable brick as an outline for future maps
+     */
     public StrongBrick(int x, int y, int width, int height) {
         super(x, y, width, height, -1, Color.gray);
-    }
-
-    public StrongBrick(int x, int y, int width, int height, Color color) {
-        super(x, y, width, height, -1, color);
     }
 
     /*note: đáng ra gạch này sẽ không chịu damage, nhưng t làm thế để trêu ngươi đứa nào gà quá (aka tao =)))) )

@@ -3,6 +3,9 @@ import java.awt.*;
 public class PowerUpBrick extends Brick {
     protected int power_up;
 
+    /**
+     * a brick that drop power up upon destroyed
+     */
     public PowerUpBrick(int x, int y, int width, int height, int power_up, Color color) {
         super(x, y, width,height, 1, color);
         this.power_up = power_up;
