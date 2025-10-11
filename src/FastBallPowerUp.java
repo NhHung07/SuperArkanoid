@@ -1,2 +1,2 @@
-public class FastBallPowerUp  extends PowerUp {
-}
+//public class FastBallPowerUp  extends PowerUp {
+//}
