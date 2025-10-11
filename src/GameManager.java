@@ -8,6 +8,8 @@ public class GameManager {
     private List<Brick> bricks;
 //    private List<PowerUp> powerUps;
 
+    private boolean spaceReleased = true;
+
     // --- Trạng thái người chơi ---
     private int score;
     private int lives;
@@ -18,7 +20,7 @@ public class GameManager {
     // --- Bắt đầu game ---
     public void startGame() {
         paddle = new Paddle(350, 550, 100, 25, 0.4f);
-        ball = new Ball(400, 400, 20, 0.3f);
+        ball = new Ball(400, 530, 20, 0.4f);
         ball.setMoveAngle(-45);
         bricks = new ArrayList<>();
 //        powerUps = new ArrayList<>();
@@ -37,17 +39,28 @@ public class GameManager {
     public void updateGame(InputHandler input) {
         // --- Khi ở menu ---
         if (gameState == GameState.MENU) {
-            if (input.isSpacePressed()) {
+            if (input.isSpacePressed() && spaceReleased) {
                 setGameState(GameState.RUNNING);
+                spaceReleased = false;
             }
+
+            if (!input.isSpacePressed()) {
+                spaceReleased = true;
+            }
+
             return;
         }
 
         // --- Khi game over ---
         if (gameState == GameState.GAME_OVER) {
-            if (input.isSpacePressed()) {
+            if (input.isSpacePressed() && spaceReleased) {
                 startGame();
                 setGameState(GameState.RUNNING);
+                spaceReleased = false;
+            }
+
+            if (!input.isSpacePressed()) {
+                spaceReleased = true;
             }
             return;
         }
@@ -55,11 +68,24 @@ public class GameManager {
         // --- Khi đang chơi ---
         if (gameState == GameState.RUNNING) {
             // Xử lý di chuyển paddle
+            if (!input.isSpacePressed()) {
+                spaceReleased = true;
+            }
+
             if (input.isLeftPressed()) {
                 paddle.moveLeft();
             }
             if (input.isRightPressed()) {
                 paddle.moveRight();
+            }
+
+            if (!ball.isLaunched()) {
+                ball.ballOnPaddle(paddle);
+            }
+
+            if (input.isSpacePressed() && !ball.isLaunched() && spaceReleased) {
+                ball.launch();
+                spaceReleased = false;
             }
 
             // Cập nhật vị trí bóng
@@ -125,8 +151,7 @@ public class GameManager {
     public void resetBallAndPaddle() {
         paddle.setX(400);
         paddle.setY(550);
-        ball.setX(400);
-        ball.setY(400);
+        ball.ballOnPaddle(paddle);
     }
 
     // --- Kết thúc game khi hết mạng ---

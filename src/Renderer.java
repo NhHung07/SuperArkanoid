@@ -35,13 +35,13 @@ public class Renderer extends JPanel {
 
         // --- Vẽ Paddle ---
         Paddle paddle = game.getPaddle();
-        g2d.setColor(Color.BLUE);
+        g2d.setColor(Color.RED);
         g2d.fillRect(paddle.getX(), paddle.getY(), paddle.getWidth(), paddle.getHeight());
 
         // --- Vẽ Bóng ---
         Ball ball = game.getBall();
         g2d.setColor(Color.GREEN);
-        g2d.fillOval(ball.getX(), ball.getY(),(int) (ball.getWidth() / 2f), (int) (ball.getHeight() /2f));
+        g2d.fillOval(ball.getX(), ball.getY(),(int) (ball.getWidth()), (int) (ball.getHeight()));
 
         // --- Vẽ Các Viên Gạch ---
         for (Brick brick : game.getBricks()) {

@@ -1,14 +1,43 @@
 import java.util.List;
 
 public class Ball extends MovableObject {
+
+    private boolean launched = false; // Kiểm tra bóng được thả chưa
+
     // --- Constructor ---
     public Ball(int x, int y, int size, float speed) {
         super(x, y, size, size, speed);
     }
 
 
+    public boolean isLaunched() {
+        return launched;
+    }
+
+    public void setLaunched(boolean launched) {
+        this.launched = launched;
+    }
+
+    public void launch() {
+        launched = true;
+        //random góc của ball
+        float angle = (float) (Math.random() * (-120) - 30);
+        setMoveAngle(angle);
+        setAcceleration(0);
+    }
+
+    // Khi bóng vẫn còn ở paddle thì di bóng theo paddle
+    public void ballOnPaddle(Paddle paddle) {
+        launched = false;
+
+        setX(paddle.getX() + paddle.getWidth() / 2 - getWidth() / 2);
+        setY(paddle.getY() - getHeight() - 1);
+    }
+
     public void update() {
-        move(Main.DEFAULT_FRAME_MS);
+        if (launched) {
+            move(Main.DEFAULT_FRAME_MS);
+        }
     }
 
     // --- Xử lý va chạm giữa bóng và một vật thể ---
