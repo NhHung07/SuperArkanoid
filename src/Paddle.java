@@ -1,3 +1,5 @@
+import java.awt.*;
+
 public class Paddle extends MovableObject {
     // PowerUp hiện tại mà Paddle đang có
 //    private PowerUp currentPowerUp;
@@ -39,4 +41,9 @@ public class Paddle extends MovableObject {
 //    public void clearPowerUp() {
 //        this.currentPowerUp = null;
 //    }
+
+    public void render(Graphics2D g2d) {
+        g2d.setColor(Color.RED);
+        g2d.fillRect(getX(), getY(), getWidth(), getHeight());
+    }
 }

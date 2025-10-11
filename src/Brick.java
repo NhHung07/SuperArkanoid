@@ -50,4 +50,9 @@ public class Brick extends GameObject {
     public void setColor(Color color) {
         this.color = color;
     }
+
+    public void render(Graphics2D g2d) {
+        g2d.setColor(getColor());
+        g2d.fillRect(getX(), getY(), getWidth(), getHeight());
+    }
 }

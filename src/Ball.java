@@ -1,3 +1,4 @@
+import java.awt.*;
 import java.util.List;
 
 public class Ball extends MovableObject {
@@ -110,5 +111,10 @@ public class Ball extends MovableObject {
                 getX() + getWidth() > other.getX() &&          //cạnh phải của A > cạnh trái của B
                 getY() < other.getY() + other.getHeight() &&   //cạnh trên của A < cạnh dưới của B
                 getY() + getHeight() > other.getY());          //cạnh dưới của A > cạnh trên của B
+    }
+
+    public void render(Graphics2D g2d) {
+        g2d.setColor(Color.GREEN);
+        g2d.fillOval(getX(), getY(), getWidth(), getHeight());
     }
 }
