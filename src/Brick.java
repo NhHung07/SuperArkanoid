@@ -1,16 +1,13 @@
 import java.awt.*;
-import java.util.ArrayList;
 
 public class Brick extends GameObject {
-    private int hitPoints;
-    private int type;
-    private Color color;
+    protected int hitPoints;
+    protected Color color;
 
     // --- Constructor ---
-    public Brick(int x, int y, int width, int height,  int hitPoints, int type, Color color) {
+    public Brick(int x, int y, int width, int height,  int hitPoints, Color color) {
         super(x, y, width, height);
         this.hitPoints = hitPoints;
-        this.type = type;
         this.color = color;
     }
 
@@ -19,6 +16,10 @@ public class Brick extends GameObject {
         if (hitPoints > 0) {
             hitPoints--;
         }
+    }
+
+    public void deathSound() {
+        //tạo tiếng động khi bị phá hủy, sẽ thêm vào khi biết cách chạy nhạc
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
@@ -33,14 +34,6 @@ public class Brick extends GameObject {
 
     public void setHitPoints(int hitPoints) {
         this.hitPoints = hitPoints;
-    }
-
-    public int getType() {
-        return type;
-    }
-
-    public void setType(int type) {
-        this.type = type;
     }
 
     public Color getColor() {
