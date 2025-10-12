@@ -1,2 +1,30 @@
-//public class ExpandPaddlePowerUp extends PowerUp {
-//}
+public class ExpandPaddlePowerUp extends PowerUp {
+    public ExpandPaddlePowerUp(int x, int y, int width, int height, float duration) {
+        super(x, y, width, height, "assets/image/ExpandPaddlePowerUp.png", PowerUp.EXPAND_PADDLE_POWER_UP, duration);
+        this.loadImage();
+    }
+
+    public void applyEffectToPaddle(Paddle paddle) {
+//        super.applyEffect(paddle);
+
+        //để tránh trán viền khi tăng kích cỡ thì phải lùi tọa độ về 1 đoạn bằng đoạn tăng lên của kích cỡ
+        paddle.setX(paddle.getX() - paddle.getWidth());
+        paddle.setY(paddle.getY() - paddle.getHeight());
+
+        //tăng kích cỡ lên 2 lần
+        paddle.setWidth(paddle.getWidth() * 2);
+        paddle.setHeight(paddle.getHeight() * 2);
+    }
+
+    public void removeEffectFromPaddle(Paddle paddle) {
+//        super.removeEffect(paddle);
+
+        //trả về tọa độ chuẩn
+        paddle.setX(paddle.getX() + paddle.getWidth());
+        paddle.setY(paddle.getY() + paddle.getHeight());
+
+        //trả về kích cỡ ban đầu
+        paddle.setWidth(paddle.getWidth() / 2);
+        paddle.setHeight(paddle.getHeight() / 2);
+    }
+}
