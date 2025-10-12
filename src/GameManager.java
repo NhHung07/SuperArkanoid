@@ -6,7 +6,10 @@ public class GameManager {
     private Paddle paddle;
     private Ball ball;
     private List<Brick> bricks;
-//    private List<PowerUp> powerUps;
+    private List<PowerUp> powerUps;
+
+    // --- Các hằng số
+    public static final float BALL_INITIAL_SPEED = 0.4f;
 
     // --- Trạng thái người chơi ---
     private int score;
@@ -18,10 +21,10 @@ public class GameManager {
     // --- Bắt đầu game ---
     public void startGame() {
         paddle = new Paddle(350, 550, 100, 25, 1);
-        ball = new Ball(400, 400, 20, 0.4f);
+        ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED);
         ball.setMoveAngle(-45);
         bricks = new ArrayList<>();
-//        powerUps = new ArrayList<>();
+        powerUps = new ArrayList<>();
         score = 0;
         lives = 5;
 
@@ -31,6 +34,8 @@ public class GameManager {
                 bricks.add(new NormalBrick(100 + 63 * j, 50 + 53 * i, 60, 50));
             }
         }
+
+        // --- Sinh các Power Up tương ứng với Power Up Brick
     }
 
     // --- Cập nhật game sau mỗi khung hình ---
@@ -64,6 +69,11 @@ public class GameManager {
 
             // Cập nhật vị trí bóng
             ball.update();
+
+            // Cập nhật vị trí Power Up
+            for (PowerUp powerUp : powerUps) {
+                powerUp.update(Main.DEFAULT_FRAME_MS);
+            }
 
             // Kiểm tra các va chạm
             checkCollisions();
@@ -146,9 +156,9 @@ public class GameManager {
         return bricks;
     }
 
-//    public List<PowerUp> getPowerUps() {
-//        return powerUps;
-//    }
+    public List<PowerUp> getPowerUps() {
+        return powerUps;
+    }
 
     public int getScore() {
         return score;
