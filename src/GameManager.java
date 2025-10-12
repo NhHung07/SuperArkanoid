@@ -6,7 +6,8 @@ public class GameManager {
     private Paddle paddle;
     private Ball ball;
     private List<Brick> bricks;
-//    private List<PowerUp> powerUps;
+//      private List<PowerUp> powerUps;
+    private SoundManager soundManager = new SoundManager();
 
     // --- Trạng thái người chơi ---
     private int score;
@@ -163,6 +164,26 @@ public class GameManager {
     }
 
     public void setGameState(GameState gameState) {
+        if (this.gameState == gameState) {
+            return;
+        }
+
         this.gameState = gameState;
+
+        soundManager.stopAll();
+
+        if (gameState == GameState.RUNNING) {
+            soundManager.playSound("background.wav",true);
+        } else if (gameState == GameState.GAME_OVER) {
+            soundManager.playSound("background.wav",true);
+        } else if (gameState == GameState.MENU) {
+            soundManager.playSound("background.wav",true);
+        } else {
+            soundManager.playSound("background.wav",true);
+        }
+    }
+
+    public SoundManager getSoundManager() {
+        return soundManager;
     }
 }

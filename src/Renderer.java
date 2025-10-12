@@ -3,10 +3,12 @@ import java.awt.*;
 
 public class Renderer extends JPanel {
     private GameManager game;
+    private MenuPanel menu;
 
     // --- Khởi tạo Renderer và cấu hình giao diện vẽ ---
     public Renderer(GameManager game) {
         this.game = game;
+        this.menu = new MenuPanel(game);
         setFocusable(true);
         setBackground(Color.BLACK);
     }
@@ -21,8 +23,7 @@ public class Renderer extends JPanel {
 
         // --- Giao diện Menu ---
         if (game.getGameState() == GameState.MENU) {
-            g2d.setColor(Color.YELLOW);
-            g2d.drawString("Press SPACE to Start", 360, 300);
+            menu.render(g2d);
             return;
         }
 
@@ -35,7 +36,7 @@ public class Renderer extends JPanel {
 
         // --- Vẽ Paddle ---
         Paddle paddle = game.getPaddle();
-        g2d.setColor(Color.BLUE);
+        g2d.setColor(Color.RED);
         g2d.fillRect(paddle.getX(), paddle.getY(), paddle.getWidth(), paddle.getHeight());
 
         // --- Vẽ Bóng ---
