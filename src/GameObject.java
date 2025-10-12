@@ -2,6 +2,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
@@ -65,8 +66,16 @@ public abstract class GameObject {
         return width;
     }
 
+    public void setWidth(int width) {
+        this.width = width;
+    }
+
     public int getHeight() {
         return height;
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
     }
 
     public String getImagePath() {
@@ -82,7 +91,7 @@ public abstract class GameObject {
     // --- Đọc ảnh từ đường dẫn ---
     public void loadImage() {
         try {
-            this.image = ImageIO.read(getClass().getResourceAsStream(this.imagePath));
+            this.image = ImageIO.read(new File(this.imagePath));
         } catch (IOException e) {
             e.printStackTrace();
         }
