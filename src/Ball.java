@@ -1,14 +1,44 @@
+import java.awt.*;
 import java.util.List;
 
 public class Ball extends MovableObject {
+
+    private boolean launched = false; // Kiểm tra bóng được thả chưa
+
     // --- Constructor ---
     public Ball(int x, int y, int size, float speed) {
         super(x, y, size, size, speed);
     }
 
 
+    public boolean isLaunched() {
+        return launched;
+    }
+
+    public void setLaunched(boolean launched) {
+        this.launched = launched;
+    }
+
+    public void launch() {
+        launched = true;
+        //random góc của ball
+        float angle = (float) (Math.random() * (-120) - 30);
+        setMoveAngle(angle);
+        setAcceleration(0);
+    }
+
+    // Khi bóng vẫn còn ở paddle thì di bóng theo paddle
+    public void ballOnPaddle(Paddle paddle) {
+        launched = false;
+
+        setX(paddle.getX() + paddle.getWidth() / 2 - getWidth() / 2);
+        setY(paddle.getY() - getHeight() - 1);
+    }
+
     public void update() {
-        move(Main.DEFAULT_FRAME_MS);
+        if (launched) {
+            move(Main.DEFAULT_FRAME_MS);
+        }
     }
 
     // --- Xử lý va chạm giữa bóng và một vật thể ---
@@ -39,18 +69,25 @@ public class Ball extends MovableObject {
         // Va chạm theo trục X, thao tác với overLap để tách vật khỏi vật thể
         if (overlapX < overlapY) {
             if (dx > 0) {   // Ball nằm phía bên phải other
-                this.setX((int)(this.getX() + overlapX));
+                this.setX((int) (this.getX() + overlapX));
             } else {    // Ball nằm phía bên trái
-                this.setX((int)(this.getX() - overlapX));
+                this.setX((int) (this.getX() - overlapX));
             }
             bounceX();
         } else {
-            if (dy > 0) {   // Ball ở dưới vật thể
-                this.setY((int)(this.getY() + overlapY));
-            } else {    // Ball ở trên vật thể
-                this.setY((int)(this.getY() - overlapY));
+            if (!(other instanceof Paddle)) {
+                if (dy > 0) {   // Ball ở dưới vật thể
+                    this.setY((int) (this.getY() + overlapY));
+                } else {    // Ball ở trên vật thể
+                    this.setY((int) (this.getY() - overlapY));
+                }
+                bounceY();
+            } else {
+                this.setY((int) (this.getY() - overlapY));
+                float hitPosition = (centerX - otherCenterX) / (other.getWidth() / 2f);
+                float angle = hitPosition * 75 - 90;
+                setMoveAngle(angle);
             }
-            bounceY();
         }
     }
 
@@ -74,5 +111,10 @@ public class Ball extends MovableObject {
                 getX() + getWidth() > other.getX() &&          //cạnh phải của A > cạnh trái của B
                 getY() < other.getY() + other.getHeight() &&   //cạnh trên của A < cạnh dưới của B
                 getY() + getHeight() > other.getY());          //cạnh dưới của A > cạnh trên của B
+    }
+
+    public void render(Graphics2D g2d) {
+        g2d.setColor(Color.GREEN);
+        g2d.fillOval(getX(), getY(), getWidth(), getHeight());
     }
 }

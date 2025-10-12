@@ -99,6 +99,5 @@ public abstract class GameObject {
 
     // --- Tương lai rồi dùng ---
     public void render(Graphics2D g2d) {
-        g2d.drawImage(image, x, y, width, height, null);
     }
 }
