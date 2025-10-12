@@ -6,8 +6,7 @@ public class Paddle extends MovableObject {
 
     // --- Constructor ---
     public Paddle(int x, int y, int width, int height, float speed) {
-        super(x, y, width, height);
-        this.speed = speed;
+        super(x, y, width, height, speed);
 //        this.currentPowerUp = null;
     }
 

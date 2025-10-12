@@ -1,7 +1,14 @@
-//public class PowerUp extends GameObject {
-//    private int type;
-//    private float duration;
-//
-//    public void applyEffect(Paddle paddle) {}
-//    public void removeEffect(Paddle paddle) {}
-//}
+public class PowerUp extends MovableObject {
+    private int type;
+    private float duration;
+
+    public static final int FAST_BALL_POWER_UP = 0;
+    public static final int EXPAND_PADDLE_POWER_UP = 1;
+
+    public PowerUp(int x, int y, int width, int height, String imagePath,
+                 int type, float duration) {
+        super(x, y, width, height, imagePath,0.4f, 90);
+        this.type = type;
+        this.duration = duration;
+    }
+}

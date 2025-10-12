@@ -7,13 +7,26 @@ public abstract class MovableObject extends GameObject {
     protected float moveAngle; //input in degree
 
     // --- Constructor ---
-    public MovableObject(int x, int y, int width, int height) {
-        super(x, y, width, height);
-    }
-
     public MovableObject(int x, int y, int width, int height, float speed) {
         super(x, y, width, height);
         this.speed = speed;
+    }
+
+    public MovableObject(int x, int y, int width, int height, float speed, float moveAngle) {
+        super(x, y, width, height);
+        this.speed = speed;
+        this.moveAngle = moveAngle;
+    }
+
+    public MovableObject(int x, int y, int width, int height, String imagePath, float speed) {
+        super(x, y, width, height, imagePath);
+        this.speed = speed;
+    }
+
+    public MovableObject(int x, int y, int width, int height, String imagePath, float speed, float moveAngle) {
+        super(x, y, width, height, imagePath);
+        this.speed = speed;
+        this.moveAngle = moveAngle;
     }
 
     // --- Getter & Setter ---
