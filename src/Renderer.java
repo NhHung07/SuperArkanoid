@@ -53,5 +53,10 @@ public class Renderer extends JPanel {
         g2d.setColor(Color.YELLOW);
         g2d.drawString("Score: " + game.getScore(), 10, 20);
         g2d.drawString("Lives: " + game.getLives(), 500, 20);
+
+        // --- Vẽ các Power Up ---
+        for (PowerUp powerUp : game.getPowerUps()) {
+            powerUp.render(g2d);
+        }
     }
 }
