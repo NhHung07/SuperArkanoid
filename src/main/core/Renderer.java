@@ -1,9 +1,19 @@
+package main.core;
+
+import main.entities.*;
+import main.ui.*;
+
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 public class Renderer extends JPanel {
     private GameManager game;
     private MenuPanel menu;
+    private BufferedImage playImg;
 
     // --- Khởi tạo Renderer và cấu hình giao diện vẽ ---
     public Renderer(GameManager game) {
@@ -11,6 +21,9 @@ public class Renderer extends JPanel {
         this.menu = new MenuPanel(game);
         setFocusable(true);
         setBackground(Color.BLACK);
+        try {
+            playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
+        } catch (Exception e) {}
     }
 
     // --- Phương thức vẽ lại toàn bộ khung hình ---
@@ -33,6 +46,8 @@ public class Renderer extends JPanel {
             g2d.drawString("GAME OVER" + game.getScore(), 360, 300);
             return;
         }
+
+        g2d.drawImage(playImg, 0, 0, 800, 600, null);
 
         // --- Vẽ Paddle ---
         Paddle paddle = game.getPaddle();

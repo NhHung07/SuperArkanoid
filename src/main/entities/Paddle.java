@@ -1,3 +1,7 @@
+package main.entities;
+
+import main.core.Main;
+
 import java.awt.*;
 
 public class Paddle extends MovableObject {
@@ -5,8 +9,8 @@ public class Paddle extends MovableObject {
 //    private PowerUp currentPowerUp;
 
     // --- Constructor ---
-    public Paddle(int x, int y, int width, int height, float speed) {
-        super(x, y, width, height, speed);
+    public Paddle(int x, int y, int width, int height, float speed, String imagePath) {
+        super(x, y, width, height, speed, imagePath);
 //        this.currentPowerUp = null;
     }
 
@@ -41,8 +45,9 @@ public class Paddle extends MovableObject {
 //        this.currentPowerUp = null;
 //    }
 
+    // --- Render paddle ---
+    @Override
     public void render(Graphics2D g2d) {
-        g2d.setColor(Color.RED);
-        g2d.fillRect(getX(), getY(), getWidth(), getHeight());
+        g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
     }
 }

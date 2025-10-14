@@ -1,3 +1,5 @@
+package main.entities;
+
 public abstract class MovableObject extends GameObject {
     // Thuộc tính vật lý
     protected float dx;
@@ -18,7 +20,7 @@ public abstract class MovableObject extends GameObject {
         this.moveAngle = moveAngle;
     }
 
-    public MovableObject(int x, int y, int width, int height, String imagePath, float speed) {
+    public MovableObject(int x, int y, int width, int height, float speed, String imagePath) {
         super(x, y, width, height, imagePath);
         this.speed = speed;
     }

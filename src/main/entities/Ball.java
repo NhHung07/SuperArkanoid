@@ -1,3 +1,7 @@
+package main.entities;
+
+import main.core.Main;
+
 import java.awt.*;
 import java.util.List;
 
@@ -6,19 +10,11 @@ public class Ball extends MovableObject {
     private boolean launched = false; // Kiểm tra bóng được thả chưa
 
     // --- Constructor ---
-    public Ball(int x, int y, int size, float speed) {
-        super(x, y, size, size, speed);
+    public Ball(int x, int y, int size, float speed, String imagePath) {
+        super(x, y, size, size, speed, imagePath);
     }
 
-
-    public boolean isLaunched() {
-        return launched;
-    }
-
-    public void setLaunched(boolean launched) {
-        this.launched = launched;
-    }
-
+    // --- Random góc bật của bóng từ paddle (30 - 150) ---
     public void launch() {
         launched = true;
         //random góc của ball
@@ -27,7 +23,7 @@ public class Ball extends MovableObject {
         setAcceleration(0);
     }
 
-    // Khi bóng vẫn còn ở paddle thì di bóng theo paddle
+    // --- Đặt bóng trên paddle ---
     public void ballOnPaddle(Paddle paddle) {
         launched = false;
 
@@ -35,6 +31,7 @@ public class Ball extends MovableObject {
         setY(paddle.getY() - getHeight() - 1);
     }
 
+    // --- Update vị trí bóng ---
     public void update() {
         if (launched) {
             move(Main.DEFAULT_FRAME_MS);
@@ -113,8 +110,18 @@ public class Ball extends MovableObject {
                 getY() + getHeight() > other.getY());          //cạnh dưới của A > cạnh trên của B
     }
 
+    // --- Render bóng ---
+    @Override
     public void render(Graphics2D g2d) {
-        g2d.setColor(Color.GREEN);
-        g2d.fillOval(getX(), getY(), getWidth(), getHeight());
+        g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
+    }
+
+    // --- Getter & Setter ---
+    public boolean isLaunched() {
+        return launched;
+    }
+
+    public void setLaunched(boolean launched) {
+        this.launched = launched;
     }
 }

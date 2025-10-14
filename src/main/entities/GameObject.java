@@ -1,3 +1,5 @@
+package main.entities;
+
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -97,7 +99,6 @@ public abstract class GameObject {
         }
     }
 
-    // --- Tương lai rồi dùng ---
-    public void render(Graphics2D g2d) {
-    }
+    // --- Render vật thể ---
+    public void render(Graphics2D g2d){}
 }

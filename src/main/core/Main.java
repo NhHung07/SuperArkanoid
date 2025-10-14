@@ -1,3 +1,7 @@
+package main.core;
+
+import main.ui.*;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -6,11 +10,12 @@ public class Main extends JFrame {
     private GameManager game;
     private Renderer renderer;
     private InputHandler input;
+
     private MenuPanel menu;
 
     // --- Kích thước cửa sổ game ---
-    public static final int screenWidth = 1000;
-    public static final int screenHeight = 1000;
+    public static final int screenWidth = 816;
+    public static final int screenHeight = 639;
     public static final long DEFAULT_FRAME_MS = 16L;
 
     // --- Constructor ---

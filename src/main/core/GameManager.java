@@ -1,3 +1,10 @@
+package main.core;
+
+import main.entities.*;
+import main.ui.*;
+import main.utils.*;
+
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +17,7 @@ public class GameManager {
     private List<PowerUp> powerUps;
 
     // --- Các hằng số
-    public static final float BALL_INITIAL_SPEED = 0.4f;
+    public static final float BALL_INITIAL_SPEED = 0.6f;
 
     private boolean spaceReleased = true;
 
@@ -23,22 +30,37 @@ public class GameManager {
 
     // --- Bắt đầu game ---
     public void startGame() {
-        paddle = new Paddle(350, 550, 100, 25, 0.4f);
-        ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED);
-        ball.setMoveAngle(-45);
+        paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
+        ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED, "src/resources/images/ball.png");
         bricks = new ArrayList<>();
         powerUps = new ArrayList<>();
         score = 0;
-        lives = 5;
+        lives = 3;
 
         // --- Sinh các viên gạch ---
         for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 10; j++) {
-                bricks.add(new NormalBrick(100 + 63 * j, 50 + 53 * i, 60, 50));
+                if (i == 4) {
+                    // Hai gạch StrongBrick ở góc
+                    bricks.add(new StrongBrick(
+                            100 + 63 * j,
+                            50 + 53 * i,
+                            60,
+                            50,
+                            "src/resources/images/bricks/strongBrick.png"
+                    ));
+                } else {
+                    // Gạch thường
+                    bricks.add(new NormalBrick(
+                            100 + 63 * j,
+                            50 + 53 * i,
+                            60,
+                            50,
+                            "src/resources/images/bricks/normalBrick.png"
+                    ));
+                }
             }
         }
-
-        // --- Sinh các Power Up tương ứng với Power Up Brick
     }
 
     // --- Cập nhật game sau mỗi khung hình ---
@@ -61,7 +83,7 @@ public class GameManager {
         if (gameState == GameState.GAME_OVER) {
             if (input.isSpacePressed() && spaceReleased) {
                 startGame();
-                setGameState(GameState.RUNNING);
+                setGameState(GameState.MENU);
                 spaceReleased = false;
             }
 
@@ -147,11 +169,19 @@ public class GameManager {
             Brick brick = bricks.get(i);
             if (ball.checkCollision(brick)) {
                 ball.bounceOff(brick);
+                soundManager.playSound("src/resources/sounds/ball-normalBrick.wav", false);
                 brick.takeHit();
 
                 if (brick.isDestroyed()) {
                     bricks.remove(i);
                     score += 36;
+                    if (Math.random() < 0.2) {
+                        powerUps.add(new ExpandPaddlePowerUp(
+                                brick.getX() + brick.getWidth() / 2 - 15,
+                                brick.getY() + brick.getHeight() / 2,
+                                30, 30, 5000
+                        ));
+                    }
                 }
                 break;
             }
@@ -210,13 +240,11 @@ public class GameManager {
         soundManager.stopAll();
 
         if (gameState == GameState.RUNNING) {
-            soundManager.playSound("background.wav",true);
+            soundManager.playSound("src/resources/sounds/background.wav",true);
         } else if (gameState == GameState.GAME_OVER) {
-            soundManager.playSound("background.wav",true);
+            soundManager.playSound("src/resources/sounds/gameOver.wav",true);
         } else if (gameState == GameState.MENU) {
-            soundManager.playSound("background.wav",true);
-        } else {
-            soundManager.playSound("background.wav",true);
+            soundManager.playSound("src/resources/sounds/menu.wav",true);
         }
     }
 

@@ -1,3 +1,5 @@
+package main.entities;
+
 import java.awt.*;
 
 public class Brick extends GameObject {
@@ -5,10 +7,9 @@ public class Brick extends GameObject {
     protected Color color;
 
     // --- Constructor ---
-    public Brick(int x, int y, int width, int height,  int hitPoints, Color color) {
-        super(x, y, width, height);
+    public Brick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
+        super(x, y, width, height, imagePath);
         this.hitPoints = hitPoints;
-        this.color = color;
     }
 
     // --- Giảm số hitPoints khi bị bóng va chạm ---
@@ -44,8 +45,9 @@ public class Brick extends GameObject {
         this.color = color;
     }
 
+    // --- Render brick ---
+    @Override
     public void render(Graphics2D g2d) {
-        g2d.setColor(getColor());
-        g2d.fillRect(getX(), getY(), getWidth(), getHeight());
+        g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
     }
 }

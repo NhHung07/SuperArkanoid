@@ -1,7 +1,11 @@
+package main.entities;
+
+import main.core.GameManager;
+
 public class FastBallPowerUp  extends PowerUp {
     public FastBallPowerUp(int x, int y, int width, int height, float duration) {
         super(x, y, width, height, "assets/image/FastBallPowerUp.png", PowerUp.FAST_BALL_POWER_UP, duration);
-        this.loadImage();
+        loadImage();
     }
 
     //thêm gia tốc cho quả bóng

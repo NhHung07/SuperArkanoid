@@ -1,3 +1,7 @@
+package main.entities;
+
+import java.awt.*;
+
 public class PowerUp extends MovableObject {
     private int type;
     private float duration;
@@ -10,5 +14,10 @@ public class PowerUp extends MovableObject {
         super(x, y, width, height, imagePath,0.4f, 90);
         this.type = type;
         this.duration = duration;
+    }
+
+    @Override
+    public void render (Graphics2D g2d) {
+        g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(),null);
     }
 }

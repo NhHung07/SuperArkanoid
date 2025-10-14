@@ -1,3 +1,5 @@
+package main.entities;
+
 import java.awt.*;
 
 public class PowerUpBrick extends Brick {
@@ -6,8 +8,8 @@ public class PowerUpBrick extends Brick {
     /**
      * a brick that drop power up upon destroyed
      */
-    public PowerUpBrick(int x, int y, int width, int height, int power_up, Color color) {
-        super(x, y, width,height, 1, color);
+    public PowerUpBrick(int x, int y, int width, int height, int power_up, String imagePath) {
+        super(x, y, width,height, 1, imagePath);
         this.power_up = power_up;
     }
 

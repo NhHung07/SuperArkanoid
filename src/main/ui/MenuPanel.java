@@ -1,3 +1,8 @@
+package main.ui;
+
+import main.core.GameManager;
+import main.core.GameState;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
@@ -9,7 +14,7 @@ import java.io.File;
 public class MenuPanel implements MouseListener {
     private GameManager gameManager;
     private BufferedImage background;
-    private BufferedImage playImg, levelImg, settingsImg, exitImg;
+    private BufferedImage levelImg, howToPlayImg, settingsImg;
     private MenuState menuState = MenuState.MAIN;
 
     // --- Các vùng click tương ứng với từng nút ---
@@ -23,11 +28,10 @@ public class MenuPanel implements MouseListener {
     public MenuPanel(GameManager gameManager) {
         this.gameManager = gameManager;
         try {
-            background = ImageIO.read(new File("1.png"));
-            playImg = ImageIO.read(new File("2.png"));
+            background = ImageIO.read(new File("src/resources/images/ui/background.png"));
             levelImg = ImageIO.read(new File("3.png"));
+            howToPlayImg = ImageIO.read(new File("src/resources/images/ui/howToPlay.png"));
             settingsImg = ImageIO.read(new File("4.png"));
-            exitImg = ImageIO.read(new File("5.png"));
         } catch (IOException e) {}
     }
 
@@ -42,8 +46,8 @@ public class MenuPanel implements MouseListener {
         else if (menuState == MenuState.SETTINGS) {
             g2d.drawImage(settingsImg, 0, 0, 800, 600, null);
         }
-        else if (menuState == MenuState.HOW_TO_PLAY) {
-            g2d.drawImage(exitImg, 0, 0, 800, 600, null);
+        else  if (menuState == MenuState.HOW_TO_PLAY) {
+            g2d.drawImage(howToPlayImg, 0, 0, 800, 600, null);
         }
     }
 

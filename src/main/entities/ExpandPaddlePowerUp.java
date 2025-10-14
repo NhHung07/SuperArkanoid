@@ -1,6 +1,8 @@
+package main.entities;
+
 public class ExpandPaddlePowerUp extends PowerUp {
     public ExpandPaddlePowerUp(int x, int y, int width, int height, float duration) {
-        super(x, y, width, height, "assets/image/ExpandPaddlePowerUp.png", PowerUp.EXPAND_PADDLE_POWER_UP, duration);
+        super(x, y, width, height, "src/resources/images/powerUp/ExpandPaddlePowerUp.png", PowerUp.EXPAND_PADDLE_POWER_UP, duration);
         this.loadImage();
     }
 
