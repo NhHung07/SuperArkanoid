@@ -33,16 +33,14 @@ public class Main extends JFrame {
 
         setFocusable(true); // Cho phép nhận sự kiện phím
         requestFocusInWindow(); // Đòi quyền nhận phím ngay bây giờ
-        renderer = new Renderer(game);
+        menu = new MenuPanel(game);
+        renderer = new Renderer(game, menu);
         input = new InputHandler();
+        renderer.addMouseListener(menu);
 
         // --- Gắn renderer và input vào JFrame ---
         add(renderer);
         addKeyListener(input);
-
-        // --- Menu và Mouse Listener ---
-        menu = new MenuPanel(game);
-        renderer.addMouseListener(menu);
 
         // Hiển thị cửa sổ game
         setVisible(true);

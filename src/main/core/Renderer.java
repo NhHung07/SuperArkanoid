@@ -16,9 +16,9 @@ public class Renderer extends JPanel {
     private BufferedImage playImg;
 
     // --- Khởi tạo Renderer và cấu hình giao diện vẽ ---
-    public Renderer(GameManager game) {
+    public Renderer(GameManager game, MenuPanel menu) {
         this.game = game;
-        this.menu = new MenuPanel(game);
+        this.menu = menu;
         setFocusable(true);
         setBackground(Color.BLACK);
         try {

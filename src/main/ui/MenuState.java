@@ -4,6 +4,5 @@ public enum MenuState {
     MAIN,
     LEVEL_SELECT,
     SETTINGS,
-    HOW_TO_PLAY,
-    PLAY
+    HOW_TO_PLAY
 }

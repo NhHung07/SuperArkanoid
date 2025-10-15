@@ -16,6 +16,7 @@ public class StrongBrick extends Brick {
 
     }
 
+    @Override
     // --- Gạch không thể phá hủy ---
     public boolean isDestroyed() {
         return false;

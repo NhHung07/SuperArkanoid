@@ -17,7 +17,7 @@ public class GameManager {
     private List<PowerUp> powerUps;
 
     // --- Các hằng số
-    public static final float BALL_INITIAL_SPEED = 0.6f;
+    public static final float BALL_INITIAL_SPEED = 0.4f;
 
     private boolean spaceReleased = true;
 
@@ -163,6 +163,8 @@ public class GameManager {
                 resetBallAndPaddle();
             }
         }
+
+
 
         // --- Va chạm bóng và gạch ---
         for (int i = 0; i < bricks.size(); i++) {
