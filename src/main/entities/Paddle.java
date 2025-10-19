@@ -5,8 +5,8 @@ import main.core.Main;
 import java.awt.*;
 
 public class Paddle extends MovableObject {
-    // PowerUp hiện tại mà Paddle đang có
-//    private PowerUp currentPowerUp;
+    //PowerUp hiện tại mà Paddle đang có
+    private PowerUp currentPowerUp;
 
     // --- Constructor ---
     public Paddle(int x, int y, int width, int height, float speed, String imagePath) {
@@ -35,19 +35,29 @@ public class Paddle extends MovableObject {
     }
 
     // --- Áp dụng hiệu ứng PowerUp cho Paddle ---
-//    public void applyPowerUp(PowerUp powerUp) {
-//        this.currentPowerUp = powerUp;
-//        // Xử lý va chạm và apply powerUp
-//    }
+    public void applyPowerUp(PowerUp powerUp) {
+        if (!(powerUp instanceof ExpandPaddlePowerUp)) {
+            return;
+        }
+
+        this.currentPowerUp = powerUp;
+        currentPowerUp.applyEffect(this);
+        // Xử lý va chạm và apply powerUp
+    }
 
     // --- Xóa PowerUp hiện tại ---
-//    public void clearPowerUp() {
-//        this.currentPowerUp = null;
-//    }
+    public void clearPowerUp() {
+        currentPowerUp.removeEffect(this);
+        this.currentPowerUp = null;
+    }
 
     // --- Render paddle ---
     @Override
     public void render(Graphics2D g2d) {
         g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
+    }
+
+    public PowerUp getCurrentPowerUp() {
+        return currentPowerUp;
     }
 }

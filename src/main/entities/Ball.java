@@ -5,9 +5,10 @@ import main.core.Main;
 import java.awt.*;
 import java.util.List;
 
-public class Ball extends MovableObject {
+public class Ball extends MovableObject implements CheckCollisions {
 
     private boolean launched = false; // Kiểm tra bóng được thả chưa
+    private PowerUp currentPowerUp;
 
     // --- Constructor ---
     public Ball(int x, int y, int size, float speed, String imagePath) {
@@ -103,6 +104,7 @@ public class Ball extends MovableObject {
     }
 
     // --- Kiểm tra va chạm giữa bóng và một GameObject khác ---
+    @Override
     public boolean checkCollision(GameObject other) {
         return (getX() < other.getX() + other.getWidth() &&    //cạnh trái của A < cạnh phải của B
                 getX() + getWidth() > other.getX() &&          //cạnh phải của A > cạnh trái của B
@@ -123,5 +125,26 @@ public class Ball extends MovableObject {
 
     public void setLaunched(boolean launched) {
         this.launched = launched;
+    }
+
+    // --- Áp dụng hiệu ứng PowerUp cho Ball ---
+    public void applyPowerUp(PowerUp powerUp) {
+        if (!(powerUp instanceof FastBallPowerUp)) {
+            return;
+        }
+
+        this.currentPowerUp = powerUp;
+        currentPowerUp.applyEffect(this);
+        // Xử lý va chạm và apply powerUp
+    }
+
+    // --- Xóa PowerUp hiện tại ---
+    public void clearPowerUp() {
+        currentPowerUp.removeEffect(this);
+        this.currentPowerUp = null;
+    }
+
+    public PowerUp getCurrentPowerUp() {
+        return this.currentPowerUp;
     }
 }

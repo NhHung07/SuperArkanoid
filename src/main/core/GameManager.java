@@ -6,6 +6,7 @@ import main.utils.*;
 
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class GameManager {
@@ -117,17 +118,25 @@ public class GameManager {
             }
 
             // Cập nhật vị trí bóng
-
             ball.update();
 
             // Cập nhật vị trí Power Up
-            for (PowerUp powerUp : powerUps) {
+            Iterator<PowerUp> powerUpIterator = powerUps.iterator();
+            while (powerUpIterator.hasNext()) {
+                PowerUp powerUp = powerUpIterator.next();
                 powerUp.update(Main.DEFAULT_FRAME_MS);
+
+                // Xóa Power Up khi hết hiệu lực hoặc Power Up rơi ra ngoài màn hình
+                if (powerUp.getDuration() <= 0 || powerUp.getY() > Main.screenHeight) {
+                    powerUpIterator.remove();
+                }
             }
+
+            //kiểm tra thời gian hiệu lực của Power Up, hết thì xóa effect
+            removeEffect();
 
             // Kiểm tra các va chạm
             checkCollisions();
-
 
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
@@ -164,8 +173,6 @@ public class GameManager {
             }
         }
 
-
-
         // --- Va chạm bóng và gạch ---
         for (int i = 0; i < bricks.size(); i++) {
             Brick brick = bricks.get(i);
@@ -186,6 +193,49 @@ public class GameManager {
                     }
                 }
                 break;
+            }
+        }
+
+        // --- Va chạm giữa Paddle và Power Up
+        for (PowerUp powerUp : powerUps) {
+            if (powerUp.checkCollision(paddle)) {
+                //apply effect cho cả ball và paddle
+                //nếu là fast ball power up thì đối tượng apply không phải ball thì không có gì xảy ra
+                //nếu là expand paddle power up thì đối tượng apply không phải paddle thì không có gì xảy ra
+                if (ball.getCurrentPowerUp() == null) {
+                    ball.applyPowerUp(powerUp);
+                } else if (!ball.getCurrentPowerUp().checkType(powerUp)) {
+                    ball.applyPowerUp(powerUp);
+                }
+
+                if (paddle.getCurrentPowerUp() == null) {
+                    paddle.applyPowerUp(powerUp);
+                } else if (!paddle.getCurrentPowerUp().checkType(powerUp)) {
+                    powerUp.applyEffect(paddle);
+                }
+
+                powerUps.remove(powerUp);
+
+                break;
+            }
+        }
+    }
+
+    //---Xóa effect và đặt currentPowerUp của ball và paddle về null---
+    public void removeEffect() {
+        if (ball.getCurrentPowerUp() != null) {
+            ball.getCurrentPowerUp().effectRuningOut();
+
+            if (ball.getCurrentPowerUp().getDuration() <= 0) {
+                ball.clearPowerUp();
+            }
+        }
+
+        if (paddle.getCurrentPowerUp() != null) {
+            paddle.getCurrentPowerUp().effectRuningOut();
+
+            if (paddle.getCurrentPowerUp().getDuration() <= 0) {
+                paddle.clearPowerUp();
             }
         }
     }
