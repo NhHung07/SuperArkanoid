@@ -100,16 +100,8 @@ public class BrickMaker {
         return true;
     }
 
-    public void removeStrongBrick() {
-        for (int i = 0; i < bricks.size(); i++) {
-            if (bricks.get(i) instanceof StrongBrick) {
-                bricks.remove(i);
-            }
-        }
-    }
-
     public void nextLevel() {
-        this.removeStrongBrick();
+        this.bricks.removeAll(bricks);
         this.levelPath = this.readLevel(++this.level);
         this.MakeLevel(levelPath);
     }
