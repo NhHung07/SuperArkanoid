@@ -2,9 +2,12 @@ package main.entities;
 
 import java.awt.*;
 
+import main.utils.SoundManager;
+
 public class Brick extends GameObject {
     protected int hitPoints;
     protected Color color;
+    protected SoundManager sound = new SoundManager();
 
     // --- Constructor ---
     public Brick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
@@ -19,13 +22,18 @@ public class Brick extends GameObject {
         }
     }
 
+    //tạo tiếng động khi bị phá hủy
     public void deathSound() {
-        //tạo tiếng động khi bị phá hủy, sẽ thêm vào khi biết cách chạy nhạc
+        this.sound.playSound("src/resources/sounds/ball-normalBrick.wav", false);
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
     public boolean isDestroyed() {
-        return hitPoints <= 0;
+        if (hitPoints <= 0) {
+            this.deathSound();
+            return true;
+        }
+        return false;
     }
 
     // --- Getter & Setter ---
@@ -43,6 +51,10 @@ public class Brick extends GameObject {
 
     public void setColor(Color color) {
         this.color = color;
+    }
+
+    public SoundManager getSoundManager() {
+        return sound;
     }
 
     // --- Render brick ---

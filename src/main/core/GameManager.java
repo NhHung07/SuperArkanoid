@@ -12,7 +12,7 @@ public class GameManager {
     // --- Các thành phần chính của game ---
     private Paddle paddle;
     private Ball ball;
-    private List<Brick> bricks;
+    private BrickMaker bricks;
     private SoundManager soundManager = new SoundManager();
     private List<PowerUp> powerUps;
 
@@ -32,35 +32,12 @@ public class GameManager {
     public void startGame() {
         paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
         ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED, "src/resources/images/ball.png");
-        bricks = new ArrayList<>();
         powerUps = new ArrayList<>();
         score = 0;
         lives = 3;
 
         // --- Sinh các viên gạch ---
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 10; j++) {
-                if (i == 4) {
-                    // Hai gạch StrongBrick ở góc
-                    bricks.add(new StrongBrick(
-                            100 + 63 * j,
-                            50 + 53 * i,
-                            60,
-                            50,
-                            "src/resources/images/bricks/strongBrick.png"
-                    ));
-                } else {
-                    // Gạch thường
-                    bricks.add(new NormalBrick(
-                            100 + 63 * j,
-                            50 + 53 * i,
-                            60,
-                            50,
-                            "src/resources/images/bricks/normalBrick.png"
-                    ));
-                }
-            }
-        }
+        this.bricks = new BrickMaker();
     }
 
     // --- Cập nhật game sau mỗi khung hình ---
@@ -128,6 +105,10 @@ public class GameManager {
             // Kiểm tra các va chạm
             checkCollisions();
 
+            // --- Kết thúc màn chơi ---
+        if (bricks.levelComplete()) {
+            bricks.nextLevel();
+        }
 
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
@@ -165,23 +146,15 @@ public class GameManager {
         }
 
         // --- Va chạm bóng và gạch ---
-        for (int i = 0; i < bricks.size(); i++) {
-            Brick brick = bricks.get(i);
+        for (int i = 0; i < bricks.getBricks().size(); i++) {
+            Brick brick = bricks.getBricks().get(i);
             if (ball.checkCollision(brick)) {
                 ball.bounceOff(brick);
-                soundManager.playSound("src/resources/sounds/ball-normalBrick.wav", false);
                 brick.takeHit();
 
                 if (brick.isDestroyed()) {
-                    bricks.remove(i);
+                    bricks.getBricks().remove(i);
                     score += 36;
-                    if (Math.random() < 0.2) {
-                        powerUps.add(new ExpandPaddlePowerUp(
-                                brick.getX() + brick.getWidth() / 2 - 15,
-                                brick.getY() + brick.getHeight() / 2,
-                                30, 30, 5000
-                        ));
-                    }
                 }
                 break;
             }
@@ -211,7 +184,7 @@ public class GameManager {
     }
 
     public List<Brick> getBricks() {
-        return bricks;
+        return bricks.getBricks();
     }
 
     public List<PowerUp> getPowerUps() {
