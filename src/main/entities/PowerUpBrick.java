@@ -1,9 +1,12 @@
 package main.entities;
 
+import java.util.List;
+import java.util.ArrayList;
 import java.awt.*;
 
 public class PowerUpBrick extends Brick {
     protected int power_up;
+    protected List<PowerUp> powerUps;
 
     /**
      * a brick that drop power up upon destroyed
@@ -14,9 +17,11 @@ public class PowerUpBrick extends Brick {
     }
 
     //check xem hết máu chưa, nếu hết sẽ trả true và gọi về hàm dropPowerUp()
-    public boolean isDestroy() {
+    @Override
+    public boolean isDestroyed() {
         if(this.hitPoints <= 0) {
             this.dropPowerUp();
+            this.deathSound();
             return true;
         } else {
             return false;
@@ -24,12 +29,17 @@ public class PowerUpBrick extends Brick {
     }
 
     public void dropPowerUp() {
-        //the power up will be drop if destroyed base of power_up type, will add later after the power up is coded
+        //the power up will be drop if destroyed base of power_up type
+        powerUps.add(new ExpandPaddlePowerUp(
+                    this.getX() + this.getWidth() / 2 - 15,
+                    this.getY() + this.getHeight() / 2,
+                    40, 40, 5000
+        ));
     }
 
     //--- Getter & Setter ---
-    public int getPowerUp() {
-        return this.power_up;
+    public List<PowerUp> getPowerUp() {
+        return this.powerUps;
     }
 
     public void setPowerUp(int power_up) {
