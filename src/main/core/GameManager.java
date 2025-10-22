@@ -211,7 +211,7 @@ public class GameManager {
                 if (paddle.getCurrentPowerUp() == null) {
                     paddle.applyPowerUp(powerUp);
                 } else if (!paddle.getCurrentPowerUp().checkType(powerUp)) {
-                    powerUp.applyEffect(paddle);
+                    paddle.applyPowerUp(powerUp);
                 }
 
                 powerUps.remove(powerUp);
