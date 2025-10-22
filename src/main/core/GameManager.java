@@ -30,7 +30,7 @@ public class GameManager {
 
     // --- Bắt đầu game ---
     public void startGame() {
-        paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
+        paddle = new Paddle(350, 550, 100, 25, 0.6f, "src/resources/images/paddles/paddle.png");
         ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED, "src/resources/images/ball.png");
         bricks = new ArrayList<>();
         powerUps = new ArrayList<>();
