@@ -13,12 +13,20 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class BrickMaker {
+    // --- Kích thước mỗi viên gạch ---
     public final static int width = 60;
     public final static int length = 50;
+
+    // --- Level hiện tại ---
     private int level;
+
+    // --- Đường dẫn file chứa dữ liệu level ---
     private String levelPath;
+
+    // --- Danh sách các viên gạch trong màn chơi ---
     private List<Brick> bricks;
 
+    // --- Constructor khởi tạo level 1 mặc định ---
     public BrickMaker() {
         this.level = 1;
         this.bricks = new ArrayList<>();
@@ -26,6 +34,7 @@ public class BrickMaker {
         MakeLevel(levelPath);
     }
 
+    // --- Trả về đường dẫn file ---
     public String readLevel(int level) {
         switch(level) {
             case 1: return "src/resources/level/level_1.txt";
@@ -34,14 +43,18 @@ public class BrickMaker {
         }
     }
 
+    // --- Đọc file tạo gạch ---
     public void MakeLevel(String level) {
         try (BufferedReader reader = new BufferedReader(new FileReader(level))) {
             String line;
             int i = 0;
             int j = 0;
+            // --- Sử lí từng hàng ---
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(";");
+                // --- Sử lí từng brick ---
                 for (String part : parts) {
+                    // --- Nếu là Customer Brick ---
                     if(part.length() > 2) {
                         String[] tmp = part.split(",");
                         int hitPoints = Integer.parseInt(tmp[1].trim());
@@ -52,6 +65,7 @@ public class BrickMaker {
                                     hitPoints,
                                     ""));
                     } else {
+                        // --- Nếu gạch thường ---
                         int type = Integer.parseInt(part.trim());
                         switch (type) {
                             case 1:
@@ -72,10 +86,13 @@ public class BrickMaker {
                                 "src/resources/images/bricks/strongBrick.png"
                                 ));
                                 break;
-                            default: break;
+                            default: break; // giá trị khác (0) là ô trống
                         }
                     }
+                    // --- Dịch sang cột tiếp theo ---
                     j++;
+
+                    // Mỗi hàng có
                     if (j == 10) {
                         j = 0;
                         i++;
@@ -91,6 +108,7 @@ public class BrickMaker {
         }
     }
 
+    // --- Kiểm tra xem level đã hoàn thành chưa ---
     public boolean levelComplete() {
         for (Brick brick : bricks) {
             if (!(brick instanceof StrongBrick)) {
@@ -100,12 +118,14 @@ public class BrickMaker {
         return true;
     }
 
+    // --- Tải lên level tiếp ---
     public void nextLevel() {
         this.bricks.removeAll(bricks);
         this.levelPath = this.readLevel(++this.level);
         this.MakeLevel(levelPath);
     }
 
+    // --- Getter & Setter ---
     public int getLevel() {
         return this.level;
     }

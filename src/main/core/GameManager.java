@@ -17,7 +17,7 @@ public class GameManager {
     private List<PowerUp> powerUps;
 
     // --- Các hằng số
-    public static final float BALL_INITIAL_SPEED = 0.4f;
+    public static final float BALL_INITIAL_SPEED = 0.6f;
 
     private boolean spaceReleased = true;
 
@@ -30,7 +30,7 @@ public class GameManager {
 
     // --- Bắt đầu game ---
     public void startGame() {
-        paddle = new Paddle(350, 550, 100, 25, 0.6f, "src/resources/images/paddles/paddle.png");
+        paddle = new Paddle(350, 550, 100, 25, 0.8f, "src/resources/images/paddles/paddle.png");
         ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED, "src/resources/images/ball.png");
         powerUps = new ArrayList<>();
         score = 0;
