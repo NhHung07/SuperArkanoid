@@ -35,7 +35,7 @@ public class MenuPanel implements MouseListener {
         } catch (IOException e) {}
     }
 
-    // Vẽ các trạng thái của menu
+    // --- Vẽ các trạng thái của menu ---
     public void render(Graphics2D g2d) {
         if (menuState == MenuState.MAIN) {
             g2d.drawImage(background, 0, 0, 800, 600, null);

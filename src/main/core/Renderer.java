@@ -2,6 +2,7 @@ package main.core;
 
 import main.entities.*;
 import main.ui.*;
+import main.utils.FontManager;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -14,6 +15,7 @@ public class Renderer extends JPanel {
     private GameManager game;
     private MenuPanel menu;
     private BufferedImage playImg;
+    private BufferedImage overImg;
 
     // --- Khởi tạo Renderer và cấu hình giao diện vẽ ---
     public Renderer(GameManager game, MenuPanel menu) {
@@ -23,6 +25,7 @@ public class Renderer extends JPanel {
         setBackground(Color.BLACK);
         try {
             playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
+            overImg = ImageIO.read(new File("src/resources/images/ui/over.png"));
         } catch (Exception e) {}
     }
 
@@ -42,8 +45,10 @@ public class Renderer extends JPanel {
 
         // --- Giao diện Game Over ---
         if (game.getGameState() == GameState.GAME_OVER) {
+            g2d.drawImage(overImg, 0, 0, 800, 600, null);
             g2d.setColor(Color.YELLOW);
-            g2d.drawString("GAME OVER" + game.getScore(), 360, 300);
+            g2d.setFont(FontManager.getCustomerFont(48f));
+            g2d.drawString("SCORE: " + game.getScore(), 225, 300);
             return;
         }
 
