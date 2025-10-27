@@ -82,7 +82,7 @@ public class Ball extends MovableObject {
             } else {
                 this.setY((int) (this.getY() - overlapY));
                 float hitPosition = (centerX - otherCenterX) / (other.getWidth() / 2f);
-                float angle = hitPosition * 75 - 90;
+                float angle = hitPosition * 60 - 90;
                 setMoveAngle(angle);
             }
         }
