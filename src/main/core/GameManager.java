@@ -30,7 +30,7 @@ public class GameManager {
 
     // --- Bắt đầu game ---
     public void startGame() {
-        paddle = new Paddle(350, 550, 100, 25, 0.6f, "src/resources/images/paddles/paddle.png");
+        paddle = new Paddle(350, 550, 120, 15, 0.6f, "src/resources/images/paddles/paddle.png");
         ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED, "src/resources/images/ball.png");
         powerUps = new ArrayList<>();
         score = 0;
@@ -105,6 +105,11 @@ public class GameManager {
             // Kiểm tra các va chạm
             checkCollisions();
 
+            // Cập nhật animation nổ của các viên gạch
+            for (Brick brick : bricks.getBricks()) {
+                brick.update();
+            }
+
             // --- Kết thúc màn chơi ---
         if (bricks.levelComplete()) {
             bricks.nextLevel();
@@ -150,15 +155,23 @@ public class GameManager {
         // --- Va chạm bóng và gạch ---
         for (int i = 0; i < bricks.getBricks().size(); i++) {
             Brick brick = bricks.getBricks().get(i);
+            if (brick.isDestroyed()) {
+                // Khi hiệu ứng nổ đã xong thì mới xóa thật
+                if (brick.getExplosion() == null || brick.getExplosion().isFinished()) {
+                    bricks.getBricks().remove(i);
+                    score += 36;
+                }
+                continue; // bỏ qua va chạm với bóng
+            }
             if (ball.checkCollision(brick)) {
                 ball.bounceOff(brick);
                 brick.takeHit();
 
-                if (brick.isDestroyed()) {
+                /*if (brick.isDestroyed()) {
                     bricks.getBricks().remove(i);
                     score += 36;
                 }
-                break;
+                break;*/
             }
         }
     }
