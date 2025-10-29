@@ -6,19 +6,18 @@ import main.utils.*;
 
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class GameManager {
     // --- Các thành phần chính của game ---
     private Paddle paddle;
     private Ball ball;
-    private List<Brick> bricks;
+    private BrickMaker bricks;
     private SoundManager soundManager = new SoundManager();
     private List<PowerUp> powerUps;
 
     // --- Các hằng số
-    public static final float BALL_INITIAL_SPEED = 0.4f;
+    public static final float BALL_INITIAL_SPEED = 0.6f;
 
     private boolean spaceReleased = true;
 
@@ -31,37 +30,14 @@ public class GameManager {
 
     // --- Bắt đầu game ---
     public void startGame() {
-        paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
+        paddle = new Paddle(350, 550, 100, 25, 0.8f, "src/resources/images/paddles/paddle.png");
         ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED, "src/resources/images/ball.png");
-        bricks = new ArrayList<>();
         powerUps = new ArrayList<>();
         score = 0;
         lives = 3;
 
         // --- Sinh các viên gạch ---
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 10; j++) {
-                if (i == 4) {
-                    // Hai gạch StrongBrick ở góc
-                    bricks.add(new StrongBrick(
-                            100 + 63 * j,
-                            50 + 53 * i,
-                            60,
-                            50,
-                            "src/resources/images/bricks/strongBrick.png"
-                    ));
-                } else {
-                    // Gạch thường
-                    bricks.add(new NormalBrick(
-                            100 + 63 * j,
-                            50 + 53 * i,
-                            60,
-                            50,
-                            "src/resources/images/bricks/normalBrick.png"
-                    ));
-                }
-            }
-        }
+        this.bricks = new BrickMaker();
     }
 
     // --- Cập nhật game sau mỗi khung hình ---
@@ -118,25 +94,21 @@ public class GameManager {
             }
 
             // Cập nhật vị trí bóng
+
             ball.update();
 
             // Cập nhật vị trí Power Up
-            Iterator<PowerUp> powerUpIterator = powerUps.iterator();
-            while (powerUpIterator.hasNext()) {
-                PowerUp powerUp = powerUpIterator.next();
+            for (PowerUp powerUp : powerUps) {
                 powerUp.update(Main.DEFAULT_FRAME_MS);
-
-                // Xóa Power Up khi hết hiệu lực hoặc Power Up rơi ra ngoài màn hình
-                if (powerUp.getDuration() <= 0 || powerUp.getY() > Main.screenHeight) {
-                    powerUpIterator.remove();
-                }
             }
-
-            //kiểm tra thời gian hiệu lực của Power Up, hết thì xóa effect
-            removeEffect();
 
             // Kiểm tra các va chạm
             checkCollisions();
+
+            // --- Kết thúc màn chơi ---
+        if (bricks.levelComplete()) {
+            bricks.nextLevel();
+        }
 
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
@@ -173,69 +145,20 @@ public class GameManager {
             }
         }
 
+
+
         // --- Va chạm bóng và gạch ---
-        for (int i = 0; i < bricks.size(); i++) {
-            Brick brick = bricks.get(i);
+        for (int i = 0; i < bricks.getBricks().size(); i++) {
+            Brick brick = bricks.getBricks().get(i);
             if (ball.checkCollision(brick)) {
                 ball.bounceOff(brick);
-                soundManager.playSound("src/resources/sounds/ball-normalBrick.wav", false);
                 brick.takeHit();
 
                 if (brick.isDestroyed()) {
-                    bricks.remove(i);
+                    bricks.getBricks().remove(i);
                     score += 36;
-                    if (Math.random() < 0.2) {
-                        powerUps.add(new ExpandPaddlePowerUp(
-                                brick.getX() + brick.getWidth() / 2 - 15,
-                                brick.getY() + brick.getHeight() / 2,
-                                30, 30, 5000
-                        ));
-                    }
                 }
                 break;
-            }
-        }
-
-        // --- Va chạm giữa Paddle và Power Up
-        for (PowerUp powerUp : powerUps) {
-            if (powerUp.checkCollision(paddle)) {
-                //apply effect cho cả ball và paddle
-                //nếu là fast ball power up thì đối tượng apply không phải ball thì không có gì xảy ra
-                //nếu là expand paddle power up thì đối tượng apply không phải paddle thì không có gì xảy ra
-                if (ball.getCurrentPowerUp() == null) {
-                    ball.applyPowerUp(powerUp);
-                } else if (!ball.getCurrentPowerUp().checkType(powerUp)) {
-                    ball.applyPowerUp(powerUp);
-                }
-
-                if (paddle.getCurrentPowerUp() == null) {
-                    paddle.applyPowerUp(powerUp);
-                } else if (!paddle.getCurrentPowerUp().checkType(powerUp)) {
-                    powerUp.applyEffect(paddle);
-                }
-
-                powerUps.remove(powerUp);
-
-                break;
-            }
-        }
-    }
-
-    //---Xóa effect và đặt currentPowerUp của ball và paddle về null---
-    public void removeEffect() {
-        if (ball.getCurrentPowerUp() != null) {
-            ball.getCurrentPowerUp().effectRuningOut();
-
-            if (ball.getCurrentPowerUp().getDuration() <= 0) {
-                ball.clearPowerUp();
-            }
-        }
-
-        if (paddle.getCurrentPowerUp() != null) {
-            paddle.getCurrentPowerUp().effectRuningOut();
-
-            if (paddle.getCurrentPowerUp().getDuration() <= 0) {
-                paddle.clearPowerUp();
             }
         }
     }
@@ -263,7 +186,7 @@ public class GameManager {
     }
 
     public List<Brick> getBricks() {
-        return bricks;
+        return bricks.getBricks();
     }
 
     public List<PowerUp> getPowerUps() {

@@ -12,9 +12,7 @@ public class StrongBrick extends Brick {
 
 
     @Override
-    public void takeHit() {
-
-    }
+    public void takeHit() {}
 
     @Override
     // --- Gạch không thể phá hủy ---
