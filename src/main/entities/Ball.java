@@ -1,11 +1,12 @@
 package main.entities;
 
 import main.core.Main;
+import main.physics.Collision;
 
 import java.awt.*;
 import java.util.List;
 
-public class Ball extends MovableObject implements CheckCollisions {
+public class Ball extends MovableObject implements Collision {
 
     private boolean launched = false; // Kiểm tra bóng được thả chưa
     private PowerUp currentPowerUp;
@@ -129,13 +130,8 @@ public class Ball extends MovableObject implements CheckCollisions {
 
     // --- Áp dụng hiệu ứng PowerUp cho Ball ---
     public void applyPowerUp(PowerUp powerUp) {
-        if (!(powerUp instanceof FastBallPowerUp)) {
-            return;
-        }
-
         this.currentPowerUp = powerUp;
         currentPowerUp.applyEffect(this);
-        // Xử lý va chạm và apply powerUp
     }
 
     // --- Xóa PowerUp hiện tại ---

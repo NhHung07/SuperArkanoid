@@ -3,6 +3,8 @@ package main.entities;
 import main.core.GameManager;
 
 public class FastBallPowerUp  extends PowerUp {
+    private float ballInitialSpeed;
+
     public FastBallPowerUp(int x, int y, int width, int height) {
         super(x, y, width, height, "src/resources/images/powerUp/FastBallPowerUp.png");
         loadImage();
@@ -24,6 +26,8 @@ public class FastBallPowerUp  extends PowerUp {
 
         Ball ball = (Ball) other;
 
+        ballInitialSpeed = ball.getSpeed();
+
         ball.setAcceleration(0.0005f);
     }
 
@@ -37,6 +41,6 @@ public class FastBallPowerUp  extends PowerUp {
         Ball ball = (Ball) other;
 
         ball.setAcceleration(0);
-        ball.setSpeed(GameManager.BALL_INITIAL_SPEED);
+        ball.setSpeed(ballInitialSpeed);
     }
 }

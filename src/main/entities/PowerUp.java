@@ -1,21 +1,20 @@
 package main.entities;
-
-import main.core.GameManager;
 import main.core.Main;
+import main.physics.Collision;
 
 import java.awt.*;
 
-public abstract class PowerUp extends MovableObject implements CheckCollisions {
+public abstract class PowerUp extends MovableObject implements Collision {
     private long duration;
     private int type;
 
     public static final int ExpandPaddle = 0;
     public static final int FastBall = 1;
 
-    // --- Tạo ra Power Up với duration mặc định là 4 giây ---
+    // --- Tạo ra Power Up với duration mặc định là 100 frames ---
     public PowerUp(int x, int y, int width, int height, String imagePath) {
         super(x, y, width, height, imagePath,0.4f, 90);
-        this.duration = 4000;
+        this.duration = Main.DEFAULT_FRAME_MS * 100;
     }
 
     public PowerUp(int x, int y, int width, int height, String imagePath, long duration) {
@@ -34,8 +33,8 @@ public abstract class PowerUp extends MovableObject implements CheckCollisions {
         g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(),null);
     }
 
-    // --- Kiểm tra va chạm giữa Power Up và Paddle ---
     @Override
+    // --- Kiểm tra va chạm giữa Power Up và Paddle ---
     public boolean checkCollision(GameObject other) {
         //Chỉ kiểm ra va chạm giữa Power Up và Paddle
         //Bỏ qua va chạm với các Object khác
@@ -63,6 +62,10 @@ public abstract class PowerUp extends MovableObject implements CheckCollisions {
 
     public long getDuration() {
         return this.duration;
+    }
+
+    public void setDurationToMax() {
+        this.duration = Main.DEFAULT_FRAME_MS * 100;
     }
 
     public void effectRuningOut() {

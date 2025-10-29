@@ -23,11 +23,9 @@ public class ExpandPaddlePowerUp extends PowerUp {
 
         //để tránh trán viền khi tăng kích cỡ thì phải lùi tọa độ về 1 đoạn bằng đoạn tăng lên của kích cỡ
         paddle.setX(paddle.getX() - paddle.getWidth());
-        paddle.setY(paddle.getY() - paddle.getHeight());
 
         //tăng kích cỡ lên 2 lần
         paddle.setWidth(paddle.getWidth() * 2);
-        paddle.setHeight(paddle.getHeight() * 2);
     }
 
     @Override
@@ -40,10 +38,8 @@ public class ExpandPaddlePowerUp extends PowerUp {
 
         //trả về tọa độ chuẩn
         paddle.setX(paddle.getX() + paddle.getWidth());
-        paddle.setY(paddle.getY() + paddle.getHeight());
 
         //trả về kích cỡ ban đầu
         paddle.setWidth(paddle.getWidth() / 2);
-        paddle.setHeight(paddle.getHeight() / 2);
     }
 }

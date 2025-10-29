@@ -17,9 +17,6 @@ public class GameManager {
     private SoundManager soundManager = new SoundManager();
     private List<PowerUp> powerUps;
 
-    // --- Các hằng số
-    public static final float BALL_INITIAL_SPEED = 0.4f;
-
     private boolean spaceReleased = true;
 
     // --- Trạng thái người chơi ---
@@ -32,9 +29,10 @@ public class GameManager {
     // --- Bắt đầu game ---
     public void startGame() {
         paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
-        ball = new Ball(400, 400, 20, BALL_INITIAL_SPEED, "src/resources/images/ball.png");
+        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/ball.png");
         bricks = new ArrayList<>();
         powerUps = new ArrayList<>();
+        powerUps.add(new ExpandPaddlePowerUp(400, 450, 40, 40));
         score = 0;
         lives = 3;
 
@@ -197,26 +195,31 @@ public class GameManager {
         }
 
         // --- Va chạm giữa Paddle và Power Up
-        for (PowerUp powerUp : powerUps) {
-            if (powerUp.checkCollision(paddle)) {
+        for (int i = 0; i < powerUps.size(); i++) {
+            if (powerUps.get(i).checkCollision(paddle)) {
                 //apply effect cho cả ball và paddle
                 //nếu là fast ball power up thì đối tượng apply không phải ball thì không có gì xảy ra
                 //nếu là expand paddle power up thì đối tượng apply không phải paddle thì không có gì xảy ra
                 if (ball.getCurrentPowerUp() == null) {
-                    ball.applyPowerUp(powerUp);
-                } else if (!ball.getCurrentPowerUp().checkType(powerUp)) {
-                    ball.applyPowerUp(powerUp);
+                    ball.applyPowerUp(powerUps.get(i));
+                } else if (!ball.getCurrentPowerUp().checkType(powerUps.get(i))) {
+                    ball.applyPowerUp(powerUps.get(i));
+                } else {
+                    //nếu va chạm với power up cùng loại với power up đang apply effect thì cho duration về max
+                    ball.getCurrentPowerUp().setDurationToMax();
                 }
 
                 if (paddle.getCurrentPowerUp() == null) {
-                    paddle.applyPowerUp(powerUp);
-                } else if (!paddle.getCurrentPowerUp().checkType(powerUp)) {
-                    paddle.applyPowerUp(powerUp);
+                    paddle.applyPowerUp(powerUps.get(i));
+                } else if (!paddle.getCurrentPowerUp().checkType(powerUps.get(i))) {
+                    paddle.applyPowerUp(powerUps.get(i));
+                } else {
+                    //nếu va chạm với power up cùng loại với power up đang apply effect thì cho duration về max
+                    paddle.getCurrentPowerUp().setDurationToMax();
                 }
 
-                powerUps.remove(powerUp);
-
-                break;
+                powerUps.remove(i);
+                i--;
             }
         }
     }
