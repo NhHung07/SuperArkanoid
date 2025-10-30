@@ -136,6 +136,15 @@ public class GameManager {
             // Kiểm tra các va chạm
             checkCollisions();
 
+            // Cập nhật animation nổ của các viên gạch
+            for (Brick brick : bricks.getBricks()) {
+                brick.update();
+            }
+
+            // --- Kết thúc màn chơi ---
+        if (bricks.levelComplete()) {
+            bricks.nextLevel();
+        }
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
                 gameOver();
@@ -154,7 +163,7 @@ public class GameManager {
         if (ball.getX() <= 0) {
             ball.bounceX();
         }
-        if (ball.getX() + ball.getWidth() * 1.5f >= Main.screenWidth) {
+        if (ball.getX() + ball.getWidth() + 10 >= Main.screenWidth) {
             ball.bounceX();
         }
 
@@ -172,15 +181,25 @@ public class GameManager {
         }
 
         // --- Va chạm bóng và gạch ---
-        for (int i = 0; i < bricks.size(); i++) {
-            Brick brick = bricks.get(i);
+        for (int i = 0; i < bricks.getBricks().size(); i++) {
+            Brick brick = bricks.getBricks().get(i);
+            if (brick.isDestroyed()) {
+                // Khi hiệu ứng nổ đã xong thì mới xóa thật
+                if (brick.getExplosion() == null || brick.getExplosion().isFinished()) {
+                    bricks.getBricks().remove(i);
+                    score += 36;
+                }
+                continue; // bỏ qua va chạm với bóng
+            }
             if (ball.checkCollision(brick)) {
                 ball.bounceOff(brick);
                 soundManager.playSound("src/resources/sounds/ball-normalBrick.wav", false);
                 brick.takeHit();
-
                 if (brick.isDestroyed()) {
                     bricks.remove(i);
+                }
+                /*if (brick.isDestroyed()) {
+                    bricks.getBricks().remove(i);
                     score += 36;
                     if (Math.random() < 0.2) {
                         powerUps.add(new ExpandPaddlePowerUp(
@@ -190,7 +209,7 @@ public class GameManager {
                         ));
                     }
                 }
-                break;
+                break;*/
             }
         }
 

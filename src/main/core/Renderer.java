@@ -26,7 +26,7 @@ public class Renderer extends JPanel {
         try {
             playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
             overImg = ImageIO.read(new File("src/resources/images/ui/over.png"));
-        } catch (Exception e) {}
+        } catch (Exception e) {e.printStackTrace();}
     }
 
     // --- Phương thức vẽ lại toàn bộ khung hình ---

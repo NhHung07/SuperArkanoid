@@ -36,8 +36,8 @@ public class Paddle extends MovableObject {
 
     // --- Áp dụng hiệu ứng PowerUp cho Paddle ---
     public void applyPowerUp(PowerUp powerUp) {
-        currentPowerUp.applyEffect(this);
         this.currentPowerUp = powerUp;
+        currentPowerUp.applyEffect(this);
     }
 
     // --- Xóa PowerUp hiện tại ---

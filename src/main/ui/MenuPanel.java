@@ -29,10 +29,10 @@ public class MenuPanel implements MouseListener {
         this.gameManager = gameManager;
         try {
             background = ImageIO.read(new File("src/resources/images/ui/background.png"));
-            levelImg = ImageIO.read(new File("3.png"));
+            levelImg = ImageIO.read(new File("src/resources/images/ui/selectLevel.png"));
             howToPlayImg = ImageIO.read(new File("src/resources/images/ui/howToPlay.png"));
-            settingsImg = ImageIO.read(new File("4.png"));
-        } catch (IOException e) {}
+            settingsImg = ImageIO.read(new File("src/resources/images/ui/howToPlay.png"));
+        } catch (IOException e) {e.printStackTrace();}
     }
 
     // --- Vẽ các trạng thái của menu ---
@@ -76,7 +76,7 @@ public class MenuPanel implements MouseListener {
         }
         else {
             // Các nút "Back" trong sub-menu
-            if (new Rectangle(50, 500, 150, 50).contains(point)) {
+            if (new Rectangle(300, 430, 200, 100).contains(point)) {
                 menuState = MenuState.MAIN;
             }
         }
