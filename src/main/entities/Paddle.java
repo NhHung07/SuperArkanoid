@@ -1,6 +1,8 @@
 package main.entities;
 
 import main.core.Main;
+import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.entities.PowerUp.PowerUp;
 
 import java.awt.*;
 
@@ -11,7 +13,7 @@ public class Paddle extends MovableObject {
     // --- Constructor ---
     public Paddle(int x, int y, int width, int height, float speed, String imagePath) {
         super(x, y, width, height, speed, imagePath);
-//        this.currentPowerUp = null;
+        this.currentPowerUp = null;
     }
 
     // --- Di chuyển Paddle sang trái ---
@@ -36,8 +38,12 @@ public class Paddle extends MovableObject {
 
     // --- Áp dụng hiệu ứng PowerUp cho Paddle ---
     public void applyPowerUp(PowerUp powerUp) {
-        currentPowerUp.applyEffect(this);
+        if (!(powerUp instanceof ExpandPaddlePowerUp)) {
+            return;
+        }
+
         this.currentPowerUp = powerUp;
+        currentPowerUp.applyEffect(this);
     }
 
     // --- Xóa PowerUp hiện tại ---

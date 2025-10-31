@@ -1,15 +1,17 @@
 package main.entities;
 
 import main.core.Main;
+import main.entities.PowerUp.BallPowerUp.BallPowerUp;
+import main.entities.PowerUp.PowerUp;
 import main.physics.Collision;
 
 import java.awt.*;
-import java.util.List;
+import java.util.ArrayList;
 
 public class Ball extends MovableObject implements Collision {
 
     private boolean launched = false; // Kiểm tra bóng được thả chưa
-    private PowerUp currentPowerUp;
+    private ArrayList<PowerUp> currentPowerUps = new ArrayList<>();
 
     // --- Constructor ---
     public Ball(int x, int y, int size, float speed, String imagePath) {
@@ -128,19 +130,53 @@ public class Ball extends MovableObject implements Collision {
         this.launched = launched;
     }
 
+    public int getSize() {
+        return this.getHeight();
+    }
+
+    public void setSize(int size) {
+        this.setWidth(size);
+        this.setHeight(size);
+    }
+
     // --- Áp dụng hiệu ứng PowerUp cho Ball ---
     public void applyPowerUp(PowerUp powerUp) {
-        this.currentPowerUp = powerUp;
-        currentPowerUp.applyEffect(this);
+        if (!(powerUp instanceof BallPowerUp)) {
+            return;
+        }
+
+        currentPowerUps.add(powerUp);
+        powerUp.applyEffect(this);
     }
 
     // --- Xóa PowerUp hiện tại ---
+
     public void clearPowerUp() {
-        currentPowerUp.removeEffect(this);
-        this.currentPowerUp = null;
+        for (int i = 0; i < currentPowerUps.size(); i++) {
+            if (currentPowerUps.get(i).getDuration() <= 0) {
+                currentPowerUps.get(i).removeEffect(this);
+                currentPowerUps.remove(i);
+                i--;
+            } else {
+                currentPowerUps.get(i).effectRunningOut();
+            }
+        }
     }
 
-    public PowerUp getCurrentPowerUp() {
-        return this.currentPowerUp;
+    public ArrayList<PowerUp> getCurrentPowerUps() {
+        return currentPowerUps;
+    }
+
+    // --- Kiểm tra xem Ball đã có Power Up other chưa ---
+    public boolean havePowerUp(PowerUp other) {
+        for (PowerUp powerUp : currentPowerUps) {
+            if (powerUp.checkType(other)) {
+                //nếu có thì chỉnh duration về max
+                powerUp.addDuration();
+                return true;
+            }
+        }
+
+        return false;
     }
 }

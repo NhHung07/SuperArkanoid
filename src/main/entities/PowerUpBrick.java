@@ -1,8 +1,9 @@
 package main.entities;
 
+import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.entities.PowerUp.PowerUp;
+
 import java.util.List;
-import java.util.ArrayList;
-import java.awt.*;
 
 public class PowerUpBrick extends Brick {
     protected int power_up;

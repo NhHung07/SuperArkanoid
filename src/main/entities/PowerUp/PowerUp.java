@@ -1,5 +1,8 @@
-package main.entities;
+package main.entities.PowerUp;
 import main.core.Main;
+import main.entities.GameObject;
+import main.entities.MovableObject;
+import main.entities.Paddle;
 import main.physics.Collision;
 
 import java.awt.*;
@@ -10,16 +13,34 @@ public abstract class PowerUp extends MovableObject implements Collision {
 
     public static final int ExpandPaddle = 0;
     public static final int FastBall = 1;
+    public static final int BigBall = 2;
 
-    // --- Tạo ra Power Up với duration mặc định là 100 frames ---
-    public PowerUp(int x, int y, int width, int height, String imagePath) {
-        super(x, y, width, height, imagePath,0.4f, 90);
-        this.duration = Main.DEFAULT_FRAME_MS * 100;
+    // --- Tạo ra Power Up 30x30 với duration mặc định 200 frames---
+    public PowerUp(int x, int y, String imagePath) {
+        super(x, y, 30, 30, imagePath, 0.4f, 90);
+        loadImage();
+        this.duration = Main.DEFAULT_FRAME_MS * 200;
     }
 
-    public PowerUp(int x, int y, int width, int height, String imagePath, long duration) {
+    // --- Tạo ra Power Up với duration mặc định là 200 frames ---
+    public PowerUp(int x, int y, int width, int height, String imagePath) {
         super(x, y, width, height, imagePath,0.4f, 90);
-        this.duration = duration;
+        loadImage();
+        this.duration = Main.DEFAULT_FRAME_MS * 200;
+    }
+
+    // --- Tạo ra Power Up 30x30 với tham số duration là số frames hiệu lực ---
+    public PowerUp(int x, int y, String imagePath, int duration) {
+        super(x, y, 30, 30, imagePath, 0.4f, 90);
+        loadImage();
+        this.duration = Main.DEFAULT_FRAME_MS * duration;
+    }
+
+    //tham số duration là số frames hiệu lực
+    public PowerUp(int x, int y, int width, int height, String imagePath, int duration) {
+        super(x, y, width, height, imagePath,0.4f, 90);
+        loadImage();
+        this.duration = Main.DEFAULT_FRAME_MS * duration;
     }
 
     // --- Áp dụng hiệu ứng vào Ball hoặc Paddle ---
@@ -64,11 +85,16 @@ public abstract class PowerUp extends MovableObject implements Collision {
         return this.duration;
     }
 
-    public void setDurationToMax() {
-        this.duration = Main.DEFAULT_FRAME_MS * 100;
+    //tham số duration là số frame hiệu lực
+    public void setDuration(int duration) {
+        this.duration = Main.DEFAULT_FRAME_MS * duration;
     }
 
-    public void effectRuningOut() {
+    public void addDuration() {
+        this.duration += Main.DEFAULT_FRAME_MS * 100;
+    }
+
+    public void effectRunningOut() {
         duration -= Main.DEFAULT_FRAME_MS;
     }
 }
