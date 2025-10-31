@@ -21,7 +21,8 @@ public class Explosion {
         loadFrames();
     }
 
-    public void loadFrames() { // Nạp ảnh các frames
+    // --- Nạp ảnh các frames ---
+    public void loadFrames() {
         frames = new BufferedImage[8];
         try {
             BufferedImage explodeSheet = ImageIO.read(new File("src/resources/images/bricks/explode.png"));
@@ -47,6 +48,7 @@ public class Explosion {
         } catch(Exception e) {e.printStackTrace();}
     }
 
+    // --- Cập nhật frame tiếp theo ---
     public void update() {
         if (finished) return;
         delayCounter++;
@@ -59,7 +61,9 @@ public class Explosion {
         }
     }
 
+    // --- Vẽ vụ nổ ---
     public void render(Graphics2D g2d) {
+        // Vẽ nếu nổ chưa kết thúc
         if (!finished && frameIndex < frames.length) {
             int imgWidth = frames[frameIndex].getWidth();
             int imgHeight = frames[frameIndex].getHeight();

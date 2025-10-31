@@ -22,11 +22,11 @@ public class Renderer extends JPanel {
         this.game = game;
         this.menu = menu;
         setFocusable(true);
-        setBackground(Color.BLACK);
         try {
             playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
-            overImg = ImageIO.read(new File("src/resources/images/ui/over.png"));
-        } catch (Exception e) {e.printStackTrace();}
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     // --- Phương thức vẽ lại toàn bộ khung hình ---
@@ -37,18 +37,14 @@ public class Renderer extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
 
-        // --- Giao diện Menu ---
+        // --- Giao diện Menu(có các sub menu, gameOver, victory) ---
         if (game.getGameState() == GameState.MENU) {
             menu.render(g2d);
-            return;
-        }
-
-        // --- Giao diện Game Over ---
-        if (game.getGameState() == GameState.GAME_OVER) {
-            g2d.drawImage(overImg, 0, 0, 800, 600, null);
-            g2d.setColor(Color.YELLOW);
-            g2d.setFont(FontManager.getCustomerFont(48f));
-            g2d.drawString("SCORE: " + game.getScore(), 225, 300);
+            if (menu.getMenuState() == MenuState.GAME_OVER || menu.getMenuState() == MenuState.VICTORY) {
+                g2d.setColor(Color.YELLOW);
+                g2d.setFont(FontManager.getCustomerFont(48f));
+                g2d.drawString("SCORE: " + game.getScore(), 225, 300);
+            }
             return;
         }
 

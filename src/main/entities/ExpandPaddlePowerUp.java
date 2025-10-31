@@ -1,6 +1,7 @@
 package main.entities;
 
 public class ExpandPaddlePowerUp extends PowerUp {
+    // --- Constructor ---
     public ExpandPaddlePowerUp(int x, int y, int width, int height) {
         super(x, y, width, height, "src/resources/images/powerUp/ExpandPaddlePowerUp.png");
         this.loadImage();
@@ -13,6 +14,7 @@ public class ExpandPaddlePowerUp extends PowerUp {
         this.setType(PowerUp.ExpandPaddle);
     }
 
+    // --- Tăng kích thước paddle ---
     @Override
     public void applyEffect(GameObject other) {
         if (!(other instanceof Paddle)) {
@@ -28,6 +30,7 @@ public class ExpandPaddlePowerUp extends PowerUp {
         paddle.setWidth(paddle.getWidth() * 2);
     }
 
+    // --- Trả lại paddle ban đầu ---
     @Override
     public void removeEffect(GameObject other) {
         if (!(other instanceof Paddle)) {

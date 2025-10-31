@@ -88,6 +88,10 @@ public abstract class GameObject {
         return image;
     }
 
+    public void setImage(BufferedImage image) {
+        this.image = image;
+    }
+
     public void update() {}
 
     // --- Đọc ảnh từ đường dẫn ---

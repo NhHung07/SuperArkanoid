@@ -20,6 +20,11 @@ public class Brick extends GameObject {
         this.hitPoints = hitPoints;
     }
 
+    public Brick(int x, int y, int width, int height, int hitPoints) {
+        super(x, y, width, height);
+        this.hitPoints = hitPoints;
+    }
+
     // --- Giảm số hitPoints khi bị bóng va chạm ---
     public void takeHit() {
         if (hitPoints > 0) {
@@ -34,7 +39,7 @@ public class Brick extends GameObject {
 
     //tạo tiếng động khi bị phá hủy
     public void deathSound() {
-        this.sound.playSound("src/resources/sounds/ball-normalBrick.wav", false);
+        this.sound.playSound("src/resources/sounds/destroyBrick.wav", false);
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---

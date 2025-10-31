@@ -17,6 +17,7 @@ public abstract class PowerUp extends MovableObject implements Collision {
         this.duration = Main.DEFAULT_FRAME_MS * 100;
     }
 
+    // --- Power up constructor tự custom duration ---
     public PowerUp(int x, int y, int width, int height, String imagePath, long duration) {
         super(x, y, width, height, imagePath,0.4f, 90);
         this.duration = duration;
@@ -48,6 +49,7 @@ public abstract class PowerUp extends MovableObject implements Collision {
                 getY() + getHeight() > other.getY());          //cạnh dưới của A > cạnh trên của B
     }
 
+    // --- Kiểm tra power up có giống nhau không tránh trùng lặp ---
     public boolean checkType(PowerUp other) {
         return this.type == other.type;
     }
@@ -64,10 +66,12 @@ public abstract class PowerUp extends MovableObject implements Collision {
         return this.duration;
     }
 
+    // --- Reset lại thời gian hiệu lực ---
     public void setDurationToMax() {
         this.duration = Main.DEFAULT_FRAME_MS * 100;
     }
 
+    // --- Quản lý thời gian hiệu lực ---
     public void effectRuningOut() {
         duration -= Main.DEFAULT_FRAME_MS;
     }

@@ -26,12 +26,27 @@ public class BrickMaker {
     // --- Danh sách các viên gạch trong màn chơi ---
     private List<Brick> bricks;
 
-    // --- Constructor khởi tạo level 1 mặc định ---
+    // --- Constructor ---
     public BrickMaker() {
-        this.level = 1;
         this.bricks = new ArrayList<>();
-        this.levelPath = readLevel(level);
-        MakeLevel(levelPath);
+    }
+
+    // --- Tải màn chơi ---
+    public void makeLevel(int level) {
+        // Xóa gạch màn cũ
+        this.bricks.clear();
+
+        // Lấy đường dẫn
+        String path = readLevel(level);
+
+        // Kiểm tra có tồn tại không
+        if (path == null) {
+            System.out.println("Không tìm thấy đường dẫn");
+            return;
+        }
+
+        // Tải màn chơi
+        loadFromFile(path);
     }
 
     // --- Trả về đường dẫn file ---
@@ -39,12 +54,20 @@ public class BrickMaker {
         switch(level) {
             case 1: return "src/resources/level/level_1.txt";
             case 2: return "src/resources/level/level_2.txt";
+            case 3: return "src/resources/level/level_3.txt";
+            case 4: return "src/resources/level/level_4.txt";
+            case 5: return "src/resources/level/level_5.txt";
+            case 6: return "src/resources/level/level_6.txt";
+            case 7: return "src/resources/level/level_7.txt";
+            case 8: return "src/resources/level/level_8.txt";
+            case 9: return "src/resources/level/level_9.txt";
+            case 10: return "src/resources/level/level_10.txt";
             default: return null;
         }
     }
 
     // --- Đọc file tạo gạch ---
-    public void MakeLevel(String level) {
+    public void loadFromFile(String level) {
         try (BufferedReader reader = new BufferedReader(new FileReader(level))) {
             String line;
             int i = 0;
@@ -58,12 +81,21 @@ public class BrickMaker {
                     if(part.length() > 2) {
                         String[] tmp = part.split(",");
                         int hitPoints = Integer.parseInt(tmp[1].trim());
+                        String imagePath = null;
+                        if (hitPoints == 2) {
+                            imagePath = "src/resources/images/bricks/2.png";
+                        } else if (hitPoints == 3) {
+                            imagePath = "src/resources/images/bricks/3.png";
+                        } else if (hitPoints == 4) {
+                            imagePath = "src/resources/images/bricks/4.png";
+                        } else if (hitPoints == 5) {
+                            imagePath = "src/resources/images/bricks/5.png";
+                        }
                         bricks.add(new CustomBrick(
                                     width * j + 100,
                                     length * i + 50,
                                     width, length, 
-                                    hitPoints,
-                                    ""));
+                                    hitPoints, imagePath));
                     } else {
                         // --- Nếu gạch thường ---
                         int type = Integer.parseInt(part.trim());
@@ -116,13 +148,6 @@ public class BrickMaker {
             }
         }
         return true;
-    }
-
-    // --- Tải lên level tiếp ---
-    public void nextLevel() {
-        this.bricks.removeAll(bricks);
-        this.levelPath = this.readLevel(++this.level);
-        this.MakeLevel(levelPath);
     }
 
     // --- Getter & Setter ---
