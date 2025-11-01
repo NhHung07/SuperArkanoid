@@ -101,7 +101,7 @@ public abstract class PowerUp extends MovableObject implements Collision {
     }
 
     // --- Quản lý thời gian hiệu lực ---
-    public void effectRuningOut() {
+    public void effectRunningOut() {
         duration -= Main.DEFAULT_FRAME_MS;
     }
 }
