@@ -14,7 +14,7 @@ public abstract class PowerUp extends MovableObject implements Collision {
     // --- Tạo ra Power Up với duration mặc định là 100 frames ---
     public PowerUp(int x, int y, int width, int height, String imagePath) {
         super(x, y, width, height, imagePath,0.4f, 90);
-        this.duration = Main.DEFAULT_FRAME_MS * 100;
+        this.duration = Main.DEFAULT_FRAME_MS * 360;
     }
 
     // --- Power up constructor tự custom duration ---

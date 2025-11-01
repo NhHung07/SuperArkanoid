@@ -2,6 +2,7 @@ package main.ui;
 
 import main.core.GameManager;
 import main.core.GameState;
+import main.utils.SoundManager;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -11,10 +12,12 @@ import javax.imageio.ImageIO;
 import java.io.File;
 
 // --- Hiển thị và xử lý menu chính của game ---
-public class MenuPanel implements MouseListener {
+public class MenuPanel implements MouseListener, MouseMotionListener {
     private GameManager gameManager;
     private BufferedImage background;
     private BufferedImage levelImg, howToPlayImg, settingsImg, pausesImg, gameOverImg, victoryImg;
+    private BufferedImage volumeBarImage;
+    private BufferedImage volumeKnobImage;
     private MenuState menuState = MenuState.MAIN;
 
     // --- Các vùng click tương ứng với từng nút ---
@@ -24,9 +27,15 @@ public class MenuPanel implements MouseListener {
     private Rectangle settingsButton  = new Rectangle(300, 410, 200, 50);
     private Rectangle exitButton      = new Rectangle(300, 470, 200, 50);
 
+    // --- Thanh trượt, núm trượt chỉnh âm thanh ---
+    private Rectangle volumeSliderBar = new Rectangle(250, 300, 300, 10);
+    private Rectangle volumeSliderKnob = new Rectangle(250, 290, 20, 30);
+    private boolean isDraggingVolumeKnob = false;
+
     // --- Constructor ---
     public MenuPanel(GameManager gameManager) {
         this.gameManager = gameManager;
+
         try {
             background = ImageIO.read(new File("src/resources/images/ui/background.png"));
             levelImg = ImageIO.read(new File("src/resources/images/ui/selectLevel.png"));
@@ -35,6 +44,8 @@ public class MenuPanel implements MouseListener {
             pausesImg = ImageIO.read(new File("src/resources/images/ui/pauses.png"));
             gameOverImg = ImageIO.read(new File("src/resources/images/ui/gameOver.png"));
             victoryImg = ImageIO.read(new File("src/resources/images/ui/victory.png"));
+//            volumeBarImage = ImageIO.read(new File("src/resources/images/ui/volumeBar.png"));
+//            volumeKnobImage = ImageIO.read(new File("src/resources/images/ui/volumeKnob.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -50,6 +61,30 @@ public class MenuPanel implements MouseListener {
         }
         else if (menuState == MenuState.SETTINGS) {
             g2d.drawImage(settingsImg, 0, 0, 800, 600, null);
+
+            // Lấy âm thanh
+            SoundManager sm = gameManager.getSoundManager();
+            float currentVolume = sm.getVolume();
+
+            // Vẽ thanh trượt
+//            g2d.drawImage(volumeBarImage, volumeSliderBar.x, volumeSliderBar.y, volumeSliderBar.width, volumeSliderBar.height, null);
+            g2d.setColor(Color.GRAY);
+            g2d.fill(volumeSliderBar);
+
+            // Vị trí X nhỏ nhất của núm
+            int minX = volumeSliderBar.x;
+            // Vị trí X lớn nhất của núm
+            int maxX = volumeSliderBar.x + volumeSliderBar.width - volumeSliderKnob.width;
+            // Vị trí X hiện tại dựa trên âm lượng
+            int knobX = minX + (int)((maxX - minX) * currentVolume);
+
+            // Cập nhật vị trí thanh trượt
+            volumeSliderKnob.x = knobX;
+
+            // Vẽ núm trượt
+//            g2d.drawImage(volumeKnobImage, volumeSliderKnob.x, volumeSliderKnob.y, volumeSliderKnob.width, volumeSliderKnob.height, null);
+            g2d.setColor(Color.CYAN);
+            g2d.fill(volumeSliderKnob);
         }
         else  if (menuState == MenuState.HOW_TO_PLAY) {
             g2d.drawImage(howToPlayImg, 0, 0, 800, 600, null);
@@ -118,6 +153,11 @@ public class MenuPanel implements MouseListener {
                 menuState = MenuState.MAIN;
                 gameManager.setState(GameState.MENU, MenuState.MAIN);
             }
+
+            // Cho phép click trực tiếp lên thanh trượt để nhảy
+            if (volumeSliderBar.contains(point)) {
+                updateVolumeFromMouse(e.getX());
+            }
         } else if (menuState == MenuState.HOW_TO_PLAY) {
             if (new Rectangle(280, 460, 300, 50).contains(point)) {
                 menuState = MenuState.MAIN;
@@ -161,6 +201,45 @@ public class MenuPanel implements MouseListener {
         }
     }
 
+    // --- Hàm giúp cập nhật âm lượng ---
+    private void updateVolumeFromMouse(int mouseX) {
+        int minX = volumeSliderBar.x;
+        int maxX = volumeSliderBar.x + volumeSliderBar.width;
+
+        // Tính toán âm lượng (từ 0.0f đến 1.0f)
+        float newVolume = (float)(mouseX - minX) / (float)volumeSliderBar.width;
+
+        // Giữ giá trị trong khoảng [0.0, 1.0]
+        newVolume = Math.max(0.0f, Math.min(1.0f, newVolume));
+
+        // Cập nhật âm lượng trong SoundManager
+        gameManager.getSoundManager().setVolume(newVolume);
+    }
+
+    // --- Kiểm tra xem có nhấn chuột vào núm không ---
+    @Override
+    public void mousePressed(MouseEvent e) {
+        if (menuState == MenuState.SETTINGS) {
+            if (volumeSliderKnob.contains(e.getPoint())) {
+                isDraggingVolumeKnob = true; // Bắt đầu kéo
+            }
+        }
+    }
+
+    // --- Dừng kéo ---
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        isDraggingVolumeKnob = false;
+    }
+
+    // --- Cập nhật âm lượng nếu đang kéo ---
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        if (isDraggingVolumeKnob) {
+            updateVolumeFromMouse(e.getX());
+        }
+    }
+
     // --- Getter && Setter---
     public MenuState getMenuState() {
         return menuState;
@@ -171,8 +250,7 @@ public class MenuPanel implements MouseListener {
     }
 
 
-    @Override public void mousePressed(MouseEvent e) {}
-    @Override public void mouseReleased(MouseEvent e) {}
+    @Override public void mouseMoved(MouseEvent e) {}
     @Override public void mouseEntered(MouseEvent e) {}
     @Override public void mouseExited(MouseEvent e) {}
 }

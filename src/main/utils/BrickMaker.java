@@ -95,7 +95,7 @@ public class BrickMaker {
                                     width * j + 100,
                                     length * i + 50,
                                     width, length, 
-                                    hitPoints, imagePath));
+                                    hitPoints,imagePath));
                     } else {
                         // --- Nếu gạch thường ---
                         int type = Integer.parseInt(part.trim());

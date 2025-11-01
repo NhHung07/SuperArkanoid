@@ -35,7 +35,7 @@ public class GameManager {
 
         paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
 
-        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/balls/ball.png");
+        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/balls/ballGrey.png");
 
         powerUps = new ArrayList<>();
 
@@ -47,6 +47,26 @@ public class GameManager {
             this.bricks = new BrickMaker();
         }
         this.bricks.makeLevel(levelIndex);
+    }
+
+    // --- Tải màn chơi tiếp theo ---
+    public void loadNextLevel(int levelIndex) {
+        this.currentLevelIndex = levelIndex;
+
+        paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
+
+        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/balls/ballGrey.png");
+
+        powerUps = new ArrayList<>();
+
+        // --- Khởi tạo danh sách gạch ---
+        if (this.bricks == null) {
+            this.bricks = new BrickMaker();
+        }
+        this.bricks.makeLevel(levelIndex);
+
+        // Đặt bóng lên paddle
+        ball.ballOnPaddle(paddle);
     }
 
     // --- Cập nhật game sau mỗi khung hình ---
@@ -126,7 +146,7 @@ public class GameManager {
                 if (nextLevelPath == null) {
                     victory();
                 } else {
-                    loadAndStartLevel(this.currentLevelIndex + 1);
+                    loadNextLevel(this.currentLevelIndex + 1);
                     resetBallAndPaddle();
                 }
             }

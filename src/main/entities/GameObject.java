@@ -103,6 +103,14 @@ public abstract class GameObject {
         }
     }
 
+    public void loadImage(String path) {
+        try {
+            this.image = ImageIO.read(new File(path));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     // --- Render vật thể ---
     public void render(Graphics2D g2d){}
 }
