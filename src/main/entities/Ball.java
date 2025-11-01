@@ -2,13 +2,13 @@ package main.entities;
 
 import main.core.Main;
 import main.entities.PowerUp.BallPowerUp.BallPowerUp;
+import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
 import main.entities.PowerUp.PowerUp;
 import main.physics.Collision;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.awt.image.*;
-import java.util.List;
 
 public class Ball extends MovableObject implements Collision {
 
@@ -171,12 +171,19 @@ public class Ball extends MovableObject implements Collision {
     // --- Xóa PowerUp hiện tại ---
     public void clearPowerUp() {
         for (int i = 0; i < currentPowerUps.size(); i++) {
-            if (currentPowerUps.get(i).getDuration() <= 0) {
-                currentPowerUps.get(i).removeEffect(this);
-                currentPowerUps.remove(i);
-                i--;
+            if (currentPowerUps.get(i) instanceof MultipleBallPowerUp) {
+                if (MultipleBallPowerUp.getClone1() == null && MultipleBallPowerUp.getClone2() == null) {
+                    currentPowerUps.remove(i);
+                    i--;
+                }
             } else {
-                currentPowerUps.get(i).effectRunningOut();
+                if (currentPowerUps.get(i).getDuration() <= 0) {
+                    currentPowerUps.get(i).removeEffect(this);
+                    currentPowerUps.remove(i);
+                    i--;
+                } else {
+                    currentPowerUps.get(i).effectRunningOut();
+                }
             }
         }
     }

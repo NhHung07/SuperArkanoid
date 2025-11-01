@@ -1,6 +1,7 @@
 package main.core;
 
 import main.entities.*;
+import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
 import main.entities.PowerUp.PowerUp;
 import main.ui.*;
 import main.utils.FontManager;
@@ -71,6 +72,14 @@ public class Renderer extends JPanel {
         // --- Vẽ các Power Up ---
         for (PowerUp powerUp : game.getPowerUps()) {
             powerUp.render(g2d);
+        }
+
+        // --- Vẽ các bóng clone từ multiple ball power up ---
+        if (MultipleBallPowerUp.getClone1() != null) {
+            MultipleBallPowerUp.getClone1().render(g2d);
+        }
+        if (MultipleBallPowerUp.getClone2() != null) {
+            MultipleBallPowerUp.getClone2().render(g2d);
         }
     }
 }

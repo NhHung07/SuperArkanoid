@@ -18,7 +18,8 @@ public abstract class PowerUp extends MovableObject implements Collision {
     public static final int ExpandPaddle = 0;
     public static final int FastBall = 1;
     public static final int BigBall = 2;
-    public static final int FASTPADDLE = 3;
+    public static final int FastPaddle = 3;
+    public static final int MultipleBall = 4;
 
     // --- Tạo ra Power Up 30x30 với duration mặc định 200 frames---
     public PowerUp(int x, int y, String imagePath) {

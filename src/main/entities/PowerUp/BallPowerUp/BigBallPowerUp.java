@@ -25,7 +25,9 @@ public class BigBallPowerUp extends BallPowerUp {
 
     @Override
     public void applyEffect(GameObject other) {
-        super.applyEffect(other);
+        if (!(other instanceof Ball)) {
+            return;
+        }
 
         Ball ball = (Ball) other;
 
@@ -44,7 +46,9 @@ public class BigBallPowerUp extends BallPowerUp {
 
     @Override
     public void removeEffect(GameObject other) {
-        super.removeEffect(other);
+        if (!(other instanceof Ball)) {
+            return;
+        }
 
         Ball ball = (Ball) other;
 

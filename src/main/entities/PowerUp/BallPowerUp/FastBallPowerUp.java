@@ -36,7 +36,9 @@ public class FastBallPowerUp extends BallPowerUp {
     //thêm gia tốc cho quả bóng
     @Override
     public void applyEffect(GameObject other) {
-        super.applyEffect(other);
+        if (!(other instanceof Ball)) {
+            return;
+        }
 
         Ball ball = (Ball) other;
 
@@ -48,7 +50,9 @@ public class FastBallPowerUp extends BallPowerUp {
     //đưa bóng về vận tốc ban đầu
     @Override
     public void removeEffect(GameObject other) {
-        super.applyEffect(other);
+        if (!(other instanceof Ball)) {
+            return;
+        }
 
         Ball ball = (Ball) other;
 

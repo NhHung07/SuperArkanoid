@@ -27,18 +27,8 @@ public abstract class BallPowerUp extends PowerUp {
     }
 
     // --- Áp dụng hiệu ứng vào Ball---
-    @Override
-    public void applyEffect(GameObject other) {
-        if (!(other instanceof Ball)) {
-            return;
-        }
-    }
+    public abstract void applyEffect(GameObject other);
 
     // -- Xóa hiệu ứng khỏi Ball ---
-    @Override
-    public void removeEffect(GameObject other) {
-        if (!(other instanceof Ball)) {
-            return;
-        }
-    }
+    public abstract void removeEffect(GameObject other);
 }
