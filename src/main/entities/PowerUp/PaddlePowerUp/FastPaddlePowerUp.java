@@ -8,7 +8,7 @@ public class FastPaddlePowerUp extends PaddlePowerUp{
 
     public FastPaddlePowerUp(int x, int y, int width, int height) {
         super(x, y, width, height, "src/resources/images/powerUp/FastPaddlePowerUp.png");
-        this.setType(FASTPADDLE);
+        this.setType(FastPaddle);
     }
 
     @Override
