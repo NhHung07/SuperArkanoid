@@ -61,6 +61,7 @@ public class GameManager {
         // --- Khi ở menu ---
         if (gameState == GameState.MENU) {
             if (input.isSpacePressed() && spaceReleased) {
+                loadAndStartLevel(1);
                 setState(GameState.RUNNING, MenuState.MAIN);
                 spaceReleased = false;
             }
@@ -256,14 +257,16 @@ public class GameManager {
                     if (chance < 0.2) {
                         PowerUp newPowerUp = null;
                         double typeChance = Math.random();
-                        if (typeChance < 0.25) {
+                        if (typeChance < 0.2) {
                             newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                        } else if (typeChance < 0.5) {
+                        } else if (typeChance < 0.4) {
                             newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
-                        } else if (typeChance < 0.75) {
+                        } else if (typeChance < 0.6) {
                             newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
-                        } else {
+                        } else if (typeChance < 0.8) {
                             newPowerUp = new BigBallPowerUp(spawnX, spawnY, 60, 15);
+                        } else {
+                            newPowerUp = new MultipleBallPowerUp(spawnX, spawnY);
                         }
                         powerUps.add(newPowerUp);
                     }

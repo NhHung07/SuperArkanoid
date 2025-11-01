@@ -71,7 +71,7 @@ public class MenuPanel implements MouseListener {
         Point point = e.getPoint();
 
         // Check click chuột
-        if (menuState == MenuState.MAIN) {
+        if (menuState == MenuState.MAIN && gameManager.getGameState() == GameState.MENU) {
             if (playButton.contains(point)) {
                 gameManager.loadAndStartLevel(1);
                 gameManager.setState(GameState.RUNNING, MenuState.MAIN);
