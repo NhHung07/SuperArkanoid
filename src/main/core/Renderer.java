@@ -1,6 +1,7 @@
 package main.core;
 
 import main.entities.*;
+import main.entities.PowerUp.PowerUp;
 import main.ui.*;
 import main.utils.FontManager;
 
@@ -9,7 +10,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 
 public class Renderer extends JPanel {
     private GameManager game;

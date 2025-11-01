@@ -1,6 +1,11 @@
 package main.core;
 
 import main.entities.*;
+import main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
+import main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
+import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
+import main.entities.PowerUp.PowerUp;
 import main.ui.*;
 import main.utils.*;
 
@@ -220,31 +225,28 @@ public class GameManager {
                         powerUps.add(newPowerUp);
                     }
                 }
+                break;
             }
         }
 
         // --- Va chạm giữa Paddle và Power Up
         for (int i = 0; i < powerUps.size(); i++) {
-            if (powerUps.get(i).checkCollision(paddle)) {
+            if (powerUps.get(i).checkCollision(paddle) || powerUps.get(i).getY() > Main.screenHeight) {
                 //apply effect cho cả ball và paddle
-                //nếu là fast ball power up thì đối tượng apply không phải ball thì không có gì xảy ra
-                //nếu là expand paddle power up thì đối tượng apply không phải paddle thì không có gì xảy ra
-                if (ball.getCurrentPowerUp() == null) {
+                //nếu là ball power up thì đối tượng apply không phải ball thì không có gì xảy ra
+                //nếu là paddle power up thì đối tượng apply không phải paddle thì không có gì xảy ra
+                if (ball.getCurrentPowerUps().isEmpty()) {
                     ball.applyPowerUp(powerUps.get(i));
-                } else if (!ball.getCurrentPowerUp().checkType(powerUps.get(i))) {
+                } else if (!ball.havePowerUp(powerUps.get(i))) {
+                    //ball.havePowerUp() nếu true thì tăng duration đấy luôn
                     ball.applyPowerUp(powerUps.get(i));
-                } else {
-                    //nếu va chạm với power up cùng loại với power up đang apply effect thì cho duration về max
-                    ball.getCurrentPowerUp().setDurationToMax();
                 }
 
-                if (paddle.getCurrentPowerUp() == null) {
+                if (paddle.getCurrentPowerUps().isEmpty()) {
                     paddle.applyPowerUp(powerUps.get(i));
-                } else if (!paddle.getCurrentPowerUp().checkType(powerUps.get(i))) {
+                } else if (!paddle.havePowerUp(powerUps.get(i))) {
+                    //paddle.havePowerUp() nếu true thì tăng duration power up đấy luôn
                     paddle.applyPowerUp(powerUps.get(i));
-                } else {
-                    //nếu va chạm với power up cùng loại với power up đang apply effect thì cho duration về max
-                    paddle.getCurrentPowerUp().setDurationToMax();
                 }
 
                 powerUps.remove(i);
@@ -255,21 +257,9 @@ public class GameManager {
 
     //---Xóa effect và đặt currentPowerUp của ball và paddle về null---
     public void removeEffect() {
-        if (ball.getCurrentPowerUp() != null) {
-            ball.getCurrentPowerUp().effectRuningOut();
+        ball.clearPowerUp();
 
-            if (ball.getCurrentPowerUp().getDuration() <= 0) {
-                ball.clearPowerUp();
-            }
-        }
-
-        if (paddle.getCurrentPowerUp() != null) {
-            paddle.getCurrentPowerUp().effectRuningOut();
-
-            if (paddle.getCurrentPowerUp().getDuration() <= 0) {
-                paddle.clearPowerUp();
-            }
-        }
+        paddle.clearPowerUp();
     }
 
     // --- Đưa paddle và ball trở lại vị trí ban đầu (sau khi mất mạng) ---
