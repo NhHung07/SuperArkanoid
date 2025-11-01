@@ -4,7 +4,11 @@ import main.entities.GameObject;
 import main.entities.Paddle;
 import main.entities.PowerUp.PowerUp;
 
-public class ExpandPaddlePowerUp extends PowerUp {
+public class ExpandPaddlePowerUp extends PaddlePowerUp {
+    public ExpandPaddlePowerUp(int x, int y) {
+        super(x, y, "src/resources/images/powerUp/ExpandPaddlePowerUp.png");
+    }
+
     public ExpandPaddlePowerUp(int x, int y, int width, int height) {
         super(x, y, width, height, "src/resources/images/powerUp/ExpandPaddlePowerUp.png");
         this.setType(PowerUp.ExpandPaddle);
