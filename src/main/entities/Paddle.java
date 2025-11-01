@@ -15,6 +15,7 @@ public class Paddle extends MovableObject {
     // --- Constructor ---
     public Paddle(int x, int y, int width, int height, float speed, String imagePath) {
         super(x, y, width, height, speed, imagePath);
+//        this.currentPowerUp = null;
     }
 
     // --- Di chuyển Paddle sang trái ---

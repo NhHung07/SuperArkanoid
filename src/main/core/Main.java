@@ -14,8 +14,8 @@ public class Main extends JFrame {
     private MenuPanel menu;
 
     // --- Kích thước cửa sổ game ---
-    public static final int screenWidth = 816;
-    public static final int screenHeight = 639;
+    public static final int screenWidth = 810;
+    public static final int screenHeight = 635;
     public static final long DEFAULT_FRAME_MS = 16L;
 
     // --- Constructor ---
@@ -28,19 +28,22 @@ public class Main extends JFrame {
 
         // --- Khởi tạo các thành phần chính ---
         game = new GameManager();
-        game.startGame();
-        game.setGameState(GameState.MENU);
-
-        setFocusable(true); // Cho phép nhận sự kiện phím
-        requestFocusInWindow(); // Đòi quyền nhận phím ngay bây giờ
-        menu = new MenuPanel(game);
-        renderer = new Renderer(game, menu);
         input = new InputHandler();
+
+        menu = new MenuPanel(game);
+        game.setMenu(menu);
+
+        renderer = new Renderer(game, menu);
+
+        game.setState(GameState.MENU,  MenuState.MAIN);
+
         renderer.addMouseListener(menu);
+        addKeyListener(input);
 
         // --- Gắn renderer và input vào JFrame ---
         add(renderer);
-        addKeyListener(input);
+        setFocusable(true); // Cho phép nhận sự kiện phím
+        requestFocusInWindow(); // Đòi quyền nhận phím ngay bây giờ
 
         // Hiển thị cửa sổ game
         setVisible(true);

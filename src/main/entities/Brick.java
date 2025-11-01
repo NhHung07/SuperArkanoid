@@ -2,12 +2,17 @@ package main.entities;
 
 import java.awt.*;
 
+import main.utils.BrickMaker;
 import main.utils.SoundManager;
+import main.entities.Explosion;
 
 public class Brick extends GameObject {
     protected int hitPoints;
     protected Color color;
     protected SoundManager sound = new SoundManager();
+    protected Explosion explosion;
+    protected boolean destroyed = false;
+
 
     // --- Constructor ---
     public Brick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
@@ -15,25 +20,47 @@ public class Brick extends GameObject {
         this.hitPoints = hitPoints;
     }
 
+    public Brick(int x, int y, int width, int height, int hitPoints) {
+        super(x, y, width, height);
+        this.hitPoints = hitPoints;
+    }
+
     // --- Giảm số hitPoints khi bị bóng va chạm ---
     public void takeHit() {
         if (hitPoints > 0) {
             hitPoints--;
+            // Gạch vừa vỡ
+            if (hitPoints <= 0 && !destroyed) {
+                destroyed = true;
+                explode();
+            }
         }
     }
 
     //tạo tiếng động khi bị phá hủy
     public void deathSound() {
-        this.sound.playSound("src/resources/sounds/ball-normalBrick.wav", false);
+        this.sound.playSound("src/resources/sounds/destroyBrick.wav", false);
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
     public boolean isDestroyed() {
         if (hitPoints <= 0) {
-            this.deathSound();
+            //this.deathSound();
             return true;
         }
         return false;
+    }
+
+    public void explode() {
+        this.deathSound();
+        System.out.println("am thanh");
+        explosion = new Explosion(getX(), getY() - getHeight());
+    }
+
+    public void update() {
+        if (explosion != null) {
+            explosion.update();
+        }
     }
 
     // --- Getter & Setter ---
@@ -57,9 +84,19 @@ public class Brick extends GameObject {
         return sound;
     }
 
+    public Explosion getExplosion() {
+        return explosion;
+    }
+
+
+
     // --- Render brick ---
     @Override
     public void render(Graphics2D g2d) {
-        g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
+        if (!destroyed) {
+            g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
+        } else if (explosion != null && !explosion.isFinished()) {
+            explosion.render(g2d);
+        }
     }
 }

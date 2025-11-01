@@ -8,6 +8,7 @@ public class InputHandler implements KeyListener {
     private boolean leftPressed;
     private boolean rightPressed;
     private boolean spacePressed;
+    private boolean escPressed;
 
     // --- Sử lí sự kiện nhấn phím ---
     @Override
@@ -21,6 +22,9 @@ public class InputHandler implements KeyListener {
         }
         if (key == KeyEvent.VK_SPACE) {
             spacePressed = true;
+        }
+        if (key == KeyEvent.VK_ESCAPE) {
+            escPressed = true;
         }
     }
 
@@ -36,6 +40,9 @@ public class InputHandler implements KeyListener {
         }
         if (key == KeyEvent.VK_SPACE) {
             spacePressed = false;
+        }
+        if (key == KeyEvent.VK_ESCAPE) {
+            escPressed = false;
         }
     }
 
@@ -53,5 +60,9 @@ public class InputHandler implements KeyListener {
 
     public boolean isSpacePressed() {
         return spacePressed;
+    }
+
+    public boolean isEscPressed() {
+        return escPressed;
     }
 }

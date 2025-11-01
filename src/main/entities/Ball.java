@@ -7,11 +7,15 @@ import main.physics.Collision;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.awt.image.*;
+import java.util.List;
 
 public class Ball extends MovableObject implements Collision {
 
     private boolean launched = false; // Kiểm tra bóng được thả chưa
     private ArrayList<PowerUp> currentPowerUps = new ArrayList<>();
+
+    private BufferedImage originalImage;
 
     // --- Constructor ---
     public Ball(int x, int y, int size, float speed, String imagePath) {
@@ -121,6 +125,21 @@ public class Ball extends MovableObject implements Collision {
         g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
     }
 
+    // --- Lưu ảnh gốc và set ảnh mới ---
+    public void setPowerUpImage(BufferedImage newImage) {
+        if (this.originalImage == null) {
+            this.originalImage = this.getImage();
+        }
+        this.setImage(newImage);
+    }
+
+    // --- Đặt lại ảnh gốc ---
+    public void resetOriginalImage() {
+        if (this.originalImage != null) {
+            this.setImage(originalImage);
+            this.originalImage = null;
+        }
+    }
     // --- Getter & Setter ---
     public boolean isLaunched() {
         return launched;
@@ -150,7 +169,6 @@ public class Ball extends MovableObject implements Collision {
     }
 
     // --- Xóa PowerUp hiện tại ---
-
     public void clearPowerUp() {
         for (int i = 0; i < currentPowerUps.size(); i++) {
             if (currentPowerUps.get(i).getDuration() <= 0) {

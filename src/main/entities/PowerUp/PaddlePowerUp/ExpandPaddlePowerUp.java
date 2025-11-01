@@ -19,6 +19,7 @@ public class ExpandPaddlePowerUp extends PaddlePowerUp {
         this.setType(PowerUp.ExpandPaddle);
     }
 
+    // --- Tăng kích thước paddle ---
     @Override
     public void applyEffect(GameObject other) {
         if (!(other instanceof Paddle)) {
@@ -36,6 +37,7 @@ public class ExpandPaddlePowerUp extends PaddlePowerUp {
         paddle.setWidth(paddle.getWidth() * 2);
     }
 
+    // --- Trả lại paddle ban đầu ---
     @Override
     public void removeEffect(GameObject other) {
         if (!(other instanceof Paddle)) {

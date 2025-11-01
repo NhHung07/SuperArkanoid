@@ -18,11 +18,12 @@ public class GameManager {
     // --- Các thành phần chính của game ---
     private Paddle paddle;
     private Ball ball;
-    private List<Brick> bricks;
+    private BrickMaker bricks;
     private SoundManager soundManager = new SoundManager();
     private List<PowerUp> powerUps;
+    private int currentLevelIndex;
 
-
+    // --- Biến ngăn giữ phím space để bắn bóng liên tục ---
     private boolean spaceReleased = true;
 
     // --- Trạng thái người chơi ---
@@ -31,40 +32,26 @@ public class GameManager {
 
     // --- Trạng thái tổng thể của game ---
     private GameState gameState;
+    private MenuPanel menu;
 
     // --- Bắt đầu game ---
-    public void startGame() {
+    public void loadAndStartLevel(int levelIndex) {
+        this.currentLevelIndex = levelIndex;
+
         paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
-        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/ball.png");
-        bricks = new ArrayList<>();
+
+        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/balls/ball.png");
+
         powerUps = new ArrayList<>();
+
         score = 0;
         lives = 3;
 
-        // --- Sinh các viên gạch ---
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 10; j++) {
-                if (i == 4) {
-                    // Hai gạch StrongBrick ở góc
-                    bricks.add(new StrongBrick(
-                            100 + 63 * j,
-                            50 + 53 * i,
-                            60,
-                            50,
-                            "src/resources/images/bricks/strongBrick.png"
-                    ));
-                } else {
-                    // Gạch thường
-                    bricks.add(new NormalBrick(
-                            100 + 63 * j,
-                            50 + 53 * i,
-                            60,
-                            50,
-                            "src/resources/images/bricks/normalBrick.png"
-                    ));
-                }
-            }
+        // --- Khởi tạo danh sách gạch ---
+        if (this.bricks == null) {
+            this.bricks = new BrickMaker();
         }
+        this.bricks.makeLevel(levelIndex);
     }
 
     // --- Cập nhật game sau mỗi khung hình ---
@@ -72,7 +59,7 @@ public class GameManager {
         // --- Khi ở menu ---
         if (gameState == GameState.MENU) {
             if (input.isSpacePressed() && spaceReleased) {
-                setGameState(GameState.RUNNING);
+                setState(GameState.RUNNING, MenuState.MAIN);
                 spaceReleased = false;
             }
 
@@ -80,28 +67,17 @@ public class GameManager {
                 spaceReleased = true;
             }
 
-            return;
-        }
-
-        // --- Khi game over ---
-        if (gameState == GameState.GAME_OVER) {
-            if (input.isSpacePressed() && spaceReleased) {
-                startGame();
-                setGameState(GameState.MENU);
-                spaceReleased = false;
-            }
-
-            if (!input.isSpacePressed()) {
-                spaceReleased = true;
-            }
             return;
         }
 
         // --- Khi đang chơi ---
         if (gameState == GameState.RUNNING) {
-            System.out.println(paddle.getSpeed());
+            // --- Xử lí pause game ---
+            if (input.isEscPressed()) {
+                setState(GameState.MENU, MenuState.PAUSE);
+            }
 
-            // Xử lý di chuyển paddle
+            // --- Xử lý di chuyển paddle ---
             if (!input.isSpacePressed()) {
                 spaceReleased = true;
             }
@@ -143,6 +119,23 @@ public class GameManager {
             // Kiểm tra các va chạm
             checkCollisions();
 
+            // Cập nhật animation nổ của các viên gạch
+            for (Brick brick : bricks.getBricks()) {
+                brick.update();
+            }
+
+            // Kết thúc màn chơi
+            if (bricks.levelComplete()) {
+                String nextLevelPath = bricks.readLevel(this.currentLevelIndex + 1);
+
+                if (nextLevelPath == null) {
+                    victory();
+                } else {
+                    loadAndStartLevel(this.currentLevelIndex + 1);
+                    resetBallAndPaddle();
+                }
+            }
+
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
                 gameOver();
@@ -161,7 +154,7 @@ public class GameManager {
         if (ball.getX() <= 0) {
             ball.bounceX();
         }
-        if (ball.getX() + ball.getWidth() * 1.5f >= Main.screenWidth) {
+        if (ball.getX() + ball.getWidth() + 10 >= Main.screenWidth) {
             ball.bounceX();
         }
 
@@ -179,22 +172,36 @@ public class GameManager {
         }
 
         // --- Va chạm bóng và gạch ---
-        for (int i = 0; i < bricks.size(); i++) {
-            Brick brick = bricks.get(i);
+        for (int i = 0; i < bricks.getBricks().size(); i++) {
+            Brick brick = bricks.getBricks().get(i);
+            if (brick.isDestroyed()) {
+                // Khi hiệu ứng nổ đã xong thì mới xóa thật
+                if (brick.getExplosion() == null || brick.getExplosion().isFinished()) {
+                    bricks.getBricks().remove(i);
+                    score += 36;
+                    i--;
+                }
+                continue; // bỏ qua va chạm với bóng
+            }
             if (ball.checkCollision(brick)) {
                 ball.bounceOff(brick);
-                soundManager.playSound("src/resources/sounds/ball-normalBrick.wav", false);
+                soundManager.playSound("src/resources/sounds/ball-brick.wav", false);
                 brick.takeHit();
 
                 if (brick.isDestroyed()) {
-                    bricks.remove(i);
-                    score += 36;
-                    if (Math.random() < 0.2) {
-                        powerUps.add(new ExpandPaddlePowerUp(
-                                brick.getX() + brick.getWidth() / 2 - 15,
-                                brick.getY() + brick.getHeight() / 2,
-                                30, 30, 5000
-                        ));
+                    // Tọa độ tâm gạch
+                    int spawnX = brick.getX() + (brick.getWidth() / 2);
+                    int spawnY = brick.getY() + (brick.getHeight() / 2);
+
+                    double chance = Math.random();
+                    if (chance < 0.2) {
+                        PowerUp newPowerUp = null;
+                        if (Math.random() < 0.5) {
+                            newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
+                        } else {
+                            newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
+                        }
+                        powerUps.add(newPowerUp);
                     }
                 }
                 break;
@@ -243,8 +250,14 @@ public class GameManager {
 
     // --- Kết thúc game khi hết mạng ---
     public void gameOver() {
-        gameState = GameState.GAME_OVER;
+        setState(GameState.MENU, MenuState.GAME_OVER);
         System.out.println("GAME OVER! Final Score: " + score);
+    }
+
+    // --- Win game ---
+    public void victory() {
+        setState(GameState.MENU, MenuState.VICTORY);
+        System.out.println("YOU WIN! Final Score: " + score);
     }
 
     // --- Các getter & setter ---
@@ -257,7 +270,7 @@ public class GameManager {
     }
 
     public List<Brick> getBricks() {
-        return bricks;
+        return bricks.getBricks();
     }
 
     public List<PowerUp> getPowerUps() {
@@ -276,21 +289,39 @@ public class GameManager {
         return gameState;
     }
 
-    public void setGameState(GameState gameState) {
-        if (this.gameState == gameState) {
+    public void setMenu(MenuPanel menu) {
+        this.menu = menu;
+    }
+
+    // --- Xét trạng thái và âm thanh ---
+    public void setState(GameState gameState, MenuState menuState) {
+        // --- Kiểm tra xem có trùng trạng thái với lúc trước không ---
+        if ((gameState == GameState.RUNNING && this.gameState == gameState)
+                || (gameState == GameState.MENU && this.gameState == gameState && menuState == this.menu.getMenuState())) {
             return;
         }
 
+        // --- Xét trạng thái ---
         this.gameState = gameState;
+        this.menu.setMenuState(menuState);
 
+        // --- Dừng âm thanh để phát âm thanh mới ---
         soundManager.stopAll();
 
+        // --- Chọn âm thanh phát ---
         if (gameState == GameState.RUNNING) {
-            soundManager.playSound("src/resources/sounds/background.wav",true);
-        } else if (gameState == GameState.GAME_OVER) {
-            soundManager.playSound("src/resources/sounds/gameOver.wav",true);
+            soundManager.playSound("src/resources/sounds/background.wav", true);
         } else if (gameState == GameState.MENU) {
-            soundManager.playSound("src/resources/sounds/menu.wav",true);
+            if (menu.getMenuState() == MenuState.GAME_OVER) {
+                soundManager.playSound("src/resources/sounds/gameOver.wav", false);
+            } else  if (menu.getMenuState() == MenuState.VICTORY) {
+                soundManager.playSound("src/resources/sounds/victory.wav", false);
+            } else if (menu.getMenuState() == MenuState.SETTINGS
+                    || menu.getMenuState() == MenuState.MAIN
+                    || menu.getMenuState() == MenuState.HOW_TO_PLAY
+                    ||  menu.getMenuState() == MenuState.LEVEL_SELECT) {
+                soundManager.playSound("src/resources/sounds/menu.wav", true);
+            }
         }
     }
 
