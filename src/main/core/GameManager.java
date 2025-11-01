@@ -38,9 +38,6 @@ public class GameManager {
         ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/ball.png");
         bricks = new ArrayList<>();
         powerUps = new ArrayList<>();
-        powerUps.add(new ExpandPaddlePowerUp(400, 200));
-        powerUps.add(new FastPaddlePowerUp(400, 100));
-        powerUps.add(new ExpandPaddlePowerUp(200, 0));
         score = 0;
         lives = 3;
 
