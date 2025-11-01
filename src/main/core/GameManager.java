@@ -255,10 +255,15 @@ public class GameManager {
                     double chance = Math.random();
                     if (chance < 0.2) {
                         PowerUp newPowerUp = null;
-                        if (Math.random() < 0.5) {
+                        double typeChance = Math.random();
+                        if (typeChance < 0.25) {
                             newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                        } else {
+                        } else if (typeChance < 0.5) {
                             newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
+                        } else if (typeChance < 0.75) {
+                            newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
+                        } else {
+                            newPowerUp = new BigBallPowerUp(spawnX, spawnY, 60, 15);
                         }
                         powerUps.add(newPowerUp);
                     }

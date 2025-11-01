@@ -158,6 +158,10 @@ public class Ball extends MovableObject implements Collision {
         this.setHeight(size);
     }
 
+    public ArrayList<PowerUp> getCurrentPowerUps() {
+        return currentPowerUps;
+    }
+
     // --- Áp dụng hiệu ứng PowerUp cho Ball ---
     public void applyPowerUp(PowerUp powerUp) {
         if (!(powerUp instanceof BallPowerUp)) {
@@ -188,10 +192,6 @@ public class Ball extends MovableObject implements Collision {
         }
     }
 
-    public ArrayList<PowerUp> getCurrentPowerUps() {
-        return currentPowerUps;
-    }
-
     // --- Kiểm tra xem Ball đã có Power Up other chưa ---
     public boolean havePowerUp(PowerUp other) {
         for (PowerUp powerUp : currentPowerUps) {
@@ -201,7 +201,6 @@ public class Ball extends MovableObject implements Collision {
                 return true;
             }
         }
-
         return false;
     }
 }

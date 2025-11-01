@@ -6,9 +6,9 @@ import main.entities.Paddle;
 public class FastPaddlePowerUp extends PaddlePowerUp{
     private float paddle_initial_speed;
 
-    public FastPaddlePowerUp(int x, int y) {
-        super(x, y, "src/resources/images/powerUp/FastPaddlePowerUp.png");
-        this.setType(FastPaddle);
+    public FastPaddlePowerUp(int x, int y, int width, int height) {
+        super(x, y, width, height, "src/resources/images/powerUp/FastPaddlePowerUp.png");
+        this.setType(FASTPADDLE);
     }
 
     @Override
