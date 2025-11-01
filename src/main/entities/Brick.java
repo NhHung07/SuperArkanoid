@@ -4,9 +4,8 @@ import java.awt.*;
 
 import main.utils.SoundManager;
 
-public class Brick extends GameObject {
+public abstract class Brick extends GameObject {
     protected int hitPoints;
-    protected Color color;
     protected SoundManager sound = new SoundManager();
 
     // --- Constructor ---
@@ -24,7 +23,7 @@ public class Brick extends GameObject {
 
     //tạo tiếng động khi bị phá hủy
     public void deathSound() {
-        this.sound.playSound("src/resources/sounds/ball-normalBrick.wav", false);
+        this.sound.playSound("src/resources/sounds/metal-clang-sound-81634.wav", false);
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
@@ -45,17 +44,11 @@ public class Brick extends GameObject {
         this.hitPoints = hitPoints;
     }
 
-    public Color getColor() {
-        return color;
-    }
-
-    public void setColor(Color color) {
-        this.color = color;
-    }
-
     public SoundManager getSoundManager() {
         return sound;
     }
+
+    public abstract boolean checkCoordinate(int x, int y);
 
     // --- Render brick ---
     @Override

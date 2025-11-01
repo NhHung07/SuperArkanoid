@@ -94,7 +94,6 @@ public class GameManager {
             }
 
             // Cập nhật vị trí bóng
-
             ball.update();
 
             // Cập nhật vị trí Power Up
@@ -107,7 +106,9 @@ public class GameManager {
 
             // --- Kết thúc màn chơi ---
         if (bricks.levelComplete()) {
-            bricks.nextLevel();
+            if (!bricks.nextLevel()) {
+                gameOver();
+            }
         }
 
             // Nếu hết mạng → Game Over
@@ -149,19 +150,26 @@ public class GameManager {
 
         // --- Va chạm bóng và gạch ---
         for (int i = 0; i < bricks.getBricks().size(); i++) {
-            Brick brick = bricks.getBricks().get(i);
-            if (ball.checkCollision(brick)) {
-                ball.bounceOff(brick);
-                brick.takeHit();
-
-                if (brick.isDestroyed()) {
-                    bricks.getBricks().remove(i);
-                    score += 36;
+                Brick brick = bricks.getBricks().get(i);
+                if (ball.checkCollision(brick)) {
+                    ball.bounceOff(brick);
+                    brick.takeHit();
+                    if (brick.isDestroyed()) {
+                        // Keep a reference to the destroyed brick so we can remove by object
+                        Brick destroyed = brick;
+                        if (destroyed instanceof BoomBrick) {
+                            BoomBrick.exploded(bricks.getBricks(), destroyed.getX(), destroyed.getY());
+                        }
+                        System.out.println("Second");
+                        // Remove the specific brick object rather than by index to avoid
+                        // removing the wrong element if exploded() modified the list.
+                        bricks.getBricks().remove(destroyed);
+                        score += 36;
+                    }
+                    break;
                 }
-                break;
             }
         }
-    }
 
     // --- Đưa paddle và ball trở lại vị trí ban đầu (sau khi mất mạng) ---
     public void resetBallAndPaddle() {

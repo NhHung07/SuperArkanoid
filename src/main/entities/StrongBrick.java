@@ -6,8 +6,8 @@ import java.awt.*;
 
 public class StrongBrick extends Brick {
     // --- Constructor ---
-    public StrongBrick(int x, int y, int width, int height, String imagePath) {
-        super(x, y, width, height, -1,imagePath);
+    public StrongBrick(int x, int y, int width, int height) {
+        super(x, y, width, height, -1,"src/resources/images/bricks/strongBrick.png");
     }
 
 
@@ -17,6 +17,11 @@ public class StrongBrick extends Brick {
     @Override
     // --- Gạch không thể phá hủy ---
     public boolean isDestroyed() {
+        return false;
+    }
+
+    @Override
+    public boolean checkCoordinate(int x, int y) {
         return false;
     }
 }
