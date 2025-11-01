@@ -21,7 +21,7 @@ public abstract class PowerUp extends MovableObject implements Collision {
     public static final int FASTPADDLE = 3;
 
 
-    // --- Tạo ra Power Up với duration mặc định là 100 frames ---
+    // --- Tạo ra Power Up với duration mặc định là 360 frames ---
     public PowerUp(int x, int y, int width, int height, String imagePath) {
         super(x, y, width, height, imagePath,0.4f, 90);
         this.duration = Main.DEFAULT_FRAME_MS * 360;
@@ -30,14 +30,6 @@ public abstract class PowerUp extends MovableObject implements Collision {
     // --- Tạo ra Power Up 30x30 với duration mặc định 200 frames---
     public PowerUp(int x, int y, String imagePath) {
         super(x, y, DEFAULT_WIDTH, DEFAULT_HEIGHT, imagePath, 0.4f, 90);
-        loadImage();
-        this.duration = DEFAULT_DURATION;
-    }
-
-    // --- Tạo ra Power Up với duration mặc định là 200 frames ---
-    public PowerUp(int x, int y, int width, int height, String imagePath) {
-        super(x, y, width, height, imagePath,0.4f, 90);
-        loadImage();
         this.duration = DEFAULT_DURATION;
     }
 
