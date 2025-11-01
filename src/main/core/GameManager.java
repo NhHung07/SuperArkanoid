@@ -215,12 +215,12 @@ public class GameManager {
                     int spawnY = brick.getY() + (brick.getHeight() / 2);
 
                     double chance = Math.random();
-                    if (chance < 1) {
+                    if (chance < 0.2) {
                         PowerUp newPowerUp = null;
                         double typeChance = Math.random();
-                        if (typeChance < 0) {
+                        if (typeChance < 0.25) {
                             newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                        } else if (typeChance < 1) {
+                        } else if (typeChance < 0.5) {
                             newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
                         } else if (typeChance < 0.75) {
                             newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
@@ -253,8 +253,6 @@ public class GameManager {
                     //paddle.havePowerUp() nếu true thì tăng duration power up đấy luôn
                     paddle.applyPowerUp(powerUps.get(i));
                 }
-
-
 
                 powerUps.remove(i);
                 i--;

@@ -25,7 +25,7 @@ public class Renderer extends JPanel {
         setFocusable(true);
         try {
             playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
-            heartImg = ImageIO.read(new File("src/resources/images/heartImg.png"));
+            heartImg = ImageIO.read(new File("src/resources/images/ui/heartImg.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -69,6 +69,7 @@ public class Renderer extends JPanel {
         g2d.setColor(Color.YELLOW);
         g2d.setFont(FontManager.getCustomerFont(20f));
         g2d.drawString("Score: " + game.getScore(), 10, 20);
+
         // --- Vẽ mạng bằng hình trái tim (góc phải trên) ---
         int lives = game.getLives();
         int heartSize = 50; // kích thước trái tim
