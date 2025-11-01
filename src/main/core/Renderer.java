@@ -16,6 +16,7 @@ public class Renderer extends JPanel {
     private MenuPanel menu;
     private BufferedImage playImg;
     private BufferedImage overImg;
+    private BufferedImage heartImg;
 
     // --- Khởi tạo Renderer và cấu hình giao diện vẽ ---
     public Renderer(GameManager game, MenuPanel menu) {
@@ -24,6 +25,7 @@ public class Renderer extends JPanel {
         setFocusable(true);
         try {
             playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
+            heartImg = ImageIO.read(new File("src/resources/images/heartImg.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -65,8 +67,20 @@ public class Renderer extends JPanel {
 
         // --- Hiển thị Thông tin ---
         g2d.setColor(Color.YELLOW);
+        g2d.setFont(FontManager.getCustomerFont(20f));
         g2d.drawString("Score: " + game.getScore(), 10, 20);
-        g2d.drawString("Lives: " + game.getLives(), 500, 20);
+        // --- Vẽ mạng bằng hình trái tim (góc phải trên) ---
+        int lives = game.getLives();
+        int heartSize = 50; // kích thước trái tim
+        int distance = 50;    // khoảng cách giữa các trái tim
+        int startX = 800 - heartSize - 10; // vị trí trái tim đầu tiên (mép phải - 10px)
+        int startY = 5;                     // cách mép trên 5px
+
+        for (int i = 0; i < lives; i++) {
+            // vẽ từ phải sang trái
+            int x = startX - i * distance;
+            g2d.drawImage(heartImg, x, startY, heartSize, heartSize, null);
+        }
 
         // --- Vẽ các Power Up ---
         for (PowerUp powerUp : game.getPowerUps()) {
