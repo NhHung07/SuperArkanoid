@@ -51,4 +51,6 @@ public class MultipleBallPowerUp extends BallPowerUp{
     public static void setClone2(Ball ball) {
         clone2 = ball;
     }
+
+    //this is for testing
 }
