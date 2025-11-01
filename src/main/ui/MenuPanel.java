@@ -128,29 +128,24 @@ public class MenuPanel implements MouseListener, MouseMotionListener {
             }
         } else if (menuState == MenuState.PAUSE) {
             if (new Rectangle(300, 320, 200, 50).contains(point)) {
-                menuState = MenuState.MAIN;
                 gameManager.setState(GameState.RUNNING, MenuState.MAIN);
             } else if (new Rectangle(300, 390, 200, 50).contains(point)) {
-                menuState = MenuState.MAIN;
                 gameManager.setState(GameState.MENU, MenuState.MAIN);
             }
         } else if (menuState == MenuState.GAME_OVER) {
             if (new Rectangle(300, 340, 200, 50).contains(point)) {
-                menuState = MenuState.MAIN;
                 gameManager.setState(GameState.MENU, MenuState.MAIN);
             } else if (new Rectangle(300, 390, 200, 50).contains(point)) {
                 System.exit(0);
             }
         } else if (menuState == MenuState.VICTORY) {
             if (new Rectangle(300, 320, 200, 50).contains(point)) {
-                menuState = MenuState.MAIN;
                 gameManager.setState(GameState.MENU, MenuState.MAIN);
             } else if (new Rectangle(300, 390, 200, 50).contains(point)) {
                 System.exit(0);
             }
         } else if (menuState == MenuState.SETTINGS) {
             if (new Rectangle(300, 400, 200, 50).contains(point)) {
-                menuState = MenuState.MAIN;
                 gameManager.setState(GameState.MENU, MenuState.MAIN);
             }
 
@@ -159,13 +154,11 @@ public class MenuPanel implements MouseListener, MouseMotionListener {
                 updateVolumeFromMouse(e.getX());
             }
         } else if (menuState == MenuState.HOW_TO_PLAY) {
-            if (new Rectangle(280, 460, 300, 50).contains(point)) {
-                menuState = MenuState.MAIN;
+            if (new Rectangle(290, 465, 300, 50).contains(point)) {
                 gameManager.setState(GameState.MENU, MenuState.MAIN);
             }
         } else  if (menuState == MenuState.LEVEL_SELECT) {
             if (new Rectangle(320, 455, 150, 100).contains(point)) {
-                menuState = MenuState.MAIN;
                 gameManager.setState(GameState.MENU, MenuState.MAIN);
             } else if (new Rectangle(155, 230, 90, 90).contains(point)) {
                 gameManager.loadAndStartLevel(1);

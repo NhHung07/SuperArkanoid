@@ -74,6 +74,8 @@ public class GameManager {
         // --- Khi ở menu ---
         if (gameState == GameState.MENU) {
             if (input.isSpacePressed() && spaceReleased) {
+                loadAndStartLevel(1);
+
                 setState(GameState.RUNNING, MenuState.MAIN);
                 spaceReleased = false;
             }
@@ -147,7 +149,6 @@ public class GameManager {
                     victory();
                 } else {
                     loadNextLevel(this.currentLevelIndex + 1);
-                    resetBallAndPaddle();
                 }
             }
 
