@@ -34,9 +34,7 @@ public abstract class GameObject {
         this.height = height;
         this.imagePath = imagePath;
 
-        if (imagePath != null) {
-            loadImage();
-        }
+        loadImage();
     }
 
     // --- Getter & Setter ---
@@ -98,14 +96,8 @@ public abstract class GameObject {
     public void loadImage() {
         try {
             this.image = ImageIO.read(new File(this.imagePath));
-        } catch (IOException e) {
+        } catch (NullPointerException e) {
             e.printStackTrace();
-        }
-    }
-
-    public void loadImage(String path) {
-        try {
-            this.image = ImageIO.read(new File(path));
         } catch (IOException e) {
             e.printStackTrace();
         }

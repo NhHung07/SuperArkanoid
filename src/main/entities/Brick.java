@@ -33,8 +33,6 @@ public class Brick extends GameObject {
             if (hitPoints <= 0 && !destroyed) {
                 destroyed = true;
                 explode();
-            } else {
-              updateImageByHitPointṣ();
             }
         }
     }
@@ -99,21 +97,6 @@ public class Brick extends GameObject {
             g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
         } else if (explosion != null && !explosion.isFinished()) {
             explosion.render(g2d);
-        }
-    }
-
-    // --- Đổi màu theo máu ---
-    public void updateImageByHitPointṣ() {
-        if (hitPoints ==1 ) {
-            loadImage("src/resources/images/bricks/normalBrick.png");
-        } else if (hitPoints ==2) {
-            loadImage("src/resources/images/bricks/2.png");
-        } else if (hitPoints ==3) {
-            loadImage("src/resources/images/bricks/3.png");
-        } else if (hitPoints ==4) {
-            loadImage("src/resources/images/bricks/4.png");
-        } else if (hitPoints ==5) {
-            loadImage("src/resources/images/bricks/5.png");
         }
     }
 }

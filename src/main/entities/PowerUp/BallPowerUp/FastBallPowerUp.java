@@ -1,25 +1,44 @@
-package main.entities;
+package main.entities.PowerUp.BallPowerUp;
 
-import main.core.GameManager;
+import main.entities.Ball;
+import main.entities.GameObject;
+import main.entities.PowerUp.PowerUp;
 
 import javax.imageio.ImageIO;
-import java.awt.image.*;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
-public class FastBallPowerUp  extends PowerUp {
+public class FastBallPowerUp extends BallPowerUp {
     private float ballInitialSpeed;
 
     private static BufferedImage fastBall;
 
-    // --- Constructor ---
+    // --- Tạo ra Fast Ball Power Up 30x30 với duration 100 frames ---
+    public FastBallPowerUp(int x, int y) {
+        super(x, y, "src/resources/images/powerUp/FastBallPowerUp.png");
+        this.setType(PowerUp.FastBall);
+        this.setDuration(100);
+        loadFastBallImage();
+    }
+
+    // --- Tạo ra Fast Ball Power Up với duration 100 frams ---
     public FastBallPowerUp(int x, int y, int width, int height) {
         super(x, y, width, height, "src/resources/images/powerUp/FastBallPowerUp.png");
+        this.setType(PowerUp.FastBall);
+        this.setDuration(100);
+        loadFastBallImage();
+    }
+
+    // --- Tạo ra Fast Ball Power Up 30x30 với tham số duration là số frame hiệu lực
+    public FastBallPowerUp(int x, int y, int duration) {
+        super(x, y, "src/resources/images/powerUp/FastBallPowerUp.png", duration);
         this.setType(PowerUp.FastBall);
         loadFastBallImage();
     }
 
-    public FastBallPowerUp(int x, int y, int width, int height, long duration) {
+    // tham số duration là số frame hiệu lực
+    public FastBallPowerUp(int x, int y, int width, int height, int duration) {
         super(x, y, width, height, "src/resources/images/powerUp/FastBallPowerUp.png", duration);
         this.setType(PowerUp.FastBall);
         loadFastBallImage();

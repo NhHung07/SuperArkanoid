@@ -1,16 +1,19 @@
 package main.entities;
 
 import main.core.Main;
+import main.entities.PowerUp.BallPowerUp.BallPowerUp;
+import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
+import main.entities.PowerUp.PowerUp;
 import main.physics.Collision;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.awt.image.*;
-import java.util.List;
 
 public class Ball extends MovableObject implements Collision {
 
     private boolean launched = false; // Kiểm tra bóng được thả chưa
-    private PowerUp currentPowerUp;
+    private ArrayList<PowerUp> currentPowerUps = new ArrayList<>();
 
     private BufferedImage originalImage;
 
@@ -87,7 +90,7 @@ public class Ball extends MovableObject implements Collision {
             } else {
                 this.setY((int) (this.getY() - overlapY));
                 float hitPosition = (centerX - otherCenterX) / (other.getWidth() / 2f);
-                float angle = hitPosition * 60 - 90;
+                float angle = hitPosition * 75 - 90;
                 setMoveAngle(angle);
             }
         }
@@ -146,19 +149,58 @@ public class Ball extends MovableObject implements Collision {
         this.launched = launched;
     }
 
+    public int getSize() {
+        return this.getHeight();
+    }
+
+    public void setSize(int size) {
+        this.setWidth(size);
+        this.setHeight(size);
+    }
+
+    public ArrayList<PowerUp> getCurrentPowerUps() {
+        return currentPowerUps;
+    }
+
     // --- Áp dụng hiệu ứng PowerUp cho Ball ---
     public void applyPowerUp(PowerUp powerUp) {
-        this.currentPowerUp = powerUp;
-        currentPowerUp.applyEffect(this);
+        if (!(powerUp instanceof BallPowerUp)) {
+            return;
+        }
+
+        currentPowerUps.add(powerUp);
+        powerUp.applyEffect(this);
     }
 
     // --- Xóa PowerUp hiện tại ---
     public void clearPowerUp() {
-        currentPowerUp.removeEffect(this);
-        this.currentPowerUp = null;
+        for (int i = 0; i < currentPowerUps.size(); i++) {
+            if (currentPowerUps.get(i) instanceof MultipleBallPowerUp) {
+                if (MultipleBallPowerUp.getClone1() == null && MultipleBallPowerUp.getClone2() == null) {
+                    currentPowerUps.remove(i);
+                    i--;
+                }
+            } else {
+                if (currentPowerUps.get(i).getDuration() <= 0) {
+                    currentPowerUps.get(i).removeEffect(this);
+                    currentPowerUps.remove(i);
+                    i--;
+                } else {
+                    currentPowerUps.get(i).effectRunningOut();
+                }
+            }
+        }
     }
 
-    public PowerUp getCurrentPowerUp() {
-        return this.currentPowerUp;
+    // --- Kiểm tra xem Ball đã có Power Up other chưa ---
+    public boolean havePowerUp(PowerUp other) {
+        for (PowerUp powerUp : currentPowerUps) {
+            if (powerUp.checkType(other)) {
+                //nếu có thì chỉnh duration về max
+                powerUp.addDuration();
+                return true;
+            }
+        }
+        return false;
     }
 }

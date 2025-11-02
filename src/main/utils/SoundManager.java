@@ -10,7 +10,6 @@ public class SoundManager {
     // --- Danh sách các clip đang hoạt động và âm lượng ---
     private List<Clip> activeClips = new ArrayList<>();
     private float volume = 1.0f;
-    private boolean muted = false;
 
     // --- Phát file âm thanh ---
     public void playSound(String filePath, boolean loop) {
@@ -83,6 +82,7 @@ public class SoundManager {
             gainControl.setValue(dB);
         } catch (IllegalArgumentException e) {}
     }
+
 
     // --- Getter ---
     public float getVolume() {
