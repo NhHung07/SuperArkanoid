@@ -1,21 +1,21 @@
-package main.entities.PowerUp.PaddlePowerUp;
+package main.java.main.entities.PowerUp.PaddlePowerUp;
 
-import main.entities.GameObject;
-import main.entities.Paddle;
-import main.entities.PowerUp.PowerUp;
+import main.java.main.entities.GameObject;
+import main.java.main.entities.Paddle;
+import main.java.main.entities.PowerUp.PowerUp;
 
 public class ExpandPaddlePowerUp extends PaddlePowerUp {
     public ExpandPaddlePowerUp(int x, int y) {
-        super(x, y, "src/resources/images/powerUp/ExpandPaddlePowerUp.png");
+        super(x, y, "src/main/resources/images/powerUp/ExpandPaddlePowerUp.png");
     }
 
     public ExpandPaddlePowerUp(int x, int y, int width, int height) {
-        super(x, y, width, height, "src/resources/images/powerUp/ExpandPaddlePowerUp.png");
+        super(x, y, width, height, "src/main/resources/images/powerUp/ExpandPaddlePowerUp.png");
         this.setType(PowerUp.ExpandPaddle);
     }
 
     public ExpandPaddlePowerUp(int x, int y, int width, int height, int duration) {
-        super(x, y, width, height, "src/resources/images/powerUp/ExpandPaddlePowerUp.png", duration);
+        super(x, y, width, height, "src/main/resources/images/powerUp/ExpandPaddlePowerUp.png", duration);
         this.setType(PowerUp.ExpandPaddle);
     }
 

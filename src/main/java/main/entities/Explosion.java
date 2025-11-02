@@ -1,6 +1,6 @@
-package main.entities;
+package main.java.main.entities;
 
-import main.utils.BrickMaker;
+import main.java.main.utils.BrickMaker;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -25,7 +25,7 @@ public class Explosion {
     public void loadFrames() {
         frames = new BufferedImage[8];
         try {
-            BufferedImage explodeSheet = ImageIO.read(new File("src/resources/images/bricks/explode.png"));
+            BufferedImage explodeSheet = ImageIO.read(new File("src/main/resources/images/bricks/explode.png"));
 
             int columns = 4;
             int rows = 2;

@@ -1,13 +1,13 @@
-package main.entities;
+package main.java.main.entities;
 
-import main.utils.SoundManager;
+import main.java.main.utils.SoundManager;
 
 import java.awt.*;
 
 public class StrongBrick extends Brick {
     // --- Constructor ---
     public StrongBrick(int x, int y, int width, int height) {
-        super(x, y, width, height, -1,"src/resources/images/bricks/strongBrick.png");
+        super(x, y, width, height, -1,"src/main/resources/images/bricks/strongBrick.png");
     }
 
 

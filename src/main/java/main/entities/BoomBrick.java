@@ -1,13 +1,13 @@
-package main.entities;
+package main.java.main.entities;
 
 import java.util.List;
 
-import main.utils.BrickMaker;
+import main.java.main.utils.BrickMaker;
 
 public class BoomBrick extends Brick {
     // --- Constructor ---
     public BoomBrick(int x, int y, int width, int height) {
-        super(x, y, width, height, 1, "src/resources/images/bricks/boomBrick.png");
+        super(x, y, width, height, 1, "src/main/resources/images/bricks/boomBrick.png");
     }
 
     // --- Kiểm tra xem viên gạch đã bị phá hủy chưa ---

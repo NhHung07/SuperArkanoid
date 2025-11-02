@@ -1,4 +1,4 @@
-package main.entities;
+package main.java.main.entities;
 
 public abstract class MovableObject extends GameObject {
     // Thuộc tính vật lý

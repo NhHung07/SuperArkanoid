@@ -1,10 +1,10 @@
-package main.entities;
+package main.java.main.entities;
 
-import main.core.Main;
-import main.entities.PowerUp.BallPowerUp.BallPowerUp;
-import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
-import main.entities.PowerUp.PowerUp;
-import main.physics.Collision;
+import main.java.main.core.Main;
+import main.java.main.entities.PowerUp.BallPowerUp.BallPowerUp;
+import main.java.main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
+import main.java.main.entities.PowerUp.PowerUp;
+import main.java.main.physics.Collision;
 
 import java.awt.*;
 import java.util.ArrayList;

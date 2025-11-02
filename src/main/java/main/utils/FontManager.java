@@ -1,4 +1,4 @@
-package main.utils;
+package main.java.main.utils;
 
 import java.awt.*;
 import java.io.IOException;
@@ -10,7 +10,7 @@ public class FontManager {
     public static Font getCustomerFont(float size) {
         if (customerFont == null) {
             try {
-                customerFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/resources/fonts/font.ttf"));
+                customerFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/main/resources/fonts/font.ttf"));
             } catch (IOException | FontFormatException e) {
                 e.printStackTrace();
                 customerFont = new Font("Arial", Font.BOLD, (int) size);

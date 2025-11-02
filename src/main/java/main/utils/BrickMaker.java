@@ -1,6 +1,6 @@
-package main.utils;
+package main.java.main.utils;
 
-import main.entities.*;
+import main.java.main.entities.*;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -49,16 +49,16 @@ public class BrickMaker {
     // --- Trả về đường dẫn file ---
     public String readLevel(int level) {
         switch(level) {
-            case 1: return "src/resources/level/level_1.txt";
-            case 2: return "src/resources/level/level_2.txt";
-            case 3: return "src/resources/level/level_3.txt";
-            case 4: return "src/resources/level/level_4.txt";
-            case 5: return "src/resources/level/level_5.txt";
-            case 6: return "src/resources/level/level_6.txt";
-            case 7: return "src/resources/level/level_7.txt";
-            case 8: return "src/resources/level/level_8.txt";
-            case 9: return "src/resources/level/level_9.txt";
-            case 10: return "src/resources/level/level_10.txt";
+            case 1: return "src/main/resources/level/level_1.txt";
+            case 2: return "src/main/resources/level/level_2.txt";
+            case 3: return "src/main/resources/level/level_3.txt";
+            case 4: return "src/main/resources/level/level_4.txt";
+            case 5: return "src/main/resources/level/level_5.txt";
+            case 6: return "src/main/resources/level/level_6.txt";
+            case 7: return "src/main/resources/level/level_7.txt";
+            case 8: return "src/main/resources/level/level_8.txt";
+            case 9: return "src/main/resources/level/level_9.txt";
+            case 10: return "src/main/resources/level/level_10.txt";
             default: return null;
         }
     }
@@ -80,13 +80,13 @@ public class BrickMaker {
                         int hitPoints = Integer.parseInt(tmp[1].trim());
                         String imagePath = null;
                         if (hitPoints == 2) {
-                            imagePath = "src/resources/images/bricks/2.png";
+                            imagePath = "src/main/resources/images/bricks/2.png";
                         } else if (hitPoints == 3) {
-                            imagePath = "src/resources/images/bricks/3.png";
+                            imagePath = "src/main/resources/images/bricks/3.png";
                         } else if (hitPoints == 4) {
-                            imagePath = "src/resources/images/bricks/4.png";
+                            imagePath = "src/main/resources/images/bricks/4.png";
                         } else if (hitPoints == 5) {
-                            imagePath = "src/resources/images/bricks/5.png";
+                            imagePath = "src/main/resources/images/bricks/5.png";
                         }
                         bricks.add(new CustomBrick(
                                 width * j + 100,

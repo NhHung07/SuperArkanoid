@@ -1,6 +1,6 @@
-package main.core;
+package main.java.main.core;
 
-import main.ui.*;
+import main.java.main.ui.*;
 
 import javax.swing.*;
 import java.awt.*;

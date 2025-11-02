@@ -1,10 +1,10 @@
-package main.entities;
+package main.java.main.entities;
 
 import java.awt.*;
 
-import main.utils.BrickMaker;
-import main.utils.SoundManager;
-import main.entities.Explosion;
+import main.java.main.utils.BrickMaker;
+import main.java.main.utils.SoundManager;
+import main.java.main.entities.Explosion;
 
 public abstract class Brick extends GameObject {
     protected int hitPoints;
@@ -38,7 +38,7 @@ public abstract class Brick extends GameObject {
 
     //tạo tiếng động khi bị phá hủy
     public void deathSound() {
-        this.sound.playSound("src/resources/sounds/destroyBrick.wav", false);
+        this.sound.playSound("src/main/resources/sounds/destroyBrick.wav", false);
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---

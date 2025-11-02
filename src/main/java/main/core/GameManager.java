@@ -1,14 +1,14 @@
-package main.core;
+package main.java.main.core;
 
-import main.entities.*;
-import main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
-import main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
-import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
-import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
-import main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
-import main.entities.PowerUp.PowerUp;
-import main.ui.*;
-import main.utils.*;
+import main.java.main.entities.*;
+import main.java.main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
+import main.java.main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
+import main.java.main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
+import main.java.main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.java.main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
+import main.java.main.entities.PowerUp.PowerUp;
+import main.java.main.ui.*;
+import main.java.main.utils.*;
 
 
 import java.util.ArrayList;
@@ -41,9 +41,9 @@ public class GameManager {
     public void loadAndStartLevel(int levelIndex) {
         this.currentLevelIndex = levelIndex;
 
-        paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
+        paddle = new Paddle(350, 550, 100, 25, 1f, "src/main/resources/images/paddles/paddle.png");
 
-        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/balls/ball.png");
+        ball = new Ball(400, 400, 20, 0.4f, "src/main/resources/images/balls/ball.png");
 
         powerUps = new ArrayList<>();
 
@@ -65,9 +65,9 @@ public class GameManager {
     public void loadNextLevel(int levelIndex) {
         this.currentLevelIndex = levelIndex;
 
-        paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
+        paddle = new Paddle(350, 550, 100, 25, 1f, "src/main/resources/images/paddles/paddle.png");
 
-        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/balls/ball.png");
+        ball = new Ball(400, 400, 20, 0.4f, "src/main/resources/images/balls/ball.png");
 
         powerUps = new ArrayList<>();
 
@@ -220,7 +220,7 @@ public class GameManager {
 
             if (ball.checkCollision(brick)) {
                 ball.bounceOff(brick);
-                soundManager.playSound("src/resources/sounds/ball-brick.wav", false);
+                soundManager.playSound("src/main/resources/sounds/ball-brick.wav", false);
                 brick.takeHit();
 
                 // Kiểm tra boom brick để nổ
@@ -256,7 +256,7 @@ public class GameManager {
             if (MultipleBallPowerUp.getClone1() != null) {
                 if (MultipleBallPowerUp.getClone1().checkCollision(brick)) {
                     MultipleBallPowerUp.getClone1().bounceOff(brick);
-                    soundManager.playSound("src/resources/sounds/ball-brick.wav", false);
+                    soundManager.playSound("src/main/resources/sounds/ball-brick.wav", false);
                     brick.takeHit();
 
                     // Kiểm tra boom brick để nổ
@@ -294,7 +294,7 @@ public class GameManager {
             if (MultipleBallPowerUp.getClone2() != null) {
                 if (MultipleBallPowerUp.getClone2().checkCollision(brick)) {
                     MultipleBallPowerUp.getClone2().bounceOff(brick);
-                    soundManager.playSound("src/resources/sounds/ball-brick.wav", false);
+                    soundManager.playSound("src/main/resources/sounds/ball-brick.wav", false);
                     brick.takeHit();
 
                     if (brick instanceof BoomBrick && brick.isDestroyed()) {
@@ -465,17 +465,17 @@ public class GameManager {
 
         // --- Chọn âm thanh phát ---
         if (gameState == GameState.RUNNING) {
-            soundManager.playSound("src/resources/sounds/background.wav", true);
+            soundManager.playSound("src/main/resources/sounds/background.wav", true);
         } else if (gameState == GameState.MENU) {
             if (menu.getMenuState() == MenuState.GAME_OVER) {
-                soundManager.playSound("src/resources/sounds/gameOver.wav", false);
+                soundManager.playSound("src/main/resources/sounds/gameOver.wav", false);
             } else if (menu.getMenuState() == MenuState.VICTORY) {
-                soundManager.playSound("src/resources/sounds/victory.wav", false);
+                soundManager.playSound("src/main/resources/sounds/victory.wav", false);
             } else if (menu.getMenuState() == MenuState.SETTINGS
                     || menu.getMenuState() == MenuState.MAIN
                     || menu.getMenuState() == MenuState.HOW_TO_PLAY
                     || menu.getMenuState() == MenuState.LEVEL_SELECT) {
-                soundManager.playSound("src/resources/sounds/menu.wav", true);
+                soundManager.playSound("src/main/resources/sounds/menu.wav", true);
             }
         }
     }

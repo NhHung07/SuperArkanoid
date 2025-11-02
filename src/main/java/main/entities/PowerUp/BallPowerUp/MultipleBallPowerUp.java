@@ -1,16 +1,16 @@
-package main.entities.PowerUp.BallPowerUp;
+package main.java.main.entities.PowerUp.BallPowerUp;
 
-import main.entities.Ball;
-import main.entities.GameObject;
+import main.java.main.entities.Ball;
+import main.java.main.entities.GameObject;
 
 public class MultipleBallPowerUp extends BallPowerUp{
     private static Ball clone1;
     private static Ball clone2;
 
-    private String cloneImagePath = "src/resources/images/balls/cloneBall.png";
+    private String cloneImagePath = "src/main/resources/images/balls/cloneBall.png";
 
     public MultipleBallPowerUp(int x, int y) {
-        super(x, y, "src/resources/images/powerUp/MultipleBallPowerUp.png");
+        super(x, y, "src/main/resources/images/powerUp/MultipleBallPowerUp.png");
         this.setType(MultipleBall);
     }
 

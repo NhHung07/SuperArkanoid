@@ -1,10 +1,10 @@
-package main.core;
+package main.java.main.core;
 
-import main.entities.*;
-import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
-import main.entities.PowerUp.PowerUp;
-import main.ui.*;
-import main.utils.FontManager;
+import main.java.main.entities.*;
+import main.java.main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
+import main.java.main.entities.PowerUp.PowerUp;
+import main.java.main.ui.*;
+import main.java.main.utils.FontManager;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -25,8 +25,8 @@ public class Renderer extends JPanel {
         this.menu = menu;
         setFocusable(true);
         try {
-            playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
-            heartImg = ImageIO.read(new File("src/resources/images/ui/heartImg.png"));
+            playImg = ImageIO.read(new File("src/main/resources/images/ui/play.png"));
+            heartImg = ImageIO.read(new File("src/main/resources/images/ui/heartImg.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }

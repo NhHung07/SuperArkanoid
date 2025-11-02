@@ -1,7 +1,7 @@
-package main.entities;
+package main.java.main.entities;
 
-import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
-import main.entities.PowerUp.PowerUp;
+import main.java.main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.java.main.entities.PowerUp.PowerUp;
 
 import java.util.List;
 
