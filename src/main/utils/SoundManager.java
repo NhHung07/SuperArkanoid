@@ -4,12 +4,14 @@ import javax.sound.sampled.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class SoundManager {
     // --- Danh sách các clip đang hoạt động và âm lượng ---
     private List<Clip> activeClips = new ArrayList<>();
     private float volume = 1.0f;
+    private boolean muted = false;
 
     // --- Phát file âm thanh ---
     public void playSound(String filePath, boolean loop) {
@@ -35,12 +37,11 @@ public class SoundManager {
             // Thêm clip vào danh sách clip đang hoạt động
             activeClips.add(clip);
 
-            // Khi âm thanh phát xong và không lặp -> đóng clip để giải phóng tài nguyên
+            // Khi âm thanh phát xong và không lặp -> đóng clip
             clip.addLineListener(event -> {
-               if (event.getType() == LineEvent.Type.STOP && !loop) {
-                   clip.close();
-                   activeClips.remove(clip);
-               }
+                if (event.getType() == LineEvent.Type.STOP && !loop) {
+                    clip.close();
+                }
             });
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             e.printStackTrace();
@@ -49,16 +50,17 @@ public class SoundManager {
 
     // --- Dừng và đóng tất cả các âm thanh đang phát ---
     public void stopAll() {
-        for (Clip clip : activeClips) {
-            if (clip.isRunning()) {
-                // Dừng phát
+        Iterator<Clip> iterator = activeClips.iterator();
+        while (iterator.hasNext()) {
+            Clip clip = iterator.next();
+            // Kiểm tra xem nó còn mở không
+            if (clip.isOpen()) {
                 clip.stop();
+                clip.close();
             }
-            // Giải phóng bộ nhớ
-            clip.close();
+            // Xóa khỏi danh sách
+            iterator.remove();
         }
-        // Xóa danh sách clip đang hoạt động
-        activeClips.clear();
     }
 
     // --- Thiết lập âm lượng tổng ---
@@ -82,7 +84,6 @@ public class SoundManager {
             gainControl.setValue(dB);
         } catch (IllegalArgumentException e) {}
     }
-
 
     // --- Getter ---
     public float getVolume() {

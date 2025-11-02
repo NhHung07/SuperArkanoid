@@ -38,6 +38,7 @@ public class Main extends JFrame {
         game.setState(GameState.MENU,  MenuState.MAIN);
 
         renderer.addMouseListener(menu);
+        renderer.addMouseMotionListener(menu);
         addKeyListener(input);
 
         // --- Gắn renderer và input vào JFrame ---

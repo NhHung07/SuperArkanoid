@@ -82,10 +82,6 @@ public abstract class GameObject {
         return imagePath;
     }
 
-    public void setImagePath(String imagePath) {
-        this.imagePath = imagePath;
-    }
-
     public BufferedImage getImage() {
         return image;
     }
@@ -102,6 +98,14 @@ public abstract class GameObject {
             this.image = ImageIO.read(new File(this.imagePath));
         } catch (NullPointerException e) {
             e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void loadImage(String path) {
+        try {
+            this.image = ImageIO.read(new File(path));
         } catch (IOException e) {
             e.printStackTrace();
         }

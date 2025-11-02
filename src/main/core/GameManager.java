@@ -17,6 +17,7 @@ import java.util.List;
 
 
 public class GameManager {
+
     // --- Các thành phần chính của game ---
     private Paddle paddle;
     private Ball ball;
@@ -49,11 +50,39 @@ public class GameManager {
         score = 0;
         lives = 3;
 
+        // Reset bóng clone
+        MultipleBallPowerUp.setClone1(null);
+        MultipleBallPowerUp.setClone2(null);
+
         // --- Khởi tạo danh sách gạch ---
         if (this.bricks == null) {
             this.bricks = new BrickMaker();
         }
         this.bricks.makeLevel(levelIndex);
+    }
+
+    // --- Tải màn chơi tiếp theo ---
+    public void loadNextLevel(int levelIndex) {
+        this.currentLevelIndex = levelIndex;
+
+        paddle = new Paddle(350, 550, 100, 25, 1f, "src/resources/images/paddles/paddle.png");
+
+        ball = new Ball(400, 400, 20, 0.4f, "src/resources/images/balls/ball.png");
+
+        powerUps = new ArrayList<>();
+
+        // Reset bóng clone
+        MultipleBallPowerUp.setClone1(null);
+        MultipleBallPowerUp.setClone2(null);
+
+        // --- Khởi tạo danh sách gạch ---
+        if (this.bricks == null) {
+            this.bricks = new BrickMaker();
+        }
+        this.bricks.makeLevel(levelIndex);
+
+        // Đặt bóng lên paddle
+        ball.ballOnPaddle(paddle);
     }
 
     // --- Cập nhật game sau mỗi khung hình ---
@@ -62,6 +91,7 @@ public class GameManager {
         if (gameState == GameState.MENU) {
             if (input.isSpacePressed() && spaceReleased) {
                 loadAndStartLevel(1);
+
                 setState(GameState.RUNNING, MenuState.MAIN);
                 spaceReleased = false;
             }
@@ -113,7 +143,6 @@ public class GameManager {
                 MultipleBallPowerUp.getClone2().update();
             }
 
-
             // Cập nhật vị trí Power Up
             Iterator<PowerUp> powerUpIterator = powerUps.iterator();
             while (powerUpIterator.hasNext()) {
@@ -144,16 +173,10 @@ public class GameManager {
                 if (nextLevelPath == null) {
                     victory();
                 } else {
-                    loadAndStartLevel(this.currentLevelIndex + 1);
-                    resetBallAndPaddle();
+                    loadNextLevel(this.currentLevelIndex + 1);
                 }
             }
-            // --- Kết thúc màn chơi ---
-        if (bricks.levelComplete()) {
-            if (!bricks.nextLevel()) {
-                gameOver();
-            }
-        }
+
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
                 gameOver();
@@ -163,77 +186,24 @@ public class GameManager {
 
     // --- Kiểm tra va chạm giữa các đối tượng ---
     public void checkCollisions() {
-        // --- Va chạm bóng và paddle ---
-        if (ball.checkCollision(paddle)) {
-            ball.bounceOff(paddle);
-        }
+        // Xử lý vật lý bóng chính
+        handleBallPhysics(ball, true);
 
-        // --- Va chạm tường trái/phải ---
-        if (ball.getX() <= 0) {
-            ball.bounceX();
-        }
-
-        if (ball.getX() + ball.getWidth() + 10 >= Main.screenWidth) {
-            ball.bounceX();
-        }
-
-        // --- Va chạm trần ---
-        if (ball.getY() <= 0) {
-            ball.bounceY();
-        }
-
-        // --- Rơi xuống đáy ---
-        if (ball.getY() + ball.getHeight() >= Main.screenHeight) {
-            lives--;
-            if (lives > 0) {
-                resetBallAndPaddle();
-            }
-        }
-
+        // Xử lí vật lý bóng clone 1
         if (MultipleBallPowerUp.getClone1() != null) {
-            if (MultipleBallPowerUp.getClone1().checkCollision(paddle)) {
-                MultipleBallPowerUp.getClone1().bounceOff(paddle);
-            }
-
-            if (MultipleBallPowerUp.getClone1().getX() <= 0) {
-                MultipleBallPowerUp.getClone1().bounceX();
-            }
-
-            if (MultipleBallPowerUp.getClone1().getX() + MultipleBallPowerUp.getClone1().getWidth() + 10 >= Main.screenWidth) {
-                MultipleBallPowerUp.getClone1().bounceX();
-            }
-
-            if (MultipleBallPowerUp.getClone1().getY() <= 0) {
-                MultipleBallPowerUp.getClone1().bounceY();
-            }
-
-            if (MultipleBallPowerUp.getClone1().getY() + MultipleBallPowerUp.getClone1().getHeight() >= Main.screenHeight) {
+            if (!handleBallPhysics(MultipleBallPowerUp.getClone1(), false)) {
+                // Xóa bóng nếu bị rơi
                 MultipleBallPowerUp.setClone1(null);
             }
         }
 
+        // Xử lý vật lý clone 2
         if (MultipleBallPowerUp.getClone2() != null) {
-            if (MultipleBallPowerUp.getClone2().checkCollision(paddle)) {
-                MultipleBallPowerUp.getClone2().bounceOff(paddle);
-            }
-
-            if (MultipleBallPowerUp.getClone2().getX() <= 0) {
-                MultipleBallPowerUp.getClone2().bounceX();
-            }
-
-            if (MultipleBallPowerUp.getClone2().getX() + MultipleBallPowerUp.getClone2().getWidth() + 10 >= Main.screenWidth) {
-                MultipleBallPowerUp.getClone2().bounceX();
-            }
-
-            if (MultipleBallPowerUp.getClone2().getY() <= 0) {
-                MultipleBallPowerUp.getClone2().bounceY();
-            }
-
-            if (MultipleBallPowerUp.getClone2().getY() + MultipleBallPowerUp.getClone2().getHeight() >= Main.screenHeight) {
+            if (!handleBallPhysics(MultipleBallPowerUp.getClone2(), false)) {
+                // Xóa bóng nếu bị rơi
                 MultipleBallPowerUp.setClone2(null);
             }
         }
-
 
         // --- Va chạm bóng và gạch ---
         for (int i = 0; i < bricks.getBricks().size(); i++) {
@@ -252,6 +222,11 @@ public class GameManager {
                 ball.bounceOff(brick);
                 soundManager.playSound("src/resources/sounds/ball-brick.wav", false);
                 brick.takeHit();
+
+                // Kiểm tra boom brick để nổ
+                if (brick instanceof BoomBrick && brick.isDestroyed()) {
+                    BoomBrick.exploded(bricks.getBricks(), brick.getX(), brick.getY());
+                }
 
                 if (brick.isDestroyed()) {
                     // Tọa độ tâm gạch
@@ -275,23 +250,6 @@ public class GameManager {
                         }
                         powerUps.add(newPowerUp);
                     }
-                Brick brick = bricks.getBricks().get(i);
-                if (ball.checkCollision(brick)) {
-                    ball.bounceOff(brick);
-                    brick.takeHit();
-                    if (brick.isDestroyed()) {
-                        // Keep a reference to the destroyed brick so we can remove by object
-                        Brick destroyed = brick;
-                        if (destroyed instanceof BoomBrick) {
-                            BoomBrick.exploded(bricks.getBricks(), destroyed.getX(), destroyed.getY());
-                        }
-                        System.out.println("Second");
-                        // Remove the specific brick object rather than by index to avoid
-                        // removing the wrong element if exploded() modified the list.
-                        bricks.getBricks().remove(destroyed);
-                        score += 36;
-                    }
-                    break;
                 }
             }
 
@@ -301,6 +259,11 @@ public class GameManager {
                     soundManager.playSound("src/resources/sounds/ball-brick.wav", false);
                     brick.takeHit();
 
+                    // Kiểm tra boom brick để nổ
+                    if (brick instanceof BoomBrick && brick.isDestroyed()) {
+                        BoomBrick.exploded(bricks.getBricks(), brick.getX(), brick.getY());
+                    }
+
                     if (brick.isDestroyed()) {
                         // Tọa độ tâm gạch
                         int spawnX = brick.getX() + (brick.getWidth() / 2);
@@ -309,15 +272,22 @@ public class GameManager {
                         double chance = Math.random();
                         if (chance < 0.2) {
                             PowerUp newPowerUp = null;
-                            if (Math.random() < 0.5) {
+                            double typeChance = Math.random();
+                            if (typeChance < 0.2) {
                                 newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                            } else {
+                            } else if (typeChance < 0.4) {
                                 newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
+                            } else if (typeChance < 0.6) {
+                                newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
+                            } else if (typeChance < 0.8) {
+                                newPowerUp = new BigBallPowerUp(spawnX, spawnY, 60, 15);
+                            } else {
+                                newPowerUp = new MultipleBallPowerUp(spawnX, spawnY);
                             }
                             powerUps.add(newPowerUp);
                         }
                     }
-                    break;
+                    continue;
                 }
             }
 
@@ -327,6 +297,10 @@ public class GameManager {
                     soundManager.playSound("src/resources/sounds/ball-brick.wav", false);
                     brick.takeHit();
 
+                    if (brick instanceof BoomBrick && brick.isDestroyed()) {
+                        BoomBrick.exploded(bricks.getBricks(), brick.getX(), brick.getY());
+                    }
+
                     if (brick.isDestroyed()) {
                         // Tọa độ tâm gạch
                         int spawnX = brick.getX() + (brick.getWidth() / 2);
@@ -335,15 +309,22 @@ public class GameManager {
                         double chance = Math.random();
                         if (chance < 0.2) {
                             PowerUp newPowerUp = null;
-                            if (Math.random() < 0.5) {
+                            double typeChance = Math.random();
+                            if (typeChance < 0.2) {
                                 newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                            } else {
+                            } else if (typeChance < 0.4) {
                                 newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
+                            } else if (typeChance < 0.6) {
+                                newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
+                            } else if (typeChance < 0.8) {
+                                newPowerUp = new BigBallPowerUp(spawnX, spawnY, 60, 15);
+                            } else {
+                                newPowerUp = new MultipleBallPowerUp(spawnX, spawnY);
                             }
                             powerUps.add(newPowerUp);
                         }
                     }
-                    break;
+                    continue;
                 }
             }
         }
@@ -374,6 +355,40 @@ public class GameManager {
         }
     }
 
+    // --- Va chạm của bóng ---
+    private boolean handleBallPhysics(Ball b, boolean isMainBall) {
+        // --- Va chạm bóng và paddle ---
+        if (b.checkCollision(paddle)) {
+            b.bounceOff(paddle);
+        }
+
+        // --- Va chạm tường trái/phải ---
+        if (b.getX() <= 0) {
+            b.bounceX();
+        }
+
+        if (b.getX() + b.getWidth() + 10 >= Main.screenWidth) {
+            b.bounceX();
+        }
+
+        // --- Va chạm trần ---
+        if (b.getY() <= 0) {
+            b.bounceY();
+        }
+
+        // --- Rơi xuống đáy ---
+        if (b.getY() + b.getHeight() >= Main.screenHeight) {
+            if (isMainBall) {
+                lives--;
+                if (lives > 0) {
+                    resetBallAndPaddle();
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
     //---Xóa effect và đặt currentPowerUp của ball và paddle về null---
     public void removeEffect() {
         ball.clearPowerUp();
@@ -392,20 +407,12 @@ public class GameManager {
     public void gameOver() {
         setState(GameState.MENU, MenuState.GAME_OVER);
         System.out.println("GAME OVER! Final Score: " + score);
-
-        ball.getCurrentPowerUps().clear();
-        MultipleBallPowerUp.setClone1(null);
-        MultipleBallPowerUp.setClone2(null);
     }
 
     // --- Win game ---
     public void victory() {
         setState(GameState.MENU, MenuState.VICTORY);
         System.out.println("YOU WIN! Final Score: " + score);
-
-        ball.getCurrentPowerUps().clear();
-        MultipleBallPowerUp.setClone1(null);
-        MultipleBallPowerUp.setClone2(null);
     }
 
     // --- Các getter & setter ---
@@ -462,12 +469,12 @@ public class GameManager {
         } else if (gameState == GameState.MENU) {
             if (menu.getMenuState() == MenuState.GAME_OVER) {
                 soundManager.playSound("src/resources/sounds/gameOver.wav", false);
-            } else  if (menu.getMenuState() == MenuState.VICTORY) {
+            } else if (menu.getMenuState() == MenuState.VICTORY) {
                 soundManager.playSound("src/resources/sounds/victory.wav", false);
             } else if (menu.getMenuState() == MenuState.SETTINGS
                     || menu.getMenuState() == MenuState.MAIN
                     || menu.getMenuState() == MenuState.HOW_TO_PLAY
-                    ||  menu.getMenuState() == MenuState.LEVEL_SELECT) {
+                    || menu.getMenuState() == MenuState.LEVEL_SELECT) {
                 soundManager.playSound("src/resources/sounds/menu.wav", true);
             }
         }
