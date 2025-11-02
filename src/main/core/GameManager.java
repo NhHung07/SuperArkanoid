@@ -148,7 +148,12 @@ public class GameManager {
                     resetBallAndPaddle();
                 }
             }
-
+            // --- Kết thúc màn chơi ---
+        if (bricks.levelComplete()) {
+            if (!bricks.nextLevel()) {
+                gameOver();
+            }
+        }
             // Nếu hết mạng → Game Over
             if (lives <= 0) {
                 gameOver();
@@ -270,8 +275,24 @@ public class GameManager {
                         }
                         powerUps.add(newPowerUp);
                     }
+                Brick brick = bricks.getBricks().get(i);
+                if (ball.checkCollision(brick)) {
+                    ball.bounceOff(brick);
+                    brick.takeHit();
+                    if (brick.isDestroyed()) {
+                        // Keep a reference to the destroyed brick so we can remove by object
+                        Brick destroyed = brick;
+                        if (destroyed instanceof BoomBrick) {
+                            BoomBrick.exploded(bricks.getBricks(), destroyed.getX(), destroyed.getY());
+                        }
+                        System.out.println("Second");
+                        // Remove the specific brick object rather than by index to avoid
+                        // removing the wrong element if exploded() modified the list.
+                        bricks.getBricks().remove(destroyed);
+                        score += 36;
+                    }
+                    break;
                 }
-                break;
             }
 
             if (MultipleBallPowerUp.getClone1() != null) {

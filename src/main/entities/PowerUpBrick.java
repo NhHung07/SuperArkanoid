@@ -7,7 +7,7 @@ import java.util.List;
 
 public class PowerUpBrick extends Brick {
     protected int power_up;
-    protected List<PowerUp> powerUps;
+    protected PowerUp powerUp;
 
     /**
      * a brick that drop power up upon destroyed
@@ -29,18 +29,20 @@ public class PowerUpBrick extends Brick {
         }
     }
 
+    @Override
+    public boolean checkCoordinate(int x, int y) {
+        return Double.compare(x, this.getX()) == 0
+            && Double.compare(y, this.getY()) == 0;  
+    }
+
     public void dropPowerUp() {
         //the power up will be drop if destroyed base of power_up type
-        powerUps.add(new ExpandPaddlePowerUp(
-                    this.getX() + this.getWidth() / 2 - 15,
-                    this.getY() + this.getHeight() / 2,
-                    40, 40, 5000
-        ));
+        //add later, don't really know how to drop difference power up yet
     }
 
     //--- Getter & Setter ---
-    public List<PowerUp> getPowerUp() {
-        return this.powerUps;
+    public PowerUp getPowerUp() {
+        return this.powerUp;
     }
 
     public void setPowerUp(int power_up) {

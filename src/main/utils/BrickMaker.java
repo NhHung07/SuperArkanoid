@@ -4,6 +4,7 @@ import main.entities.Brick;
 import main.entities.NormalBrick;
 import main.entities.CustomBrick;
 import main.entities.StrongBrick;
+import main.entities.BoomBrick;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -47,6 +48,14 @@ public class BrickMaker {
 
         // Tải màn chơi
         loadFromFile(path);
+    }
+
+    // --- Constructor chọn level ---
+    public BrickMaker(int level) {
+        this.level = level;
+        this.bricks = new ArrayList<>();
+        this.levelPath = readLevel(level);
+        MakeLevel(levelPath);
     }
 
     // --- Trả về đường dẫn file ---
@@ -104,20 +113,23 @@ public class BrickMaker {
                                 bricks.add(new NormalBrick(
                                 width * j + 100,
                                 length * i + 50,
-                                width,
-                                length,
-                                "src/resources/images/bricks/normalBrick.png"
+                                width, length
                                 ));
                                 break;
                             case 2:
                                 bricks.add(new StrongBrick(
                                 width * j + 100,
                                 length * i + 50,
-                                width,
-                                length,
-                                "src/resources/images/bricks/strongBrick.png"
+                                width, length
                                 ));
                                 break;
+                            case 3:
+                            bricks.add(new BoomBrick(
+                                width * j +100,
+                                length * i + 50,
+                                width, length
+                            ));
+                            break;
                             default: break; // giá trị khác (0) là ô trống
                         }
                     }
@@ -148,6 +160,17 @@ public class BrickMaker {
             }
         }
         return true;
+    }
+
+    // --- Tải lên level tiếp ---
+    public boolean nextLevel() {
+        this.bricks.removeAll(bricks);
+        this.levelPath = this.readLevel(++this.level);
+        if (levelPath != null){
+            this.MakeLevel(levelPath);
+            return true;
+        }
+        return false;
     }
 
     // --- Getter & Setter ---

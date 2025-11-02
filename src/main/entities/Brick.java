@@ -6,9 +6,8 @@ import main.utils.BrickMaker;
 import main.utils.SoundManager;
 import main.entities.Explosion;
 
-public class Brick extends GameObject {
+public abstract class Brick extends GameObject {
     protected int hitPoints;
-    protected Color color;
     protected SoundManager sound = new SoundManager();
     protected Explosion explosion;
     protected boolean destroyed = false;
@@ -72,14 +71,6 @@ public class Brick extends GameObject {
         this.hitPoints = hitPoints;
     }
 
-    public Color getColor() {
-        return color;
-    }
-
-    public void setColor(Color color) {
-        this.color = color;
-    }
-
     public SoundManager getSoundManager() {
         return sound;
     }
@@ -88,7 +79,7 @@ public class Brick extends GameObject {
         return explosion;
     }
 
-
+    public abstract boolean checkCoordinate(int x, int y);
 
     // --- Render brick ---
     @Override
