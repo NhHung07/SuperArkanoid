@@ -37,15 +37,15 @@ public class MenuPanel implements MouseListener, MouseMotionListener {
         this.gameManager = gameManager;
 
         try {
-            background = ImageIO.read(new File("src/resources/images/ui/background.png"));
-            levelImg = ImageIO.read(new File("src/resources/images/ui/selectLevel.png"));
-            howToPlayImg = ImageIO.read(new File("src/resources/images/ui/howToPlay.png"));
-            settingsImg = ImageIO.read(new File("src/resources/images/ui/setting.png"));
-            pausesImg = ImageIO.read(new File("src/resources/images/ui/pauses.png"));
-            gameOverImg = ImageIO.read(new File("src/resources/images/ui/gameOver.png"));
-            victoryImg = ImageIO.read(new File("src/resources/images/ui/victory.png"));
-//            volumeBarImage = ImageIO.read(new File("src/resources/images/ui/volumeBar.png"));
-//            volumeKnobImage = ImageIO.read(new File("src/resources/images/ui/volumeKnob.png"));
+            background = ImageIO.read(new File("src/main/resources/images/ui/background.png"));
+            levelImg = ImageIO.read(new File("src/main/resources/images/ui/selectLevel.png"));
+            howToPlayImg = ImageIO.read(new File("src/main/resources/images/ui/howToPlay.png"));
+            settingsImg = ImageIO.read(new File("src/main/resources/images/ui/setting.png"));
+            pausesImg = ImageIO.read(new File("src/main/resources/images/ui/pauses.png"));
+            gameOverImg = ImageIO.read(new File("src/main/resources/images/ui/gameOver.png"));
+            victoryImg = ImageIO.read(new File("src/main/resources/images/ui/victory.png"));
+//            volumeBarImage = ImageIO.read(new File("src/main/resources/images/ui/volumeBar.png"));
+//            volumeKnobImage = ImageIO.read(new File("src/main/resources/images/ui/volumeKnob.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }

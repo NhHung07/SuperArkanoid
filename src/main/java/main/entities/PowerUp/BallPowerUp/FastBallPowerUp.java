@@ -16,7 +16,7 @@ public class FastBallPowerUp extends BallPowerUp {
 
     // --- Tạo ra Fast Ball Power Up 30x30 với duration 100 frames ---
     public FastBallPowerUp(int x, int y) {
-        super(x, y, "src/resources/images/powerUp/FastBallPowerUp.png");
+        super(x, y, "src/main/resources/images/powerUp/FastBallPowerUp.png");
         this.setType(PowerUp.FastBall);
         this.setDuration(100);
         loadFastBallImage();
@@ -24,7 +24,7 @@ public class FastBallPowerUp extends BallPowerUp {
 
     // --- Tạo ra Fast Ball Power Up với duration 100 frams ---
     public FastBallPowerUp(int x, int y, int width, int height) {
-        super(x, y, width, height, "src/resources/images/powerUp/FastBallPowerUp.png");
+        super(x, y, width, height, "src/main/resources/images/powerUp/FastBallPowerUp.png");
         this.setType(PowerUp.FastBall);
         this.setDuration(100);
         loadFastBallImage();
@@ -32,14 +32,14 @@ public class FastBallPowerUp extends BallPowerUp {
 
     // --- Tạo ra Fast Ball Power Up 30x30 với tham số duration là số frame hiệu lực
     public FastBallPowerUp(int x, int y, int duration) {
-        super(x, y, "src/resources/images/powerUp/FastBallPowerUp.png", duration);
+        super(x, y, "src/main/resources/images/powerUp/FastBallPowerUp.png", duration);
         this.setType(PowerUp.FastBall);
         loadFastBallImage();
     }
 
     // tham số duration là số frame hiệu lực
     public FastBallPowerUp(int x, int y, int width, int height, int duration) {
-        super(x, y, width, height, "src/resources/images/powerUp/FastBallPowerUp.png", duration);
+        super(x, y, width, height, "src/main/resources/images/powerUp/FastBallPowerUp.png", duration);
         this.setType(PowerUp.FastBall);
         loadFastBallImage();
     }
@@ -48,7 +48,7 @@ public class FastBallPowerUp extends BallPowerUp {
     private void loadFastBallImage() {
         if (fastBall == null) {
             try {
-                fastBall = ImageIO.read(new File("src/resources/images/balls/fastBall.png"));
+                fastBall = ImageIO.read(new File("src/main/resources/images/balls/fastBall.png"));
             } catch (IOException e) {}
         }
     }

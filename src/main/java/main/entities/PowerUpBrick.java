@@ -1,9 +1,10 @@
 package main.entities;
 
-import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
 import main.entities.PowerUp.PowerUp;
-
-import java.util.List;
+import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
+import main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
+import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
 
 public class PowerUpBrick extends Brick {
     protected int power_up;
@@ -29,15 +30,21 @@ public class PowerUpBrick extends Brick {
         }
     }
 
-    @Override
-    public boolean checkCoordinate(int x, int y) {
-        return Double.compare(x, this.getX()) == 0
-            && Double.compare(y, this.getY()) == 0;  
-    }
-
     public void dropPowerUp() {
         //the power up will be drop if destroyed base of power_up type
-        //add later, don't really know how to drop difference power up yet
+        this.powerUp = null;
+        int spawnX = this.getX() + this.getWidth() / 2;;
+        int spawnY = this.getY() + this.getHeight() / 2;
+        switch (this.power_up) {
+            case 1: this.powerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
+                break;
+            case 2: this.powerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
+                break;
+            case 3: this.powerUp = new MultipleBallPowerUp(spawnX, spawnY);
+                break;
+            default:this.powerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
+                break;
+        }
     }
 
     //--- Getter & Setter ---

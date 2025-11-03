@@ -9,17 +9,17 @@ public class BigBallPowerUp extends BallPowerUp {
     private int size_increase = 10;
 
     public BigBallPowerUp(int x, int y) {
-        super(x, y, "src/resources/images/powerUp/BigBallPowerUp.png");
+        super(x, y, "src/main/resources/images/powerUp/BigBallPowerUp.png");
         this.setType(BigBall);
     }
 
     public BigBallPowerUp(int x, int y, int width, int height) {
-        super(x, y, width, height, "src/resources/images/powerUp/BigBallPowerUp.png");
+        super(x, y, width, height, "src/main/resources/images/powerUp/BigBallPowerUp.png");
         this.setType(BigBall);
     }
 
     public BigBallPowerUp(int x, int y, int width, int height, int duration) {
-        super(x, y, width, height, "src/resources/images/powerUp/BigBallPowerUp.png", duration);
+        super(x, y, width, height, "src/main/resources/images/powerUp/BigBallPowerUp.png", duration);
         this.setType(BigBall);
     }
 

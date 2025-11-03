@@ -2,7 +2,6 @@ package main.entities;
 
 import java.awt.*;
 
-import main.utils.BrickMaker;
 import main.utils.SoundManager;
 import main.entities.Explosion;
 
@@ -38,7 +37,7 @@ public abstract class Brick extends GameObject {
 
     //tạo tiếng động khi bị phá hủy
     public void deathSound() {
-        this.sound.playSound("src/resources/sounds/destroyBrick.wav", false);
+        this.sound.playSound("src/main/resources/sounds/destroyBrick.wav", false);
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
@@ -78,8 +77,6 @@ public abstract class Brick extends GameObject {
     public Explosion getExplosion() {
         return explosion;
     }
-
-    public abstract boolean checkCoordinate(int x, int y);
 
     // --- Render brick ---
     @Override

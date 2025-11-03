@@ -7,10 +7,10 @@ public class MultipleBallPowerUp extends BallPowerUp{
     private static Ball clone1;
     private static Ball clone2;
 
-    private String cloneImagePath = "src/resources/images/balls/cloneBall.png";
+    private String cloneImagePath = "src/main/resources/images/balls/cloneBall.png";
 
     public MultipleBallPowerUp(int x, int y) {
-        super(x, y, "src/resources/images/powerUp/MultipleBallPowerUp.png");
+        super(x, y, "src/main/resources/images/powerUp/MultipleBallPowerUp.png");
         this.setType(MultipleBall);
     }
 

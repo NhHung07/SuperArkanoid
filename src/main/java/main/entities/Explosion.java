@@ -25,7 +25,7 @@ public class Explosion {
     public void loadFrames() {
         frames = new BufferedImage[8];
         try {
-            BufferedImage explodeSheet = ImageIO.read(new File("src/resources/images/bricks/explode.png"));
+            BufferedImage explodeSheet = ImageIO.read(new File("src/main/resources/images/bricks/explode.png"));
 
             int columns = 4;
             int rows = 2;

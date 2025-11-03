@@ -7,7 +7,7 @@ public class FastPaddlePowerUp extends PaddlePowerUp{
     private float paddle_initial_speed;
 
     public FastPaddlePowerUp(int x, int y, int width, int height) {
-        super(x, y, width, height, "src/resources/images/powerUp/FastPaddlePowerUp.png");
+        super(x, y, width, height, "src/main/resources/images/powerUp/FastPaddlePowerUp.png");
         this.setType(FastPaddle);
     }
 

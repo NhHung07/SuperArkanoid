@@ -2,7 +2,6 @@ package main.entities;
 
 import java.awt.*;
 
-import main.utils.BrickMaker;
 import main.utils.SoundManager;
 import main.entities.Explosion;
 
@@ -26,7 +25,7 @@ public class CustomBrick extends Brick {
 
     //tạo tiếng động khi bị phá hủy
     public void deathSound() {
-        this.sound.playSound("src/resources/sounds/destroyBrick.wav", false);
+        this.sound.playSound("src/main/resources/sounds/destroyBrick.wav", false);
     }
 
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
@@ -67,11 +66,6 @@ public class CustomBrick extends Brick {
         return explosion;
     }
 
-    @Override
-    public boolean checkCoordinate(int x, int y) {
-        return false;
-    }
-
     // --- Render brick ---
     @Override
     public void render(Graphics2D g2d) {
@@ -84,16 +78,16 @@ public class CustomBrick extends Brick {
 
     // --- Đổi màu theo máu ---
     public void updateImageByHitPoints() {
-        if (hitPoints ==1 ) {
-            loadImage("src/resources/images/bricks/normalBrick.png");
-        } else if (hitPoints ==2) {
-            loadImage("src/resources/images/bricks/2.png");
-        } else if (hitPoints ==3) {
-            loadImage("src/resources/images/bricks/3.png");
-        } else if (hitPoints ==4) {
-            loadImage("src/resources/images/bricks/4.png");
-        } else if (hitPoints ==5) {
-            loadImage("src/resources/images/bricks/5.png");
+        switch (this.hitPoints) {
+            case 2: loadImage("src/main/resources/images/bricks/2.png");
+                break;
+            case 3: loadImage("src/main/resources/images/bricks/3.png");
+                break;
+            case 4: loadImage("src/main/resources/images/bricks/4.png");
+                break;
+            case 5: loadImage("src/main/resources/images/bricks/5.png");
+                break;
+            default: loadImage("src/main/resources/images/bricks/normalBrick.png");
         }
     }
 }

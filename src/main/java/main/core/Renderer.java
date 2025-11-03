@@ -25,8 +25,8 @@ public class Renderer extends JPanel {
         this.menu = menu;
         setFocusable(true);
         try {
-            playImg = ImageIO.read(new File("src/resources/images/ui/play.png"));
-            heartImg = ImageIO.read(new File("src/resources/images/ui/heartImg.png"));
+            playImg = ImageIO.read(new File("src/main/resources/images/ui/play.png"));
+            heartImg = ImageIO.read(new File("src/main/resources/images/ui/heartImg.png"));
         } catch (Exception e) {
             e.printStackTrace();
         }
