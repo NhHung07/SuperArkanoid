@@ -22,6 +22,10 @@ public class Ball extends MovableObject implements Collision {
         super(x, y, size, size, speed, imagePath);
     }
 
+    public Ball(int x, int y, int size, float speed) {
+        super(x, y, size, size, speed);
+    }
+
     // --- Random góc bật của bóng từ paddle (30 - 150) ---
     public void launch() {
         launched = true;
@@ -127,7 +131,7 @@ public class Ball extends MovableObject implements Collision {
 
     // --- Lưu ảnh gốc và set ảnh mới ---
     public void setPowerUpImage(BufferedImage newImage) {
-        if (this.originalImage == null) {
+        if (this.originalImage == null) {       //  lưu ảnh gốc để sau có thể khôi phục lại
             this.originalImage = this.getImage();
         }
         this.setImage(newImage);

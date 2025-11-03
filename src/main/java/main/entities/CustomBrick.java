@@ -12,6 +12,10 @@ public class CustomBrick extends Brick {
         super(x, y, width, height, hitPoints, imagePath);
     }
 
+    public CustomBrick(int x, int y, int width, int height,  int hitPoints) {
+        super(x, y, width, height, hitPoints);
+    }
+
     // --- Giảm số hitPoints khi bị bóng va chạm ---
     public void takeHit() {
         super.takeHit();

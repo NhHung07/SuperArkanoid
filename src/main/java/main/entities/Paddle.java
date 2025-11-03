@@ -18,6 +18,8 @@ public class Paddle extends MovableObject {
 //        this.currentPowerUp = null;
     }
 
+    public Paddle(int x, int y, int width, int height, float speed) { super(x, y, width, height, speed); }
+
     // --- Di chuyển Paddle sang trái ---
     public void moveLeft() {
         setMoveAngle(180);
