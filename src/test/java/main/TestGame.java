@@ -1,5 +1,8 @@
-package main.java.main.entities;
+package test.java.main;
 
+import main.java.main.entities.Ball;
+import main.java.main.entities.CustomBrick;
+import main.java.main.entities.Paddle;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
