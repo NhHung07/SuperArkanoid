@@ -7,8 +7,8 @@ import main.entities.Explosion;
 
 public class CustomBrick extends Brick {
     // --- Constructor ---
-    public CustomBrick(int x, int y, int width, int height,  int hitPoints) {
-        super(x, y, width, height, hitPoints, updateImageByHitPoints(hitPoints));
+    public CustomBrick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
+        super(x, y, width, height, hitPoints, imagePath);
     }
 
     // --- Giảm số hitPoints khi bị bóng va chạm ---
@@ -36,7 +36,6 @@ public class CustomBrick extends Brick {
 
     public void explode() {
         this.deathSound();
-        System.out.println("am thanh");
         explosion = new Explosion(getX(), getY() - getHeight());
     }
 

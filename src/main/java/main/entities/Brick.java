@@ -51,7 +51,6 @@ public abstract class Brick extends GameObject {
 
     public void explode() {
         this.deathSound();
-        System.out.println("am thanh");
         explosion = new Explosion(getX(), getY() - getHeight());
     }
 

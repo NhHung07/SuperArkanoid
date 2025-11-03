@@ -86,11 +86,12 @@ public class BrickMaker {
                         String[] tmp = part.split(",");
                         if (tmp[0].trim().equals( "C")) {
                             int hitPoints = Integer.parseInt(tmp[1].trim());
+                            String imagePath = CustomBrick.updateImageByHitPoints(hitPoints);
                             bricks.add(new CustomBrick(
                                     width * j + 100,
                                     length * i + 50,
                                     width, length,
-                                    hitPoints));
+                                    hitPoints, imagePath));
                         } else if (tmp[0].trim().equals( "P")) {
                             int power_up = Integer.parseInt(tmp[1].trim());
                             bricks.add(new PowerUpBrick(
