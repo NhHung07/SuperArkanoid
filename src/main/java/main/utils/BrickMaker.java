@@ -84,22 +84,24 @@ public class BrickMaker {
                     // --- Nếu là Customer Brick ---
                     if(part.length() > 2) {
                         String[] tmp = part.split(",");
-                        int hitPoints = Integer.parseInt(tmp[1].trim());
-                        String imagePath = null;
-                        if (hitPoints == 2) {
-                            imagePath = "src/main/resources/images/bricks/2.png";
-                        } else if (hitPoints == 3) {
-                            imagePath = "src/main/resources/images/bricks/3.png";
-                        } else if (hitPoints == 4) {
-                            imagePath = "src/main/resources/images/bricks/4.png";
-                        } else if (hitPoints == 5) {
-                            imagePath = "src/main/resources/images/bricks/5.png";
+                        if (tmp[0].trim().equals( "C")) {
+                            int hitPoints = Integer.parseInt(tmp[1].trim());
+                            bricks.add(new CustomBrick(
+                                    width * j + 100,
+                                    length * i + 50,
+                                    width, length,
+                                    hitPoints));
+                        } else if (tmp[0].trim().equals( "P")) {
+                            int power_up = Integer.parseInt(tmp[1].trim());
+                            bricks.add(new PowerUpBrick(
+                                    width * j + 100,
+                                    length * i + 50,
+                                    width,
+                                    length,
+                                    power_up,
+                                    "src/main/resources/images/bricks/normalBrick.png" // tmp, will change later
+                            ));
                         }
-                        bricks.add(new CustomBrick(
-                                width * j + 100,
-                                length * i + 50,
-                                width, length,
-                                hitPoints, imagePath));
                     } else {
                         // --- Nếu gạch thường ---
                         int type = Integer.parseInt(part.trim());

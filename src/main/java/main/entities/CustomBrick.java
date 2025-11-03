@@ -7,19 +7,16 @@ import main.entities.Explosion;
 
 public class CustomBrick extends Brick {
     // --- Constructor ---
-    public CustomBrick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
-        super(x, y, width, height, hitPoints, imagePath);
+    public CustomBrick(int x, int y, int width, int height,  int hitPoints) {
+        super(x, y, width, height, hitPoints, updateImageByHitPoints(hitPoints));
     }
 
     // --- Giảm số hitPoints khi bị bóng va chạm ---
     public void takeHit() {
         super.takeHit();
-
-        // 2. Thêm logic của riêng CustomBrick
-        // 'destroyed' bây giờ là biến của lớp cha, đã được super.takeHit() cập nhật
         if (!destroyed) {
             // Nếu gạch chưa bị phá hủy (chỉ mất máu), thì cập nhật ảnh
-            updateImageByHitPoints(); // Sửa lại tên hàm cho đúng
+            this.loadImage(updateImageByHitPoints(this.hitPoints));
         }
     }
 
@@ -77,17 +74,13 @@ public class CustomBrick extends Brick {
     }
 
     // --- Đổi màu theo máu ---
-    public void updateImageByHitPoints() {
-        switch (this.hitPoints) {
-            case 2: loadImage("src/main/resources/images/bricks/2.png");
-                break;
-            case 3: loadImage("src/main/resources/images/bricks/3.png");
-                break;
-            case 4: loadImage("src/main/resources/images/bricks/4.png");
-                break;
-            case 5: loadImage("src/main/resources/images/bricks/5.png");
-                break;
-            default: loadImage("src/main/resources/images/bricks/normalBrick.png");
+    public static String updateImageByHitPoints(int hitPoints) {
+        switch (hitPoints) {
+            case 2: return "src/main/resources/images/bricks/2.png";
+            case 3: return "src/main/resources/images/bricks/3.png";
+            case 4: return "src/main/resources/images/bricks/4.png";
+            case 5: return "src/main/resources/images/bricks/5.png";
+            default: return "src/main/resources/images/bricks/normalBrick.png";
         }
     }
 }
