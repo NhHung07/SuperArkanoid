@@ -1,4 +1,4 @@
-package main.entities;
+package main.entities.brick;
 
 import java.awt.*;
 
@@ -6,33 +6,18 @@ import main.utils.BrickMaker;
 import main.utils.SoundManager;
 import main.entities.Explosion;
 
-public abstract class Brick extends GameObject {
-    protected int hitPoints;
-    protected SoundManager sound = new SoundManager();
-    protected Explosion explosion;
-    protected boolean destroyed = false;
-
-
+public class CustomBrick extends Brick {
     // --- Constructor ---
-    public Brick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
-        super(x, y, width, height, imagePath);
-        this.hitPoints = hitPoints;
-    }
-
-    public Brick(int x, int y, int width, int height, int hitPoints) {
-        super(x, y, width, height);
-        this.hitPoints = hitPoints;
+    public CustomBrick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
+        super(x, y, width, height, hitPoints, imagePath);
     }
 
     // --- Giảm số hitPoints khi bị bóng va chạm ---
     public void takeHit() {
-        if (hitPoints > 0) {
-            hitPoints--;
-            // Gạch vừa vỡ
-            if (hitPoints <= 0 && !destroyed) {
-                destroyed = true;
-                explode();
-            }
+        super.takeHit();
+        if (!this.isDestroyed()) {
+            // Nếu gạch chưa bị phá hủy (chỉ mất máu), thì cập nhật ảnh
+            this.loadImage(updateImageByHitPoints(this.hitPoints));
         }
     }
 
@@ -52,7 +37,6 @@ public abstract class Brick extends GameObject {
 
     public void explode() {
         this.deathSound();
-        System.out.println("am thanh");
         explosion = new Explosion(getX(), getY() - getHeight());
     }
 
@@ -79,15 +63,24 @@ public abstract class Brick extends GameObject {
         return explosion;
     }
 
-    public abstract boolean checkCoordinate(int x, int y);
-
     // --- Render brick ---
     @Override
     public void render(Graphics2D g2d) {
-        if (!destroyed) {
+        if (!isDestroyed()) {
             g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
         } else if (explosion != null && !explosion.isFinished()) {
             explosion.render(g2d);
+        }
+    }
+
+    // --- Đổi màu theo máu ---
+    public static String updateImageByHitPoints(int hitPoints) {
+        switch (hitPoints) {
+            case 2: return "src/main/resources/images/bricks/2.png";
+            case 3: return "src/main/resources/images/bricks/3.png";
+            case 4: return "src/main/resources/images/bricks/4.png";
+            case 5: return "src/main/resources/images/bricks/5.png";
+            default: return "src/main/resources/images/bricks/normalBrick.png";
         }
     }
 }

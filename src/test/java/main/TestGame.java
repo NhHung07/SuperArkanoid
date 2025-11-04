@@ -1,7 +1,7 @@
 package main;
 
 import main.entities.Ball;
-import main.entities.CustomBrick;
+import main.entities.brick.CustomBrick;
 import main.entities.Paddle;
 import main.entities.GameObject;
 import org.junit.jupiter.api.Test;

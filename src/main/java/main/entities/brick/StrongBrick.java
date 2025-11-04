@@ -1,8 +1,4 @@
-package main.entities;
-
-import main.utils.SoundManager;
-
-import java.awt.*;
+package main.entities.brick;
 
 public class StrongBrick extends Brick {
     // --- Constructor ---
@@ -17,11 +13,6 @@ public class StrongBrick extends Brick {
     @Override
     // --- Gạch không thể phá hủy ---
     public boolean isDestroyed() {
-        return false;
-    }
-
-    @Override
-    public boolean checkCoordinate(int x, int y) {
         return false;
     }
 }

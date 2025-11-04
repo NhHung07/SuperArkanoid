@@ -7,9 +7,14 @@ import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
 import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
 import main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
 import main.entities.PowerUp.PowerUp;
+import main.entities.brick.Brick;
+import main.entities.brick.BoomBrick;
+import main.entities.brick.CustomBrick;
+import main.entities.brick.NormalBrick;
+import main.entities.brick.PowerUpBrick;
+import main.entities.brick.StrongBrick;
 import main.ui.*;
 import main.utils.*;
-
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -55,9 +60,7 @@ public class GameManager {
         MultipleBallPowerUp.setClone2(null);
 
         // --- Khởi tạo danh sách gạch ---
-        if (this.bricks == null) {
-            this.bricks = new BrickMaker();
-        }
+        this.bricks = BrickMaker.createBrickMaker();
         this.bricks.makeLevel(levelIndex);
     }
 
@@ -76,9 +79,7 @@ public class GameManager {
         MultipleBallPowerUp.setClone2(null);
 
         // --- Khởi tạo danh sách gạch ---
-        if (this.bricks == null) {
-            this.bricks = new BrickMaker();
-        }
+        this.bricks = BrickMaker.createBrickMaker();
         this.bricks.makeLevel(levelIndex);
 
         // Đặt bóng lên paddle

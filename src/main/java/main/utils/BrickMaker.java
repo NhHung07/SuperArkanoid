@@ -1,6 +1,12 @@
 package main.utils;
 
 import main.entities.*;
+import main.entities.brick.Brick;
+import main.entities.brick.BoomBrick;
+import main.entities.brick.CustomBrick;
+import main.entities.brick.NormalBrick;
+import main.entities.brick.PowerUpBrick;
+import main.entities.brick.StrongBrick;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -10,6 +16,9 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class BrickMaker {
+    // --- Object duy nhất của class BrickMaker ---
+    private static BrickMaker instance = null;
+
     // --- Kích thước mỗi viên gạch ---
     public final static int width = 60;
     public final static int length = 50;
@@ -17,15 +26,19 @@ public class BrickMaker {
     // --- Level hiện tại ---
     private int level;
 
-    // --- Đường dẫn file chứa dữ liệu level ---
-    private String levelPath;
-
     // --- Danh sách các viên gạch trong màn chơi ---
     private List<Brick> bricks;
 
     // --- Constructor ---
-    public BrickMaker() {
+    private BrickMaker() {
         this.bricks = new ArrayList<>();
+    }
+
+    public static BrickMaker createBrickMaker() {
+        if (instance == null) {
+            instance = new BrickMaker();
+        }
+        return instance;
     }
 
     // --- Tải màn chơi ---
@@ -77,22 +90,25 @@ public class BrickMaker {
                     // --- Nếu là Customer Brick ---
                     if(part.length() > 2) {
                         String[] tmp = part.split(",");
-                        int hitPoints = Integer.parseInt(tmp[1].trim());
-                        String imagePath = null;
-                        if (hitPoints == 2) {
-                            imagePath = "src/main/resources/images/bricks/2.png";
-                        } else if (hitPoints == 3) {
-                            imagePath = "src/main/resources/images/bricks/3.png";
-                        } else if (hitPoints == 4) {
-                            imagePath = "src/main/resources/images/bricks/4.png";
-                        } else if (hitPoints == 5) {
-                            imagePath = "src/main/resources/images/bricks/5.png";
+                        if (tmp[0].trim().equals( "C")) {
+                            int hitPoints = Integer.parseInt(tmp[1].trim());
+                            String imagePath = CustomBrick.updateImageByHitPoints(hitPoints);
+                            bricks.add(new CustomBrick(
+                                    width * j + 100,
+                                    length * i + 50,
+                                    width, length,
+                                    hitPoints, imagePath));
+                        } else if (tmp[0].trim().equals( "P")) {
+                            int power_up = Integer.parseInt(tmp[1].trim());
+                            bricks.add(new PowerUpBrick(
+                                    width * j + 100,
+                                    length * i + 50,
+                                    width,
+                                    length,
+                                    power_up,
+                                    "src/main/resources/images/bricks/5.png" // tmp, will change later
+                            ));
                         }
-                        bricks.add(new CustomBrick(
-                                width * j + 100,
-                                length * i + 50,
-                                width, length,
-                                hitPoints, imagePath));
                     } else {
                         // --- Nếu gạch thường ---
                         int type = Integer.parseInt(part.trim());

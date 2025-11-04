@@ -5,6 +5,12 @@ import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
 import main.entities.PowerUp.PowerUp;
 import main.ui.*;
 import main.utils.FontManager;
+import main.entities.brick.Brick;
+import main.entities.brick.BoomBrick;
+import main.entities.brick.CustomBrick;
+import main.entities.brick.NormalBrick;
+import main.entities.brick.PowerUpBrick;
+import main.entities.brick.StrongBrick;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;

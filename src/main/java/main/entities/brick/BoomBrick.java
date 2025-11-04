@@ -1,4 +1,4 @@
-package main.entities;
+package main.entities.brick;
 
 import java.util.List;
 
@@ -54,7 +54,6 @@ public class BoomBrick extends Brick {
         // Xóa toàn bộ gạch đã bị phá ra khỏi danh sách sau khi duyệt xong
         if (!toRemove.isEmpty()) {
             list.removeAll(toRemove);
-            System.out.println("Explosion removed: " + toRemove.size());
         }
 
         // Gây nổ tiếp cho các BoomBrick bị ảnh hưởng
@@ -63,14 +62,6 @@ public class BoomBrick extends Brick {
                 // Gọi đệ quy – mỗi BoomBrick bị nổ sẽ tạo ra vụ nổ mới
                 exploded(list, center[0], center[1]);
             }
-            System.out.println("Chain explosions triggered: " + boomCenters.size());
         }
-    }
-
-    // --- Kiểm tra xem gạch hiện tại có đúng tại tọa độ ---
-    @Override
-    public boolean checkCoordinate(int x, int y) {
-        return Double.compare(x, this.getX()) == 0
-            && Double.compare(y, this.getY()) == 0;  
     }
 }
