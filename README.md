@@ -64,16 +64,18 @@ Video demo:<>
 ### 5.Utilities:
  - FontMaker: giúp kiểm soát font chữ được dùng trong các văn bản trong game.
  - SoundManager: kiểm tra đường dẫn và phát nhạc.
- - BrickMaker: đọc đường dẫn file và tạo ra các map.
+ - BrickMaker: đọc đường dẫn file và tạo ra các map.  
+
+### 6. JUnit:
+ - Check va chạm của bóng với gạch, bóng với paddle, bóng với khung, ...  
 
 ## Các design pattern được dùng:
- - Singleton: BrickMaker.
- - Factory Method: Collision.  
+ - Singleton: BrickMaker.  
 
 ## Các thành viên trong nhóm: 
 |Tên thành viên | Vai trò | Phụ trách |  
 |--------|--------|--------|
-|Trần Nhật Hưng | Leader | Phân chia công việc và merge code |  
-| Vũ Hải Linh | Thành viên | PowerUp |  
-| Phạm Đức Hùng | Thành viên | Ball, Paddle |  
-| Nguyễn Duy Đức Minh | Thành viên | Brick |  
+|Trần Nhật Hưng | Leader | Phân chia công việc, merge code, UI |  
+| Vũ Hải Linh | Thành viên | PowerUp, GameObject, MovableObject |  
+| Phạm Đức Hùng | Thành viên | Ball, Paddle, JUnit |  
+| Nguyễn Duy Đức Minh | Thành viên | BrickMaker, các loại Brick, README |  
