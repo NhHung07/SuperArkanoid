@@ -1,8 +1,8 @@
-package main.java.main.ui;
+package main.ui;
 
-import main.java.main.core.GameManager;
-import main.java.main.core.GameState;
-import main.java.main.utils.SoundManager;
+import main.core.GameManager;
+import main.core.GameState;
+import main.utils.SoundManager;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -106,7 +106,7 @@ public class MenuPanel implements MouseListener, MouseMotionListener {
         Point point = e.getPoint();
 
         // Check click chuột
-        if (menuState == MenuState.MAIN) {
+        if (menuState == MenuState.MAIN && gameManager.getGameState() == GameState.MENU) {
             if (playButton.contains(point)) {
                 gameManager.loadAndStartLevel(1);
                 gameManager.setState(GameState.RUNNING, MenuState.MAIN);

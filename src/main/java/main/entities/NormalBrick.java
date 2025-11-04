@@ -1,4 +1,4 @@
-package main.java.main.entities;
+package main.entities;
 
 import java.awt.Color;
 

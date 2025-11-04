@@ -1,6 +1,6 @@
-package main.java.main.physics;
+package main.physics;
 
-import main.java.main.entities.GameObject;
+import main.entities.GameObject;
 
 public interface Collision {
     public boolean checkCollision(GameObject other);

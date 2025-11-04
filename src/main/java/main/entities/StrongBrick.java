@@ -1,6 +1,6 @@
-package main.java.main.entities;
+package main.entities;
 
-import main.java.main.utils.SoundManager;
+import main.utils.SoundManager;
 
 import java.awt.*;
 

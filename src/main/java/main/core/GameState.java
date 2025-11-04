@@ -1,4 +1,4 @@
-package main.java.main.core;
+package main.core;
 
 public enum GameState {
     MENU,

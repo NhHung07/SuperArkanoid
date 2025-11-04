@@ -1,10 +1,10 @@
-package main.java.main.entities;
+package main.entities;
 
 import java.awt.*;
 
-import main.java.main.utils.BrickMaker;
-import main.java.main.utils.SoundManager;
-import main.java.main.entities.Explosion;
+import main.utils.BrickMaker;
+import main.utils.SoundManager;
+import main.entities.Explosion;
 
 public abstract class Brick extends GameObject {
     protected int hitPoints;

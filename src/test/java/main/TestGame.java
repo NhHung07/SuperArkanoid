@@ -1,9 +1,11 @@
-package test.java.main;
+package main;
 
-import main.java.main.entities.Ball;
-import main.java.main.entities.CustomBrick;
-import main.java.main.entities.Paddle;
+import main.entities.Ball;
+import main.entities.CustomBrick;
+import main.entities.Paddle;
+import main.entities.GameObject;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestGame {
@@ -13,7 +15,7 @@ public class TestGame {
         // Ball A
         Ball ball = new Ball(50, 50, 20, 0);
         // Brick B (ở vị trí chồng lên)
-        CustomBrick brick = new CustomBrick(60, 60, 30, 30, 2);
+        CustomBrick brick = new CustomBrick(60, 60, 30, 30, 2, "src/main/resources/images/bricks/2.png");
 
         assertTrue(ball.checkCollision(brick));
     }
@@ -21,7 +23,7 @@ public class TestGame {
     @Test
     public void testBallNoCollision() {
         Ball ball = new Ball(0, 0, 20, 0);
-        CustomBrick block = new CustomBrick(100, 100, 30, 30, 3);
+        CustomBrick block = new CustomBrick(100, 100, 30, 30, 3,"src/main/resources/images/bricks/3.png");
 
         assertFalse(ball.checkCollision(block));
     }
@@ -29,7 +31,7 @@ public class TestGame {
     @Test
     public void testBallEdgeTouch() {
         Ball ball = new Ball(0, 0, 20, 0);
-        CustomBrick block = new CustomBrick(20, 0, 30, 30, 4); // chạm cạnh phải
+        CustomBrick block = new CustomBrick(20, 0, 30, 30, 4, "src/main/resources/images/bricks/4.png"); // chạm cạnh phải
         assertFalse(ball.checkCollision(block)); // tiếp xúc biên, không giao nhau
     }
 
@@ -51,7 +53,7 @@ public class TestGame {
 
     @Test
     public void testBrickIsDestroyed() {
-        CustomBrick brick = new CustomBrick(60, 60, 30, 30, 2);
+        CustomBrick brick = new CustomBrick(60, 60, 30, 30, 2, "src/main/resources/images/bricks/2.png");
         brick.takeHit();
         brick.takeHit();
 

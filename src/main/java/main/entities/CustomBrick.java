@@ -1,19 +1,15 @@
-package main.java.main.entities;
+package main.entities;
 
 import java.awt.*;
 
-import main.java.main.utils.BrickMaker;
-import main.java.main.utils.SoundManager;
-import main.java.main.entities.Explosion;
+import main.utils.BrickMaker;
+import main.utils.SoundManager;
+import main.entities.Explosion;
 
 public class CustomBrick extends Brick {
     // --- Constructor ---
     public CustomBrick(int x, int y, int width, int height,  int hitPoints, String imagePath) {
         super(x, y, width, height, hitPoints, imagePath);
-    }
-
-    public CustomBrick(int x, int y, int width, int height,  int hitPoints) {
-        super(x, y, width, height, hitPoints);
     }
 
     // --- Giảm số hitPoints khi bị bóng va chạm ---

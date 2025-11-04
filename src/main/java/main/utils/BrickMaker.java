@@ -1,6 +1,6 @@
-package main.java.main.utils;
+package main.utils;
 
-import main.java.main.entities.*;
+import main.entities.*;
 
 import java.util.List;
 import java.util.ArrayList;

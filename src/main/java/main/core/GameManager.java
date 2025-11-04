@@ -1,14 +1,14 @@
-package main.java.main.core;
+package main.core;
 
-import main.java.main.entities.*;
-import main.java.main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
-import main.java.main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
-import main.java.main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
-import main.java.main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
-import main.java.main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
-import main.java.main.entities.PowerUp.PowerUp;
-import main.java.main.ui.*;
-import main.java.main.utils.*;
+import main.entities.*;
+import main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
+import main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
+import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
+import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
+import main.entities.PowerUp.PowerUp;
+import main.ui.*;
+import main.utils.*;
 
 
 import java.util.ArrayList;
@@ -225,7 +225,11 @@ public class GameManager {
 
                 // Kiểm tra boom brick để nổ
                 if (brick instanceof BoomBrick && brick.isDestroyed()) {
-                    BoomBrick.exploded(bricks.getBricks(), brick.getX(), brick.getY());
+                    int x = brick.getX();
+                    int y = brick.getY();
+                    bricks.getBricks().remove(i);
+                    i--;
+                    BoomBrick.exploded(bricks.getBricks(), x, y);
                 }
 
                 if (brick.isDestroyed()) {
