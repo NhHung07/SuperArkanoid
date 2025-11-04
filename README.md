@@ -2,12 +2,20 @@
 #### Một tựa game đơn giản nhưng không kém phần thách thức, lấy cảm hứng từ tựa game Arkanoid, **SuperArkanoid**!!!  
 <img width="792" height="582" alt="image" src="https://github.com/user-attachments/assets/3623e847-3db7-46d1-830f-a09a7fc3a902" />  
 
+Video demo:<>  
+
 ---  
 
 ## Sơ lược về dự án:
  - Gồm nhiều màn chơi với các thiết kế thông minh, thú vị.
  - Tạo ra với đa dạng các loại gạch và các Power Up thú vị, mang đến một trải nghiệm chơi vô cùng hấp dẫn.
  - Gameplay quấn hút, nhịp đồ vừa phải.
+
+---  
+
+## Sơ đồ dự án:  
+
+<img width="3134" height="6676" alt="image" src="https://github.com/user-attachments/assets/b6290e6a-88d3-4788-991a-d12ae67262aa" />  
 
 ---  
 
@@ -67,5 +75,5 @@
 |--------|--------|--------|
 |Trần Nhật Hưng | Leader | Phân chia công việc và merge code |  
 | Vũ Hải Linh | Thành viên | PowerUp |  
-| Phạm Đức Hùng | Thành viên | Paddle |  
+| Phạm Đức Hùng | Thành viên | Ball, Paddle |  
 | Nguyễn Duy Đức Minh | Thành viên | Brick |  
