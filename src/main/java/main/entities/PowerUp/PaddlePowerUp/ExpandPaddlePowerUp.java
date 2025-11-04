@@ -1,8 +1,8 @@
-package main.java.main.entities.PowerUp.PaddlePowerUp;
+package main.entities.PowerUp.PaddlePowerUp;
 
-import main.java.main.entities.GameObject;
-import main.java.main.entities.Paddle;
-import main.java.main.entities.PowerUp.PowerUp;
+import main.entities.GameObject;
+import main.entities.Paddle;
+import main.entities.PowerUp.PowerUp;
 
 public class ExpandPaddlePowerUp extends PaddlePowerUp {
     public ExpandPaddlePowerUp(int x, int y) {

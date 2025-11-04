@@ -1,8 +1,8 @@
-package main.java.main.entities.PowerUp.BallPowerUp;
+package main.entities.PowerUp.BallPowerUp;
 
-import main.java.main.entities.Ball;
-import main.java.main.entities.GameObject;
-import main.java.main.entities.PowerUp.PowerUp;
+import main.entities.Ball;
+import main.entities.GameObject;
+import main.entities.PowerUp.PowerUp;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

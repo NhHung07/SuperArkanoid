@@ -1,8 +1,8 @@
-package main.java.main.entities;
+package main.entities;
 
 import java.util.List;
 
-import main.java.main.utils.BrickMaker;
+import main.utils.BrickMaker;
 
 public class BoomBrick extends Brick {
     // --- Constructor ---

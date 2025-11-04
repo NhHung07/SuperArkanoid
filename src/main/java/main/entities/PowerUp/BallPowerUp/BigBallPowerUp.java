@@ -1,8 +1,8 @@
-package main.java.main.entities.PowerUp.BallPowerUp;
+package main.entities.PowerUp.BallPowerUp;
 
-import main.java.main.core.Main;
-import main.java.main.entities.Ball;
-import main.java.main.entities.GameObject;
+import main.core.Main;
+import main.entities.Ball;
+import main.entities.GameObject;
 
 public class BigBallPowerUp extends BallPowerUp {
     private int ball_initial_size;

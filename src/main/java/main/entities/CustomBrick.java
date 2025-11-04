@@ -1,4 +1,4 @@
-package main.java.main.entities;
+package main.entities;
 
 import java.awt.*;
 
@@ -14,7 +14,7 @@ public class CustomBrick extends Brick {
     // --- Giảm số hitPoints khi bị bóng va chạm ---
     public void takeHit() {
         super.takeHit();
-        if (!destroyed) {
+        if (!this.isDestroyed()) {
             // Nếu gạch chưa bị phá hủy (chỉ mất máu), thì cập nhật ảnh
             this.loadImage(updateImageByHitPoints(this.hitPoints));
         }
@@ -65,7 +65,7 @@ public class CustomBrick extends Brick {
     // --- Render brick ---
     @Override
     public void render(Graphics2D g2d) {
-        if (!destroyed) {
+        if (!isDestroyed()) {
             g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
         } else if (explosion != null && !explosion.isFinished()) {
             explosion.render(g2d);

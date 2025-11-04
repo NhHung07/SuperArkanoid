@@ -1,4 +1,4 @@
-package main.java.main.entities;
+package main.entities;
 
 import java.awt.*;
 
@@ -9,7 +9,6 @@ public abstract class Brick extends GameObject {
     protected int hitPoints;
     protected SoundManager sound = new SoundManager();
     protected Explosion explosion;
-    protected boolean destroyed = false;
 
 
     // --- Constructor ---
@@ -28,8 +27,7 @@ public abstract class Brick extends GameObject {
         if (hitPoints > 0) {
             hitPoints--;
             // Gạch vừa vỡ
-            if (hitPoints <= 0 && !destroyed) {
-                destroyed = true;
+            if (isDestroyed()) {
                 explode();
             }
         }
@@ -43,7 +41,7 @@ public abstract class Brick extends GameObject {
     // --- Kiểm tra xem gạch đã bị phá hủy hay chưa ---
     public boolean isDestroyed() {
         if (hitPoints <= 0) {
-            //this.deathSound();
+            this.deathSound();
             return true;
         }
         return false;
@@ -80,7 +78,7 @@ public abstract class Brick extends GameObject {
     // --- Render brick ---
     @Override
     public void render(Graphics2D g2d) {
-        if (!destroyed) {
+        if (!isDestroyed()) {
             g2d.drawImage(getImage(), getX(), getY(), getWidth(), getHeight(), null);
         } else if (explosion != null && !explosion.isFinished()) {
             explosion.render(g2d);

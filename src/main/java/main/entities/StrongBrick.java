@@ -1,6 +1,4 @@
-package main.java.main.entities;
-
-import java.awt.*;
+package main.entities;
 
 public class StrongBrick extends Brick {
     // --- Constructor ---
