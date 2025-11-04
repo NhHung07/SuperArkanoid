@@ -1,4 +1,4 @@
-package main.utils;
+package main.java.main.utils;
 
 import java.awt.*;
 import java.io.IOException;

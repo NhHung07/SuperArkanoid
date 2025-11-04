@@ -1,9 +1,9 @@
-package main.entities;
+package main.java.main.entities;
 
-import main.core.Main;
-import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
-import main.entities.PowerUp.PaddlePowerUp.PaddlePowerUp;
-import main.entities.PowerUp.PowerUp;
+import main.java.main.core.Main;
+import main.java.main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.java.main.entities.PowerUp.PaddlePowerUp.PaddlePowerUp;
+import main.java.main.entities.PowerUp.PowerUp;
 
 import java.awt.*;
 import java.util.ArrayList;

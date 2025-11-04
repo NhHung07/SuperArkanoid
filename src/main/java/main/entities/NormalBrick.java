@@ -1,4 +1,4 @@
-package main.entities;
+package main.java.main.entities;
 
 public class NormalBrick extends Brick {
     public NormalBrick(int x, int y, int width, int height) {

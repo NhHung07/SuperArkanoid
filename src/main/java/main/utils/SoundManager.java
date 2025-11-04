@@ -1,4 +1,4 @@
-package main.utils;
+package main.java.main.utils;
 
 import javax.sound.sampled.*;
 import java.io.File;

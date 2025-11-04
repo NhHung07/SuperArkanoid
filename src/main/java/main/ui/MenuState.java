@@ -1,4 +1,4 @@
-package main.ui;
+package main.java.main.ui;
 
 public enum MenuState {
     MAIN,

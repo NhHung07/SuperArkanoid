@@ -1,7 +1,7 @@
-package main.entities.PowerUp.BallPowerUp;
+package main.java.main.entities.PowerUp.BallPowerUp;
 
-import main.entities.Ball;
-import main.entities.GameObject;
+import main.java.main.entities.Ball;
+import main.java.main.entities.GameObject;
 
 public class MultipleBallPowerUp extends BallPowerUp{
     private static Ball clone1;

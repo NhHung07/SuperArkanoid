@@ -1,9 +1,9 @@
-package main.entities.PowerUp;
-import main.core.Main;
-import main.entities.GameObject;
-import main.entities.MovableObject;
-import main.entities.Paddle;
-import main.physics.Collision;
+package main.java.main.entities.PowerUp;
+import main.java.main.core.Main;
+import main.java.main.entities.GameObject;
+import main.java.main.entities.MovableObject;
+import main.java.main.entities.Paddle;
+import main.java.main.physics.Collision;
 
 import java.awt.*;
 

@@ -1,14 +1,14 @@
-package main.core;
+package main.java.main.core;
 
-import main.entities.*;
-import main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
-import main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
-import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
-import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
-import main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
-import main.entities.PowerUp.PowerUp;
-import main.ui.*;
-import main.utils.*;
+import main.java.main.entities.*;
+import main.java.main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
+import main.java.main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
+import main.java.main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
+import main.java.main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
+import main.java.main.entities.PowerUp.PaddlePowerUp.FastPaddlePowerUp;
+import main.java.main.entities.PowerUp.PowerUp;
+import main.java.main.ui.*;
+import main.java.main.utils.*;
 
 
 import java.util.ArrayList;

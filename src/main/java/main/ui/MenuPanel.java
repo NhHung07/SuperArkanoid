@@ -1,8 +1,8 @@
-package main.ui;
+package main.java.main.ui;
 
-import main.core.GameManager;
-import main.core.GameState;
-import main.utils.SoundManager;
+import main.java.main.core.GameManager;
+import main.java.main.core.GameState;
+import main.java.main.utils.SoundManager;
 
 import java.awt.*;
 import java.awt.event.*;

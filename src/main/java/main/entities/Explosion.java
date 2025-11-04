@@ -1,6 +1,6 @@
-package main.entities;
+package main.java.main.entities;
 
-import main.utils.BrickMaker;
+import main.java.main.utils.BrickMaker;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

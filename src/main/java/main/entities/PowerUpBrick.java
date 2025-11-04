@@ -1,4 +1,4 @@
-package main.entities;
+package main.java.main.entities;
 
 import main.entities.PowerUp.PowerUp;
 import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;

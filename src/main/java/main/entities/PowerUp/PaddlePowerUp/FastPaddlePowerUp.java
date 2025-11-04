@@ -1,7 +1,7 @@
-package main.entities.PowerUp.PaddlePowerUp;
+package main.java.main.entities.PowerUp.PaddlePowerUp;
 
-import main.entities.GameObject;
-import main.entities.Paddle;
+import main.java.main.entities.GameObject;
+import main.java.main.entities.Paddle;
 
 public class FastPaddlePowerUp extends PaddlePowerUp{
     private float paddle_initial_speed;
