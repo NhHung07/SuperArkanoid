@@ -53,7 +53,7 @@
 | StrongBrick | Viên gạch không thể bị phá hủy. | -1 | <img width="43" height="21" alt="strongBrick" src="https://github.com/user-attachments/assets/9d2476f7-4863-4c7e-b665-f2bba5b42387" /> |  
 | CustomBrick | Viên gạch có nhiều hơn 1 máu. | 2, 3, 4, 5 | <img width="43" height="21" alt="2" src="https://github.com/user-attachments/assets/e0d09f43-b559-4048-8b41-869187d15c6d" /><img width="43" height="21" alt="3" src="https://github.com/user-attachments/assets/c966ec78-03ab-484e-9a33-89c4efd98459" /><img width="43" height="21" alt="4" src="https://github.com/user-attachments/assets/b26d31dd-bb47-4cca-ae9d-fe5de7f75e8a" /><img width="43" height="21" alt="5" src="https://github.com/user-attachments/assets/5f331eb7-804f-434a-8238-793cf4c570c1" /> |  
 | BoomBrick | Viên gạch khi bị phá sẽ phát nổ, trừ 1 máu của những viên gạch xung quanh. | 1 | <img width="43" height="21" alt="boomBrick" src="https://github.com/user-attachments/assets/f427b0ef-70a3-47e5-8b23-eb286ec1ddc5" /> |  
-| PowerUpBrick | Viên gạch rơi ra PowerUp khi phá vỡ. | 1 | <img width="43" height="21" alt="5" src="https://github.com/user-attachments/assets/5f331eb7-804f-434a-8238-793cf4c570c1" />|  
+| PowerUpBrick | Viên gạch rơi ra PowerUp khi phá vỡ. | 1 |<img width="43" height="21" alt="powerUpBrick" src="https://github.com/user-attachments/assets/25832dc2-f7de-499e-adf0-c578fc78883f" /> |  
 
 3.3. Paddle:
    - Paddle: kế thừa từ MovableObject, là nơi để đỡ gạch.
