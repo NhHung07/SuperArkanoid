@@ -76,6 +76,6 @@
 |Tên thành viên | Vai trò | Phụ trách | Đóng góp |  
 |--------|--------|--------|--------|
 |Trần Nhật Hưng | Leader | Phân chia công việc, merge code, thiết kế UI/UX, xử lí logic game (GameManager, MenuPanel, Renderer, Main) | 28% |  
-| Vũ Hải Linh | Thành viên | PowerUp, BallPowerUp, FastBallPowerUp, BigBallPowerUp, MultipleBallPowerUp, PaddlePowerUp, ExpandPaddlePowerUp, FastPaddlePowerUp, GameObject, MovableObject | 24% |  
+| Vũ Hải Linh | Thành viên | Xử lí load hình ảnh game object(GameObject), logic di chuyển(MovableObject), Power Up | 24% |  
 | Phạm Đức Hùng | Thành viên | Ball, Paddle, hiệu ứng nổ cho Brick, JUnit, Video demo | 24% |  
-| Nguyễn Duy Đức Minh | Thành viên | BrickMaker, Brick, NormalBrick, StrongBrick, CustomBrick, BoomBrick, PowerUpBrick, README | 24% |  
+| Nguyễn Duy Đức Minh | Thành viên | tạo dựng và load map(BrickMaker), Brick và các loại brick chuyên dụng, README | 24% |  
