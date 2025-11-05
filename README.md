@@ -62,7 +62,7 @@
 | Tên Power Up | Tác dụng | Hình ảnh|  
 |--------------|-----------|----------|  
 | ExpandPaddlePowerUp | Giúp paddle to ra trong 1 khoảng thời gian ngắn |<img width="128" height="128" alt="ExpandPaddlePowerUp" src="https://github.com/user-attachments/assets/603021b2-4aeb-4ada-895c-cf64542e0270" /> |  
-| FastPaddlePowerUp | Giúp tăng tốc độ di chuyển của paddle |  <img width="128" height="128" alt="FastPaddlePowerUp" src="https://github.com/user-attachments/assets/092b0c6f-24dc-4bea-9860-bf0e4e5d3199" /> |
+| FastPaddlePowerUp | Giúp tăng tốc độ di chuyển của paddle trong 1 khoảng thời gian ngắn |  <img width="128" height="128" alt="FastPaddlePowerUp" src="https://github.com/user-attachments/assets/092b0c6f-24dc-4bea-9860-bf0e4e5d3199" /> |
 
 
 ### 4. Physics:
