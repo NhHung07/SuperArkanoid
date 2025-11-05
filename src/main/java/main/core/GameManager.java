@@ -235,26 +235,9 @@ public class GameManager {
 
                 if (brick.isDestroyed()) {
                     // Tọa độ tâm gạch
-                    int spawnX = brick.getX() + (brick.getWidth() / 2);
-                    int spawnY = brick.getY() + (brick.getHeight() / 2);
-
-                    double chance = Math.random();
-                    if (chance < 0.2) {
-                        PowerUp newPowerUp = null;
-                        double typeChance = Math.random();
-                        if (typeChance < 0.2) {
-                            newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                        } else if (typeChance < 0.4) {
-                            newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
-                        } else if (typeChance < 0.6) {
-                            newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
-                        } else if (typeChance < 0.8) {
-                            newPowerUp = new BigBallPowerUp(spawnX, spawnY, 60, 15);
-                        } else {
-                            newPowerUp = new MultipleBallPowerUp(spawnX, spawnY);
+                    if (brick instanceof PowerUpBrick) {
+                            ((PowerUpBrick) brick).dropPowerUp(powerUps);
                         }
-                        powerUps.add(newPowerUp);
-                    }
                 }
             }
 
@@ -271,25 +254,8 @@ public class GameManager {
 
                     if (brick.isDestroyed()) {
                         // Tọa độ tâm gạch
-                        int spawnX = brick.getX() + (brick.getWidth() / 2);
-                        int spawnY = brick.getY() + (brick.getHeight() / 2);
-
-                        double chance = Math.random();
-                        if (chance < 0.2) {
-                            PowerUp newPowerUp = null;
-                            double typeChance = Math.random();
-                            if (typeChance < 0.2) {
-                                newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                            } else if (typeChance < 0.4) {
-                                newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
-                            } else if (typeChance < 0.6) {
-                                newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
-                            } else if (typeChance < 0.8) {
-                                newPowerUp = new BigBallPowerUp(spawnX, spawnY, 60, 15);
-                            } else {
-                                newPowerUp = new MultipleBallPowerUp(spawnX, spawnY);
-                            }
-                            powerUps.add(newPowerUp);
+                        if (brick instanceof PowerUpBrick) {
+                            ((PowerUpBrick) brick).dropPowerUp(powerUps);
                         }
                     }
                     continue;
@@ -307,26 +273,9 @@ public class GameManager {
                     }
 
                     if (brick.isDestroyed()) {
-                        // Tọa độ tâm gạch
-                        int spawnX = brick.getX() + (brick.getWidth() / 2);
-                        int spawnY = brick.getY() + (brick.getHeight() / 2);
-
-                        double chance = Math.random();
-                        if (chance < 0.2) {
-                            PowerUp newPowerUp = null;
-                            double typeChance = Math.random();
-                            if (typeChance < 0.2) {
-                                newPowerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
-                            } else if (typeChance < 0.4) {
-                                newPowerUp = new FastBallPowerUp(spawnX, spawnY, 60, 15);
-                            } else if (typeChance < 0.6) {
-                                newPowerUp = new FastPaddlePowerUp(spawnX, spawnY, 60, 15);
-                            } else if (typeChance < 0.8) {
-                                newPowerUp = new BigBallPowerUp(spawnX, spawnY, 60, 15);
-                            } else {
-                                newPowerUp = new MultipleBallPowerUp(spawnX, spawnY);
-                            }
-                            powerUps.add(newPowerUp);
+                        //
+                        if (brick instanceof PowerUpBrick) {
+                            ((PowerUpBrick) brick).dropPowerUp(powerUps);
                         }
                     }
                     continue;

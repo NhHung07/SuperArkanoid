@@ -106,7 +106,7 @@ public class BrickMaker {
                                     width,
                                     length,
                                     power_up,
-                                    "src/main/resources/images/bricks/5.png" // tmp, will change later
+                                    "src/main/resources/images/bricks/powerUpBrick.png"
                             ));
                         }
                     } else {
@@ -137,6 +137,16 @@ public class BrickMaker {
                                         length
                                 ));
                                 break;
+                            case 4:
+                                int power_up = (int)Math.random() % 5;
+                                bricks.add(new PowerUpBrick(
+                                        width * j + 100,
+                                        length * i + 50,
+                                        width,
+                                        length,
+                                        power_up,
+                                        "src/main/resources/images/bricks/powerUpBrick.png"
+                                ));
                             default: break; // giá trị khác (0) là ô trống
                         }
                     }

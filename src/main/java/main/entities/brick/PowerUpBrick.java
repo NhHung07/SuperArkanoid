@@ -1,5 +1,6 @@
 package main.entities.brick;
 
+import main.entities.PowerUp.BallPowerUp.BigBallPowerUp;
 import main.entities.PowerUp.BallPowerUp.FastBallPowerUp;
 import main.entities.PowerUp.BallPowerUp.MultipleBallPowerUp;
 import main.entities.PowerUp.PaddlePowerUp.ExpandPaddlePowerUp;
@@ -21,18 +22,7 @@ public class PowerUpBrick extends Brick {
         this.power_up = power_up;
     }
 
-    //check xem hết máu chưa, nếu hết sẽ trả true và gọi về hàm dropPowerUp()
-    @Override
-    public boolean isDestroyed() {
-        if(this.hitPoints <= 0) {
-            this.dropPowerUp();
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public void dropPowerUp() {
+    public void dropPowerUp(List<PowerUp> powerUps) {
         //the power up will be drop if destroyed base of power_up type
         this.powerUp = null;
         int spawnX = this.getX() + this.getWidth() / 2;;
@@ -44,9 +34,12 @@ public class PowerUpBrick extends Brick {
                 break;
             case 3: this.powerUp = new MultipleBallPowerUp(spawnX, spawnY);
                 break;
+            case 4: this.powerUp = new BigBallPowerUp(spawnX, spawnY);
+                break;
             default:this.powerUp = new ExpandPaddlePowerUp(spawnX, spawnY, 60, 15);
                 break;
         }
+        powerUps.add(this.powerUp);
     }
 
     //--- Getter & Setter ---
