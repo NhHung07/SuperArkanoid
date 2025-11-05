@@ -21,7 +21,7 @@ public class FastPaddlePowerUp extends PaddlePowerUp{
 
         paddle_initial_speed = paddle.getSpeed();
 
-        paddle.setSpeed(paddle.getSpeed() * 5);
+        paddle.setSpeed(paddle.getSpeed() * 2);
     }
 
     @Override
