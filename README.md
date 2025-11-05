@@ -2,7 +2,7 @@
 #### Một tựa game đơn giản nhưng không kém phần thách thức, lấy cảm hứng từ tựa game Arkanoid, **SuperArkanoid**!!!  
 <img width="792" height="582" alt="image" src="https://github.com/user-attachments/assets/3623e847-3db7-46d1-830f-a09a7fc3a902" />  
 
-Video demo:<>  
+[Video Demo](http://drive.google.com/file/d/1lC0GDvn-dvLgaAKJY99racojl4ML1WJB/view)  
 
 ---  
 
