@@ -26,7 +26,6 @@ public class PowerUpBrick extends Brick {
     public boolean isDestroyed() {
         if(this.hitPoints <= 0) {
             this.dropPowerUp();
-            this.deathSound();
             return true;
         } else {
             return false;
