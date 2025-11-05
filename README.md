@@ -73,9 +73,9 @@ Video demo:<>
  - Singleton: BrickMaker.  
 
 ## Các thành viên trong nhóm: 
-|Tên thành viên | Vai trò | Phụ trách |  
-|--------|--------|--------|
-|Trần Nhật Hưng | Leader | Phân chia công việc, merge code, thiết kế UI/UX, xử lí logic game (GameManager, MenuPanel, Renderer, Main) |  
-| Vũ Hải Linh | Thành viên | PowerUp, GameObject, MovableObject |  
-| Phạm Đức Hùng | Thành viên | Ball, Paddle, hiệu ứng nổ cho Brick, JUnit, Video demo |  
-| Nguyễn Duy Đức Minh | Thành viên | BrickMaker, các loại Brick, README |  
+|Tên thành viên | Vai trò | Phụ trách | Đóng góp |  
+|--------|--------|--------|--------|
+|Trần Nhật Hưng | Leader | Phân chia công việc, merge code, thiết kế UI/UX, xử lí logic game (GameManager, MenuPanel, Renderer, Main) | 28% |  
+| Vũ Hải Linh | Thành viên | PowerUp, BallPowerUp, FastBallPowerUp, BigBallPowerUp, MultipleBallPowerUp, PaddlePowerUp, ExpandPaddlePowerUp, FastPaddlePowerUp, GameObject, MovableObject | 24% |  
+| Phạm Đức Hùng | Thành viên | Ball, Paddle, hiệu ứng nổ cho Brick, JUnit, Video demo | 24% |  
+| Nguyễn Duy Đức Minh | Thành viên | BrickMaker, Brick, NormalBrick, StrongBrick, CustomBrick, BoomBrick, PowerUpBrick, README | 24% |  
