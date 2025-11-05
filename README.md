@@ -75,7 +75,7 @@ Video demo:<>
 ## Các thành viên trong nhóm: 
 |Tên thành viên | Vai trò | Phụ trách |  
 |--------|--------|--------|
-|Trần Nhật Hưng | Leader | Phân chia công việc, merge code, UI |  
+|Trần Nhật Hưng | Leader | Phân chia công việc, merge code, thiết kế UI/UX, xử lí logic game (GameManager, MenuPanel, Renderer, Main) |  
 | Vũ Hải Linh | Thành viên | PowerUp, GameObject, MovableObject |  
-| Phạm Đức Hùng | Thành viên | Ball, Paddle, JUnit |  
+| Phạm Đức Hùng | Thành viên | Ball, Paddle, hiệu ứng nổ cho Brick, JUnit, Video demo |  
 | Nguyễn Duy Đức Minh | Thành viên | BrickMaker, các loại Brick, README |  
